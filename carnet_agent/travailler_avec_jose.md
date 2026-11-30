@@ -13,7 +13,7 @@ Des constats, pas des jugements. Une partie vient du carnet d'odyvresse_all
   option ».
 - Il délègue les choix techniques franchement (« Je te laisse choisir le type
   de bdd ») : choisir, puis **dire pourquoi en une phrase** et écrire la
-  décision (`tickets/decisions/`).
+  décision (`doc_pour_agents/decisions/`).
 - Il décrit ce qu'il **voit** ou **veut voir** ; s'il joint une capture, la
   regarder vraiment (constat odyvresse).
 

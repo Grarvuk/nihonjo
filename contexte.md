@@ -25,7 +25,7 @@ a son chapitre « Mes mots », qui contient tous ses mots. En ligne :
 | en ligne | hébergement mutualisé OVH, dossier `www/nihonjo/` ; son `.htaccess` racine écarte les règles du dossier parent (Odyvresse) ; mot de passe Basic en option, désactivé (26/10) | voir `doc_pour_agents/deploiement.md` |
 
 Pourquoi SQLite + PHP et pas MySQL, Node ou l'IndexedDB de la v1 :
-`tickets/decisions/D-001-base-sqlite-et-api-php.md`.
+`doc_pour_agents/decisions/D-001-base-sqlite-et-api-php.md`.
 
 ## Ce qui a changé le 22/10/2026 (v2)
 
@@ -47,6 +47,7 @@ recherches** : rien n'y est chargé. Le récit complet :
 | syntaxe JS | `node --check assets/js/<fichier>.js` |
 | régénérer l'amorce depuis la v1 | `node outils/convertir_donnees_v1.mjs` (sans effet sur une base existante) |
 | préparer la mise en ligne | double-clic sur `construire_version_prod.bat` → `version_prod\` (le tri : jamais `data/nihonjo.sqlite` ni les secrets) |
+| sauvegarder la base en ligne | double-clic sur `sauvegarder_production.bat` (une copie maintenant ; `installer` : chaque jour ; `verifier` : restauration d'essai) — `doc_pour_agents/sauvegarde.md` |
 | application Android | double-clic sur `creer_application_android.bat` → `sortie_android\*.apk` (Capacitor, comme Odyvresse : le front dans l'APK, l'API en ligne ; `doc_pour_agents/deploiement.md`) |
 | application simulée | `python3 tests/application_simulee.py` (front sur une autre origine, faux `window.Capacitor` : CORS, connexion Google native simulée) |
 
@@ -74,6 +75,7 @@ api/lib/Base.php           connexion, PRAGMA, migrations du schéma
 api/lib/Depot.php          les requêtes SQL du vocabulaire, POUR UN COMPTE ; ErreurApi
 api/lib/Authentification.php   jeton Firebase, comptes (Comptes : inscription, pseudo, suppression), cookies signés, Discord, modes
 api/discord.php            Discord : l'aller et le retour OAuth2 (des redirections)
+api/sauvegarde_auto.php    la base en fichier SQLite, pour qui a la clé de sauvegarde (copie quotidienne du poste, BL-032)
 api/lib/Amorcage.php       premier remplissage depuis api/amorce/
 api/lib/Api.php            table des actions
 api/config.php             chemin de la base (surcharge : api/config.local.php, NIHONJO_BASE)
@@ -84,11 +86,14 @@ construire_version_prod.bat   la copie à mettre en ligne (version_prod\), essai
 creer_application_android.bat l'application Android (Capacitor, comme odyvresse_app)
 application_android/       son projet : package.json, capacitor.config.json, res/ (icônes : outils/icones_android.py)
 assets/js/plateforme.js    site ou application ? adresse du serveur, greffons natifs (config_application.js : le serveur)
+assets/js/publicites.js    application seulement : consentement RGPD puis bannière AdMob hors des exercices (config_publicites.js : le bloc)
+assets/js/rappels.js       application seulement : rappel quotidien « 12 mots à rafraîchir » (notifications locales, préférence `rappel`)
 manifest.webmanifest       le site installable (nom, icônes : assets/icones/)
-outils/                    convertir_donnees_v1.mjs, captures_ecrans.py (captures pour juger l'interface), generer_kanjis.py (KANJIDIC2 → donnees/kanjis.js)
+outils/                    convertir_donnees_v1.mjs, captures_ecrans.py (captures pour juger l'interface), generer_kanjis.py (KANJIDIC2 → donnees/kanjis.js), sauvegarder_production.ps1 + verifier_sauvegarde.php (sauvegarde de la base en ligne)
 archives/v1/               l'ancienne version, pour mémoire (non chargée)
-doc_pour_agents/           une mécanique par fichier
-tickets/                   INBOX, BACKLOG, tâches, décisions
+doc_pour_agents/           une mécanique par fichier (index : README.md), décisions dans decisions/
+backlog/                   le travail à faire : un fichier par ticket (todo/, done/), index.md généré, INBOX.md
+scripts/                   backlog-index.sh (régénère les sommaires du backlog), next-id.sh (prochain numéro)
 carnet_agent/              mémoire d'expérience des agents
 ```
 

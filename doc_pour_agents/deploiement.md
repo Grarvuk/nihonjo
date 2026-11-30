@@ -83,6 +83,9 @@ tous les comptes. Envoyer le dossier `data/` depuis le poste l'écrase avec
 la base locale, sans avertissement. Envoyer le code, et dans `data/`
 **seulement** `.htaccess`.
 
+La copie quotidienne de cette base hors d'OVH, et comment la restaurer :
+`sauvegarde.md` (BL-032, `sauvegarder_production.bat`).
+
 Pour passer des données d'un côté à l'autre : menu du compte → Sauvegarde
 complète (administrateur) → Télécharger d'un côté, Restaurer de l'autre.
 Les comptes sont les mêmes des deux côtés (même projet Firebase, même uid).
@@ -94,12 +97,13 @@ index.html
 manifest.webmanifest
 .htaccess          (le racine : ses règles écartent celles du parent)
 assets/            (tout, y compris assets/.htaccess)
+legal/             (les pages légales publiques, BL-024)
 api/               (tout, y compris api/.htaccess et api/lib/.htaccess)
 data/.htaccess     (crée le dossier data/ au premier envoi)
 ```
 
 Inutiles en ligne : `archives/`, `tests/`, `outils/`, `doc_pour_agents/`,
-`carnet_agent/`, `tickets/`, `maquette/`, `application_android/`, `Dockerfile`,
+`carnet_agent/`, `backlog/`, `scripts/`, `maquette/`, `application_android/`, `Dockerfile`,
 `docker-compose.yml`, les `.bat`, les `.md`. (`construire_version_prod.bat`
 fait ce tri ; la liste ci-dessus est sa liste.)
 
@@ -169,9 +173,23 @@ NON corrigé : `/` et `sante` en 200. Il renvoie `www.nihonjo.odyvresse.com`
 vers `https://nihonjo.odyvresse.com/` (302 : Firebase et Discord ne
 connaissent que cette adresse), interdit les fichiers cachés, `.md`,
 `.bat`, bases et sauvegardes, et déclare le type du manifeste. Le passage
-http → https y est écrit mais **désactivé** : non éprouvé chez OVH, il
-bouclerait si le serveur ne voit pas le port 443 derrière les équipements
-d'OVH (essayer, et remettre les « # » en cas de « trop de redirections »).
+http → https y est **activé depuis le 30/11** (BL-020, condition
+`%{SERVER_PORT} ^80$`, 302) : non encore éprouvé chez OVH, il bouclerait si
+le serveur ne voit pas le port 80 derrière les équipements d'OVH. En cas de
+« trop de redirections », essayer les conditions de rechange écrites en
+commentaire (`%{HTTPS}`, `X-Forwarded-Proto`), sinon remettre les « # ».
+
+Sa section 5 pose les en-têtes de sécurité (BL-020) : `X-Frame-Options:
+DENY`, `nosniff`, `Referrer-Policy`, et deux réglages **provisoires**, à
+durcir après vérification en ligne (ticket humain BL-034) :
+`Strict-Transport-Security: max-age=300` (à porter à `31536000` ; jamais
+`includeSubDomains` ni `preload`, `odyvresse.com` porte d'autres sites) et
+une CSP en **rapport seul** (`Content-Security-Policy-Report-Only` : les
+violations s'affichent dans la console, rien n'est bloqué). ⚠️ Une nouvelle
+origine externe (une police, un SDK, une image d'un autre site) doit y être
+ajoutée, sinon elle sera bloquée le jour où la CSP deviendra bloquante. Les
+attributs `style="…"` des vues imposent `'unsafe-inline'` dans `style-src` ;
+un `<script>` en ligne ou un `onclick=` serait refusé.
 
 ### Vérifications après l'envoi
 
@@ -232,15 +250,34 @@ les outils sont déjà installés sur son poste.)
 | 0 | `ComSpec` réparé pour ce script (rustine d'Odyvresse : sur le poste de José, la variable porte une espace finale, et Node ne peut plus ouvrir de shell — « spawn cmd.exe ENOENT ») |
 | 1 | vérifie Node, Java, le SDK |
 | 2 | recopie le front dans `application_android\www\` (sans `data\`, `api\`, ni `.htaccess`) ; `NIHONJO_SERVEUR=https://…/` y réécrit le serveur (application d'essai) |
-| 3 | `npm ci` dans `application_android\` (la première fois) : versions **alignées sur `odyvresse_app`** (Capacitor 8.4.0, greffon 8.5.0), figées par `package-lock.json` |
-| 4 | `capacitor add android` (la première fois : crée `application_android\android\`) ; puis recopie `application_android\res\` (icônes, écran de démarrage : `outils/icones_android.py`) et retire d'éventuels `ic_launcher*.webp` qui feraient doublon |
+| 3 | `npm ci` dans `application_android\` (la première fois, et dès que `npm ls` trouve une version installée qui ne correspond plus à `package.json`) : versions figées par `package-lock.json` : Capacitor **8.4.3** (30/11, BL-019 : la 8.4.0, reprise d'`odyvresse_app`, a la faille GHSA-rvm3-566m-v7fv, du contenu distant chargé à l'origine de l'application ; ne pas redescendre sous 8.4.3), greffon de connexion 8.5.0 |
+| 4 | `capacitor add android` (la première fois : crée `application_android\android\`) ; puis recopie `application_android\res\` (icônes, écran de démarrage : `outils/icones_android.py`) et retire d'éventuels `ic_launcher*.webp` qui feraient doublon ; puis `regler_admob.mjs` et `regler_release.mjs` (ci-dessous) |
 | 5 | `capacitor sync android` (front et greffons) |
-| 6 | `gradlew assembleDebug`, comme Odyvresse ; l'APK va dans `sortie_android\Nihonjo-AAAA-MM-JJ_HHMM.apk` |
+| 6 | `gradlew assembleDebug bundleRelease` : l'APK de debug, comme Odyvresse, va dans `sortie_android\Nihonjo-AAAA-MM-JJ_HHMM.apk` ; le `.aab` release (Play Store, BL-026), dans `sortie_android\Nihonjo-AAAA-MM-JJ_HHMM.aab` |
 
 `application_android\` est **sous git** (à la différence d'`odyvresse_app`,
 le point fragile noté chez Odyvresse) : `package.json`, `package-lock.json`,
 `capacitor.config.json`, `res\`. `www\`, `android\` et `node_modules\` se
 refont (hors git).
+
+### La version release : le `.aab` du Play Store (BL-026, 30/11/2026)
+
+Le Play Store n'accepte qu'un **`.aab` signé en release**. Le `.bat` le
+fabrique à chaque fois, à côté de l'APK de debug (`gradlew assembleDebug
+bundleRelease`). La préparation est dans `application_android/regler_release.mjs`,
+appelé après `regler_admob.mjs` :
+
+| quoi | comment |
+|---|---|
+| **clé d'envoi** (*upload key*) | **hors du dépôt** : `%USERPROFILE%\.nihonjo\cle_envoi_nihonjo.jks`, et à côté `cle_envoi_nihonjo.properties` (ses mots de passe) ; ou le dossier `NIHONJO_CLE_DOSSIER`. Absente, le script la **crée** (keytool du Java d'Android Studio, RSA 4096, alias `nihonjo`, mot de passe tiré au hasard). Créée le 30/11/2026 sur le poste de José. ⚠️ **La sauvegarder hors du poste (les deux fichiers)** : si elle est perdue, il faut demander à Google de réinitialiser la clé d'envoi (Play App Signing). Le `.jks` sans le `.properties` (ou l'inverse) fait échouer le script exprès |
+| **signature** | un bloc `signingConfigs.release` posé dans `android\app\build.gradle`, entre les marques `nihonjo:signature-debut` et `nihonjo:signature-fin`. Il lit le `.properties` dont le `.bat` donne le chemin (`NIHONJO_CLE_PROPRIETES`). Seule la variante release l'utilise : **l'APK de debug garde la clé de debug du poste**, celle déjà déclarée dans Firebase |
+| **`versionCode`** | le Play Store le veut croissant à chaque envoi. Le `.bat` prend les **minutes écoulées depuis le 01/01/2026 (UTC)** (480 352 le 30/11 à 14 h 52) ; `versionName` vaut `AAAA.MM.JJ.HHMM`. Les deux sont réécrits dans `build.gradle` à chaque construction. Deux constructions dans la même minute ont le même numéro : n'en envoyer qu'une |
+| **empreintes** | `sortie_android\empreintes_sha1.txt` : SHA-1 de la clé de debug et de la clé d'envoi, à déclarer dans Firebase. Celle de la **clé de signature Play** n'est connue qu'une fois l'application créée dans la Play Console (« Intégrité de l'application ») : l'ajouter aussi, sinon l'application installée depuis le Play Store échoue avec « [16] Account reauth failed » |
+
+Empreinte SHA-1 de la clé d'envoi créée le 30/11/2026 :
+`96:33:40:D8:34:2E:E8:5A:98:71:EC:AF:92:83:15:62:FF:04:90:65` (une empreinte
+n'est pas un secret). ⚠️ Le `keytool` français écrit `SHA 1:` et non
+`SHA1:` : le script accepte les deux.
 
 ### `capacitor.config.json`
 
@@ -249,6 +286,11 @@ refont (hors git).
 | `appId` | `com.odyvresse.nihonjo` | ⚠️ ne change plus une fois déclaré dans Firebase |
 | `server.androidScheme` | `https` | l'origine de la WebView est en https (comme Odyvresse) |
 | `server.hostname` | `odyvresse.com` | **comme Odyvresse** : la même origine que son application, donc les mêmes réglages Firebase (domaines autorisés, restrictions de la clé d'API) qui marchent déjà sur téléphone. ⚠️ Pas `nihonjo.odyvresse.com` : Capacitor sert LUI-MÊME tout ce qui est demandé à ce nom — les appels à l'API ne partiraient jamais |
+
+`plugins.LocalNotifications` : l'icône du rappel quotidien dans la barre
+d'état (`smallIcon` : `ic_stat_nihonjo`, le 日 blanc de
+`application_android/res/drawable/ic_stat_nihonjo.xml`, recopié par le
+`.bat`) et sa teinte (`iconColor`). Voir « Rappel quotidien » plus bas.
 
 Cette origine (`https://odyvresse.com`) est écrite à **trois** endroits à
 garder d'accord : `capacitor.config.json`, `api/config.php`
@@ -299,12 +341,47 @@ nouvelle version s'installe par-dessus (même clé de debug). Sans réseau :
   avec un faux `window.Capacitor` — appels vers le serveur, CORS en lecture
   et en écriture, Discord absent, origine inconnue refusée, et la connexion
   Google native avec greffon et Firebase simulés (initialize, login sans
-  `scopes`, signInWithCredential, logout).
+  `scopes`, signInWithCredential, logout), et le rappel quotidien (BL-012).
 - Dans le bac à sable : `npm ci`, `capacitor add android`, les icônes,
   `capacitor sync` (le greffon est trouvé). **Pas la compilation Gradle** ni
   un vrai téléphone (`carnet_agent/en_suspens.md`).
 
-### Publicités et Play Store (12/11/2026 : préparé, rien d'affiché)
+### Rappel quotidien (BL-012, 30/11/2026)
+
+Chaque jour à l'heure choisie (19:00 par défaut), une notification « 12 mots
+à rafraîchir » (ou « 3 mots à revoir et 12 à rafraîchir »). Application
+seulement ; le site n'en envoie pas.
+
+- **Greffon** `@capacitor/local-notifications` **8.3.1** (officiel, MIT) :
+  des notifications **locales**, déclenchées par le téléphone lui-même ; pas
+  de serveur d'envoi, rien à configurer chez Google. Son manifeste ajoute
+  `POST_NOTIFICATIONS` (Android 13+), `RECEIVE_BOOT_COMPLETED` (les rappels
+  survivent au redémarrage) et `SCHEDULE_EXACT_ALARM` (sans l'accord de
+  l'utilisateur, Android 14 le refuse : le rappel part alors à quelques
+  minutes près, sans conséquence).
+- **Le code** : `assets/js/rappels.js`. Le texte d'une notification locale
+  est écrit au moment où on la planifie : `planifierRappels` efface nos
+  rappels (identifiants 1200 à 1206) et pose ceux des **7 prochains jours**,
+  chacun avec les mots dus ce jour-là (les « à revoir », plus les acquis
+  dont `prochaine_revision` sera arrivée), d'après la copie en mémoire. Un
+  jour sans rien à faire n'a pas de rappel ; aujourd'hui non plus si
+  l'objectif du jour est atteint (`etat.serie`, BL-011). On replanifie à
+  l'entrée dans l'application, à chaque retour à l'accueil (série relue au
+  serveur), quand l'application passe en arrière-plan et quand le réglage
+  change. Sans ouverture pendant 7 jours, les rappels s'arrêtent.
+- **La permission** (Android 13+) est demandée à la première planification,
+  **après** le formulaire de consentement des publicités
+  (`consentementRegle` de `publicites.js`) : pas deux fenêtres l'une sur
+  l'autre. Refusée : « Mon compte » le dit, avec où l'autoriser.
+- **Le réglage** est une préférence du compte (`rappel`, règle 11) :
+  « Mon compte », section « Rappel quotidien » (application seulement).
+  Se déconnecter efface les rappels du téléphone (`session.js`).
+- Vérifié : `tests/application_simulee.py` (faux pont Capacitor : effacer
+  puis poser, « 1 mot à revoir », dates ISO UTC, désactivation) et la
+  compilation de l'APK (30/11). **Pas** sur un vrai téléphone
+  (`carnet_agent/en_suspens.md`).
+
+### Publicités et Play Store (12/11/2026 ; consentement et bannière de l'application le 30/11)
 
 José veut des publicités sur le site et l'application, et publier
 l'application sur le Play Store. Fait le 12/11 :
@@ -320,10 +397,41 @@ l'application sur le Play Store. Fait le 12/11 :
   SDK Google Mobile Ads ferme l'application à l'ouverture. Le dossier
   `android\` n'étant créé qu'une fois, le script corrige le manifeste en
   place, à chaque construction.
-- Aucune publicité n'est encore demandée ni affichée (ni bannière, ni
-  consentement) : il faut les identifiants de José (AdSense, AdMob) et
-  décider des emplacements. Contrainte de la pile : le script AdSense sera
-  la troisième chose chargée de dehors (après les polices et Firebase).
+- **Consentement et bannière (BL-033, 30/11)** : `assets/js/publicites.js`,
+  appelé par `app.js` (`demarrerPublicites` au démarrage, `majBanniere` à
+  chaque vue). Hors de l'application, il ne fait rien.
+  1. `requestConsentInfo` puis `showConsentForm` : le formulaire du message
+     RGPD de la console AdMob, affiché seulement s'il le faut (le SDK
+     `loadAndShowConsentFormIfRequired`). Il passe **avant** tout le reste,
+     comme le promet `legal/confidentialite.html`.
+  2. Seulement si `canRequestAds` : `initialize`, puis `showBanner`
+     (`ADAPTIVE_BANNER`, `BOTTOM_CENTER`). Un refus n'empêche pas la
+     bannière : le SDK garde le choix au format TCF, et Google sert alors des
+     annonces non personnalisées. Ce choix est tenu par le SDK, sur le
+     téléphone ; ce n'est pas une préférence du compte (règle 11).
+  3. Pas de bannière sur `exercice`, `ecriture`, `paires`, `jeu-kana`,
+     `jeu-kanji` ni sur la connexion (`SANS_BANNIERE`) : `hideBanner`, puis
+     `resumeBanner` au retour.
+  - ⚠️ La bannière est une vue native **par-dessus** la WebView. Sa hauteur
+    (`bannerAdSizeChanged`, écouté par `ecouterGreffon` de `plateforme.js`)
+    va dans la variable CSS `--hauteur-pub`. La navigation du téléphone et
+    `#toasts` remontent d'autant, et `body` garde cette marge en bas
+    (`nihonjo.css`, bloc « Publicités »).
+  - « Mon compte » : la section « Publicités », avec « Revoir mon choix pour
+    les publicités » (`showPrivacyOptionsForm`), n'apparaît que si Google
+    l'exige (`privacyOptionsRequirementStatus` vaut `REQUIRED`, en Europe).
+  - Le bloc d'annonces : `assets/js/config_publicites.js`, par défaut celui
+    d'**essai** de Google (`ca-app-pub-3940256099942544/9214589741`, annonces
+    marquées « Test ad », `isTesting`). Le vrai : `set
+    NIHONJO_ADMOB_BANNIERE=ca-app-pub-…/…` avant le `.bat`, qui réécrit le
+    fichier dans la copie de l'application (comme `NIHONJO_SERVEUR`), avec
+    `NIHONJO_ADMOB_APP` pour l'identifiant d'application.
+  - Vérifié sous Node, avec un faux pont Capacitor : l'ordre des appels et
+    la bannière cachée puis rendue. **Pas** sur un téléphone
+    (`carnet_agent/en_suspens.md`).
+- Le site n'affiche toujours aucune publicité (AdSense : il faut le compte de
+  José). Contrainte de la pile : le script AdSense sera la troisième chose
+  chargée de dehors (après les polices et Firebase).
 
 À faire, dans l'ordre :
 
@@ -331,12 +439,12 @@ l'application sur le Play Store. Fait le 12/11 :
 |---|---|---|
 | compte AdSense, site `odyvresse.com` | AdSense | le site doit être approuvé ; Nihonjo est presque tout derrière la connexion : prévoir une page publique de contenu |
 | `ads.txt` (site) et `app-ads.txt` (application) à la racine de `odyvresse.com` | serveur | la racine sert `www/odyvresse_front/` (réécriture du `.htaccess` parent) : y déposer les fichiers |
-| message de consentement (RGPD) | AdSense et AdMob, « Confidentialité et messages » | obligatoire en Europe (plateforme certifiée par Google) ; côté application : `requestConsentInfo` / `showConsentForm` du greffon |
-| compte AdMob, application Android, bloc bannière | AdMob | puis `NIHONJO_ADMOB_APP` et l'identifiant du bloc dans le front |
-| politique de confidentialité publique | site | exigée par le Play Store (comptes, connexion Google, publicités) |
-| page publique « supprimer son compte » | site | exigée par le Play Store pour une application qui crée des comptes ; la suppression dans « Mon compte » existe déjà |
-| construction **release** : `.aab` signé (clé d'envoi), `versionCode` qui augmente | `.bat` | aujourd'hui : APK de debug |
-| SHA-1 de la clé d'envoi ET de la clé de signature Play dans Firebase | console Firebase | sinon « [16] Account reauth failed », comme le 26/10 |
+| message de consentement (RGPD) | AdSense et AdMob, « Confidentialité et messages » | obligatoire en Europe (plateforme certifiée par Google) ; José (BL-025) : un bouton « Ne pas autoriser » au même niveau que « Autoriser ». Côté application : **fait (BL-033, 30/11)**, `publicites.js` |
+| compte AdMob, application Android, bloc bannière | AdMob | José (BL-025) ; puis `NIHONJO_ADMOB_APP` et `NIHONJO_ADMOB_BANNIERE` au `.bat` (ou les valeurs par défaut du `.bat` et de `assets/js/config_publicites.js`) |
+| politique de confidentialité publique | site | **faite (BL-024, 30/11)** : `https://nihonjo.odyvresse.com/legal/confidentialite.html` ; à saisir dans la Play Console (BL-027) |
+| page publique « supprimer son compte » | site | **faite (BL-024, 30/11)** : `https://nihonjo.odyvresse.com/legal/supprimer-compte.html` ; à saisir dans « Sécurité des données » (BL-027) |
+| construction **release** : `.aab` signé (clé d'envoi), `versionCode` qui augmente | `.bat` | **faite (BL-026, 30/11)** : voir « La version release » |
+| SHA-1 de la clé d'envoi ET de la clé de signature Play dans Firebase | console Firebase | José (BL-026) ; sinon « [16] Account reauth failed », comme le 26/10. Les valeurs : `sortie_android\empreintes_sha1.txt` |
 | compte Google de test pour les vérificateurs | Play Console, « Accès à l'application » | la connexion est obligatoire |
 | 12 testeurs, 14 jours de test fermé | Play Console | pour un compte développeur personnel récent |
 

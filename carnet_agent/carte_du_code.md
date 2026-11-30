@@ -39,6 +39,19 @@ Dans l'application Android (25/10) : même chemin, avec `plateforme.js`
 `seConnecterGoogle` → `seConnecterGoogleNatif` → `greffon('SocialLogin',
 'initialize' puis 'login')` (`Capacitor.nativePromise`) →
 `signInWithCredential` ; Discord retiré de `fournisseursDisponibles`.
+Publicités (30/11, BL-033), application seulement : `demarrer` →
+`publicites.js` `demarrerPublicites` → `greffon('AdMob', 'requestConsentInfo'
+puis 'showConsentForm')` → si `canRequestAds` : `initialize` →
+`ecouterGreffon('AdMob', 'bannerAdSizeChanged')` (→ `--hauteur-pub`) ;
+`rendre` et `viderVue` → `majBanniere(vue)` (`showBanner` / `hideBanner` /
+`resumeBanner`, hors `SANS_BANNIERE`). « Mon compte » →
+`choixPublicitesModifiable` / `revoirChoixPublicites`.
+Rappel quotidien (30/11, BL-012), application seulement : `entrer` (`app.js`),
+`rafraichirSerie` (`vues/reviser.js`), `visibilitychange` caché et « Mon
+compte » (`brancherRappel`) → `rappels.js` `planifierRappels` → `greffon(
+'LocalNotifications', 'cancel')` (ids 1200-1206) → `checkPermissions` (sinon
+`consentementRegle` de `publicites.js` puis `requestPermissions`) → `schedule`
+(7 jours, `motsDus` d'après `etat.mots`). `terminerSession` → `annulerRappels`.
 
 Un 401 en cours de route : `api.js` émet `nihonjo:deconnexion` → `app.js`
 → `afficherConnexion(message)`. Un 404 `compte_inexistant` (l'identité n'a
@@ -134,6 +147,13 @@ mise à jour EN PLACE) :
 - « Réviser ce chapitre » → `cocherSeulement` → `#/reviser` ;
 - crayon → `dialogueModification` → `Depot::modifierChapitre` →
   `renommerChapitreCoche` ; corbeille → `Depot::supprimerChapitre`.
+- bibliothèque (BL-013, 30/11) : ⤒ `[data-publier]` (ses chapitres, pas
+  « Mes mots ») → `dialoguePublication` → `publication.publier` /
+  `publication.retirer` ; le chapitre porte `publication` (`toutesLesDonnees`,
+  LEFT JOIN) → `.detail-publie`. « Parcourir la bibliothèque »
+  `[data-bibliotheque]` → `dialogueBibliotheque` (`publications`, filtre,
+  « Copier » ferme le dialogue) → `publication.copier` →
+  `Depot::copierPublication` → `recharger` → `choisir(nouvelle clé)`.
 
 ### 5 bis. Importer des mots (23/10)
 

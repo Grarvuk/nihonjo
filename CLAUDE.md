@@ -10,7 +10,8 @@ violation **ne lève aucune erreur** : elle produit du code qui tourne et qui
 est faux — ou, pire ici, une base de vocabulaire écrasée. Une demande qui
 « paraît simple » est exactement le cas où l'on saute cette étape.
 
-Vérifier aussi `tickets/INBOX.md` pour de nouveaux tickets à prendre en compte.
+Vérifier aussi `backlog/INBOX.md` pour de nouvelles idées de José à formaliser en tickets
+(skill `backlog`).
 
 # Contexte du projet
 
@@ -114,13 +115,24 @@ affichée en réclame souvent trois).
 | ajoute ou modifie un **exercice**, la vérification des réponses, la progression, l'exercice d'écriture, la **page des kana** ou le **jeu des kana** | `.claude/skills/exercices-nihonjo/SKILL.md` |
 | **ajoute du vocabulaire** (une page du livre, une liste de mots), importe/exporte, migre des données, sauvegarde/restaure | `.claude/skills/vocabulaire-nihonjo/SKILL.md` |
 | écrit ou met à jour un **`.md`** du projet, ou commente du code | `.claude/skills/redaction-doc-agents/SKILL.md` |
+| s'apprête à coder un **problème générique** (dates, formats de fichiers, images, validation, composant d'interface…), **ajoute ou met à jour une bibliothèque**, ou vérifie les **licences** | `.claude/skills/reutiliser-avant-de-coder/SKILL.md` |
+| cite un ticket (`BL-NNN`, ancien `T-NNN`), demande ce qui reste, signale un défaut, **ferme une tâche** ou traite l'INBOX | `.claude/skills/backlog/SKILL.md` |
 
 La doc de conception, une mécanique par fichier, est dans `doc_pour_agents/`
-(architecture, schéma, API, comptes et connexion, exercices, données et
-migration, déploiement).
+(index : `doc_pour_agents/README.md` ; les décisions dans `doc_pour_agents/decisions/`).
 
 ⚠️ **Un skill n'est pas un prompt.** Un skill est choisi par l'agent d'après la
 demande, et ne se lance pas : il informe le travail en cours.
+
+# BIBLIOTHÈQUES : RÉUTILISER AVANT DE CODER
+
+Règle de José (29/11/2026) : ne pas réinventer la roue. Un problème générique déjà résolu prend une bibliothèque
+entretenue, **à condition que sa licence permette un usage commercial sans rien devoir** (MIT, BSD, Apache-2.0,
+ISC…) ; copyleft faible (LGPL, MPL) seulement non modifié, comme paquet séparé ; GPL, AGPL, non commerciale,
+propriétaire ou inconnue : refusées. Gratuite sous un seuil de chiffre d'affaires : seulement si le seuil est haut
+(≥ 1 000 000 €/an), noté dans `doc_pour_agents/registre_licences.md` avec un ticket. Aucune ne convient → la faire
+soi-même et dire pourquoi. Pour quelques lignes, pas de dépendance. Après tout ajout : `python scripts/check_licenses.py .`
+(skill `reutiliser-avant-de-coder`).
 
 # CARNET DE L'AGENT
 
@@ -142,8 +154,31 @@ Il est sous git, dans ce dépôt (à la différence de celui d'odyvresse_all).
 # PÉRIMÈTRE
 
 Faire ce qui est demandé, et **rien d'autre**. Un défaut trouvé en chemin se
-**signale** (et se note dans `carnet_agent/en_suspens.md`), il ne se corrige
-pas dans la foulée : deux intentions dans un même lot rendent la relecture
+**signale** (un ticket `backlog/todo/` s'il est sûr, `carnet_agent/en_suspens.md`
+s'il reste à vérifier : § BACKLOG), il ne se corrige pas dans la foulée : deux intentions dans un même lot rendent la relecture
 impossible. Vaut dans les deux sens — une tâche de doc ne devient pas une
 passe de correction du code, une tâche de code ne devient pas une réécriture
 de la prose alentour.
+
+# BACKLOG
+
+Le travail à faire vit dans `backlog/`, **un fichier par ticket** (organisation
+de la référence `over-9000-tokens-main`, depuis le 14/11/2026 ; avant :
+`tickets/`, et **T-NNN = BL-NNN**, même numéro) :
+
+- `backlog/index.md` (**généré**) : les tâches ouvertes par gravité — le point
+  d'entrée. `backlog/done/index.md` (**généré**) : les tâches faites, et si José
+  les a validées.
+- `backlog/todo/BL-NNN.md`, `backlog/done/BL-NNN.md` : en-tête (`severity`,
+  `secteur`…) et détail. Un numéro ne sert qu'une fois ; un ticket ne se
+  supprime jamais.
+- `backlog/humain/BL-NNN.md` : ce que seul José peut faire (compte, argent,
+  signature, décision, publication). Les agents ne les prennent pas ; un agent
+  bloqué y déplace sa tâche, avec la raison (`backlog/README.md`).
+- `backlog/INBOX.md` : les idées brutes de José.
+
+Ne jamais modifier les `index.md` à la main : changer les tickets, puis
+`bash scripts/backlog-index.sh`. Un défaut trouvé et pas corrigé (PÉRIMÈTRE)
+devient un ticket de `todo/` s'il est sûr, une note de
+`carnet_agent/en_suspens.md` s'il reste à vérifier. Format et cycle :
+`backlog/README.md` et le skill `backlog`.

@@ -34,7 +34,7 @@ la version exportable). À la différence de celui-là, **il est sous git**.
 | `carte_du_code.md` | les flux (démarrage et connexion, exercice, écriture, lexique, chapitres, données, reprise v1, kana) et leurs points d'entrée | avant de chercher où se passe quelque chose |
 | `recettes.md` | les fichiers à toucher pour les tâches qui reviennent (action API, migration, exercice, écran, page du manuel…) | avant d'écrire une tâche de ce type |
 | `glossaire.md` | le vocabulaire du projet (amorce, origine, masu, reprise v1…) | quand un mot m'arrête |
-| `en_suspens.md` | ce qui a été signalé sans être corrigé, livré sans être vérifié | au début d'une tâche du même domaine ; quand José dit « ça ne marche pas » |
+| `en_suspens.md` | ce qui a été livré sans être vérifié, les défauts soupçonnés à vérifier (un défaut sûr : un ticket `backlog/todo/`) | au début d'une tâche du même domaine ; quand José dit « ça ne marche pas » |
 | `environnement.md` | ce que chaque outil permet ou non, les commandes qui marchent | avant de lancer des tests, un navigateur, Docker |
 | `travailler_avec_jose.md` | sa façon de demander, de tester, ce qui l'aide | quand une demande est ambiguë |
 | `idees.md` | ce qui rendrait les agents (et l'application) plus efficaces, leçons à promouvoir | quand j'ai un moment, ou si José demande quoi améliorer |
@@ -60,9 +60,10 @@ réponse est « non » partout, ne rien écrire.
 
 1. **Quelque chose m'a coûté ?** → une entrée dans `journal/` ; si la leçon
    est générale, un réflexe ci-dessous ou une ligne du fichier concerné.
-2. **J'ai signalé un défaut sans le corriger (PÉRIMÈTRE), ou livré sans
-   pouvoir vérifier ?** → `en_suspens.md`. **Réglé un point qui y était ?**
-   → le barrer, daté.
+2. **J'ai trouvé un défaut sans le corriger (PÉRIMÈTRE) ?** → s'il est sûr,
+   un ticket `backlog/todo/BL-NNN.md` (skill `backlog`) ; s'il reste à
+   vérifier, `en_suspens.md`. **Livré sans pouvoir vérifier ?** →
+   `en_suspens.md`. **Réglé un point qui y était ?** → le barrer, daté.
 3. **Appris quelque chose de l'outil ?** → `environnement.md`, section de
    MON outil.
 4. **Cherché longtemps où se passait quelque chose, ou quels fichiers

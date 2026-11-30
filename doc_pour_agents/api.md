@@ -62,7 +62,7 @@ compte.
 | `compte.creer` | POST | `{}` | `{ utilisateur, nouveau }` ; déjà inscrit : `nouveau: false` | `Authentification::inscrire` | **public** (une identité Google, Discord en attente ou dev est requise, sinon 401) |
 | `deconnexion` | POST | `{}` | `null` (efface les cookies de session) | `Authentification::deconnecter` | **public** |
 | `discord.attente` | GET | — | `{ nom, email, photo, fournisseur }` ou `null` | `Authentification::attenteDiscord` | **public** |
-| `donnees` | GET | — | `{ utilisateur, categories, chapitres, mots, kana, kanji, preferences }` (assure d'abord « Mes mots ») | `toutesLesDonnees` | compte |
+| `donnees` | GET | — | `{ utilisateur, categories, chapitres, mots, kana, kanji, serie, preferences }` (assure d'abord « Mes mots » ; `serie` : comme l'action `serie`) | `toutesLesDonnees` | compte |
 | `moi` | GET | — | `{ id, nom (affiché), nom_fournisseur, pseudo, email, photo, fournisseur, role, cree_le }` — jamais l'uid | `moi` | compte |
 | `compte.profil` | GET | — | `{ compte, contenu: { mots, chapitres, acquis, a_revoir, en_cours, kana_acquis, kanji_acquis } }` | `profil` | compte |
 | `compte.modifier` | POST | `{ pseudo }` (40 caractères, vide = nom du fournisseur) | comme `moi` | `modifierPseudo` | compte |
@@ -70,10 +70,11 @@ compte.
 | `comptes.lister` | GET | — | `{ comptes: [{ …moi, reclame, contenu }], moi }` | `listerComptes` | admin |
 | `comptes.role` | POST | `{ id, role: "membre"\|"admin" }` | le compte | `changerRoleCompte` | admin ; 409 au dernier administrateur |
 | `comptes.supprimer` | POST | `{ id }` | comme `compte.supprimer` | `supprimerUnCompte` | admin ; pas soi-même (400), pas le dernier administrateur (409) |
-| `sauvegarde` | GET | — | `{ format: "nihonjo_sauvegarde", version_schema, utilisateurs, categories, chapitres, mots, progression, kana, kanji, preferences }` | `sauvegarde` | admin |
+| `serie` | GET | — | `{ jours, aujourdhui, objectif, repos_pris }` : la série de jours de l'accueil (BL-011) — jours tenus de suite, réponses du jour, objectif (préférence `objectif_jour`, 10 par défaut), jour de repos de la semaine déjà pris | `serieDesJours` | compte |
+| `sauvegarde` | GET | — | `{ format: "nihonjo_sauvegarde", version_schema, utilisateurs, categories, chapitres, mots, progression, kana, kanji, preferences, activite, publications }` | `sauvegarde` | admin |
 | `mot.enregistrer` | POST | un mot (sans `id` = création) | le mot — un mot du compte est **toujours** dans « Mes mots », quoi qu'envoie le navigateur | `enregistrerMot` | ses mots ; cours : admin |
 | `mot.supprimer` | POST | `{ id }` | `null` | `supprimerMot` | idem |
-| `progression.resultat` | POST | `{ mot_id, reussite, niveau?, autre_alphabet? }` — `niveau` : `reconnaissance` (défaut), `rappel`, `production` ; inconnu → 400. `autre_alphabet: true` : le bon mot dans l'autre syllabaire (en cours, série à 0, jamais acquis ainsi) | la progression (`statut` — dont `a rafraichir`, calculé —, compteurs, `serie`, `production`, `acquis_le`, `valide_le`, `rafraichissements`, `prochaine_revision`) | `enregistrerResultat` | compte |
+| `progression.resultat` | POST | `{ mot_id, reussite, niveau?, autre_alphabet? }` — `niveau` : `reconnaissance` (défaut), `rappel`, `production` ; inconnu → 400. `autre_alphabet: true` : le bon mot dans l'autre syllabaire (en cours, série à 0, jamais acquis ainsi) | la progression (`statut` — dont `a rafraichir`, calculé —, compteurs, `serie`, `production`, `acquis_le`, `valide_le`, `rafraichissements`, `prochaine_revision`) ; compte aussi une réponse du jour (`activite_jour`, série de l'accueil) | `enregistrerResultat` | compte |
 | `progression.definir` | POST | `{ mot_id, statut }` (`non acquis`, `en cours`, `a revoir`, `acquis` ; pas `a rafraichir`) | la progression | `definirStatut` | compte |
 | `progression.fusionner` | POST | `{ elements: [{ mot_id, statut }] }` | `{ acquis, en_cours, a_revoir, inchanges }` | `fusionnerStatuts` | compte |
 | `kanji.resultat` | POST | `{ kanji, exercice: "sens"\|"lecture"\|"choix", reussite }` — un seul kanji (CJK), sinon 400 | `{ kanji, statut, serie_sens, serie_lecture, nb_reussites, nb_echecs, acquis_le, derniere_revision }` | `enregistrerKanji` | compte |
@@ -83,6 +84,10 @@ compte.
 | `chapitre.supprimer` | POST | `{ id }` | `{ mots_supprimes, mots_detaches }` ; « Mes mots » refusé | `supprimerChapitre` | idem |
 | `chapitre.ajouterMots` | POST | `{ id, mots: [ids] }` (5 000 au plus) | `{ ajoutes, deja, refuses }` — refusés : invisibles, ou mot du compte vers le cours | `ajouterMotsAuChapitre` | chapitre modifiable |
 | `chapitre.retirerMots` | POST | `{ id, mots: [ids] }` | `{ retires, gardes }` — gardés : les mots du compte dans « Mes mots » | `retirerMotsDuChapitre` | chapitre modifiable |
+| `publications` | GET | — | `{ publications: [{ id, nom, categorie, manuel, lecon, auteur (pseudo, ou null), nb_mots, nb_copies, publie_le, apercu: [{ fr, jp }] (8 au plus), mienne, retirable }] }` — jamais l'adresse ni le nom chez le fournisseur ; la bibliothèque de chapitres partagés (BL-013) | `listerPublications` | compte |
+| `publication.publier` | POST | `{ chapitre, manuel?, lecon? }` (60 caractères chacun, sans `<` `>`) | `{ id, chapitre, manuel, lecon }` ; déjà publié : met à jour | `publierChapitre` | ses chapitres seulement, ni « Mes mots », ni vide ; un chapitre du cours : 400 |
+| `publication.retirer` | POST | `{ id }` | `{ id, retiree }` (le chapitre reste) | `retirerPublication` | son auteur ou un admin, sinon 403 |
+| `publication.copier` | POST | `{ id }` | `{ id (clé du nouveau chapitre), nb_mots, crees, repris }` — mots du cours rangés tels quels, ceux de l'auteur **recréés** dans le compte (ou repris si identiques), tous dans « Mes mots » | `copierPublication` | compte ; sa propre publication : 409 |
 | `preference.ecrire` | POST | `{ cle, valeur }` (`null` efface) | `{ cle }` | `ecrirePreference` | compte ; clé de `CLES_PREFERENCES`, 64 Ko |
 | `import.mots` | POST | `{ mots, mode: "ajouter"\|"ecraser", categories_chapitres?, cible?: "perso"\|"cours", chapitres?: [clés], nouveau_chapitre?: nom }` (5 000 mots au plus) | `{ crees, fusionnes, ignores, chapitre }` (`chapitre` : clé du nouveau) | `importerMots` | compte ; `cours` : admin ; `chapitres` : les siens (cours : ceux du cours), sinon 403 |
 | `restauration` | POST | une sauvegarde complète (v1 ou v2) | `{ mots, comptes }` | `restaurer` | admin |
@@ -123,7 +128,7 @@ l'emportent s'ils sont là aussi).
 | 403 | mot ou chapitre du cours modifié par un membre ; action réservée aux administrateurs |
 | 404 | action inconnue ; mot ou chapitre absent **ou d'un autre compte** (on ne dit pas qu'il existe) ; `code: compte_inexistant` : l'identité n'a pas de compte (l'interface propose de le créer) ; `code: discord_absent` |
 | 405 | mauvais verbe |
-| 409 | chapitre déjà existant (création, renommage) ; `code: dernier_admin` (retirer le rôle du dernier administrateur, le supprimer) |
+| 409 | chapitre déjà existant (création, renommage) ; copier sa propre publication ; `code: dernier_admin` (retirer le rôle du dernier administrateur, le supprimer) |
 | 415 | écriture sans `Content-Type: application/json` |
 | 500 | toute autre exception ; message réel renvoyé et écrit dans le journal d'erreurs PHP |
 

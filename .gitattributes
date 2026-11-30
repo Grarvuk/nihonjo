@@ -16,6 +16,8 @@
 *.md   text eol=lf working-tree-encoding=UTF-8
 *.php  text eol=lf working-tree-encoding=UTF-8
 *.mjs  text eol=lf working-tree-encoding=UTF-8
+# Scripts bash (scripts/backlog-index.sh…) : LF, sinon Git Bash lit « $'\r' » et s'arrête
+*.sh   text eol=lf
 # Fichiers de commandes Windows : CRLF obligatoire, sinon cmd.exe saute des lignes
 # (les etiquettes « :xxx » et les « goto » se lisent mal avec des fins LF).
 *.bat  text eol=crlf

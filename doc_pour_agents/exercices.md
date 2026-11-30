@@ -188,6 +188,27 @@ tourner Nouveau → En cours → Acquis → À revoir → Nouveau ; « À rafra�
 → Acquis (revu aujourd'hui). `progression.definir`, sans toucher aux
 compteurs ; les paliers suivent (`Depot::champsPourStatut`).
 
+### La série de jours et l'objectif du jour (30/11/2026, BL-011)
+
+À côté des anneaux de l'accueil : une pastille 火 « 4 jours de suite » et une
+barre « 7 / 10 mots aujourd'hui ». Tout se calcule **au serveur**
+(`Depot::serieDesJours`, action `serie`, aussi dans `donnees`) :
+
+- chaque `progression.resultat` (juste ou non, exercices et paires) ajoute
+  une réponse au jour de Paris (`activite_jour`) ; les kana et les kanjis ne
+  comptent pas (« mots aujourd'hui ») ;
+- un jour est **tenu** s'il a au moins `objectif` réponses (préférence
+  `objectif_jour`, 10 par défaut, « changer » sur l'accueil) ;
+- on remonte depuis hier : un jour tenu compte ; un jour manqué est
+  **pardonné s'il est le seul de sa semaine** (lundi → dimanche, le jour de
+  repos), un second manque arrête la série ; aujourd'hui compte s'il est
+  tenu et ne casse rien sinon ;
+- l'objectif du moment vaut pour les jours passés : le baisser peut
+  allonger la série (rien d'autre n'est stocké que les compteurs).
+
+L'accueil affiche la série arrivée avec `donnees`, puis la relit
+(`rafraichirSerie`) : les réponses données depuis le chargement y sont.
+
 Couleurs : `--rafraichir` (lavande) et `--encours` (bleu ciel) à côté de
 `--acquis`, `--revoir`, `--nouveau` ; barres, badges, pastilles, anneau de
 l'accueil (`--part-rafraichir`, `--part-encours`).

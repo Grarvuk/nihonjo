@@ -9,6 +9,49 @@ Si ton outil n'a pas encore de section, crée-la.
 - **Claude Code sur le poste de José** : non relevé. Il a sans doute Docker
   (donc l'application sur http://localhost:8080 et la vraie base locale).
   Le premier agent qui y travaille confirme ou infirme ici.
+  - 30/11/2026 (BL-019) : Node 24, npm, Android Studio (jbr) et le SDK sont
+    là ; `creer_application_android.bat` compile l'APK jusqu'au bout. ⚠️ Claude
+    Code pose `NoDefaultCurrentDirectoryInExePath=1` : `call gradlew.bat`
+    (étape 6/6) répond « 'gradlew.bat' n'est pas reconnu ». La retirer avant de
+    lancer : en PowerShell, `Remove-Item Env:NoDefaultCurrentDirectoryInExePath`,
+    puis `"`r`n" | & "$env:SystemRoot\System32\cmd.exe" /c "…\creer_application_android.bat"`
+    (l'entrée nourrit les `pause`). Lancé à la main par José, rien de tel.
+  - 30/11/2026 (BL-026) : le `.bat` appelle désormais `call .\gradlew.bat` ;
+    plus besoin de retirer la variable. Il se lance depuis PowerShell par
+    `cmd /c "`"$PWD\creer_application_android.bat`" < nul 2>&1"` (chemin
+    complet : même cause, un nom seul n'est pas trouvé ; `< nul` passe les
+    `pause`). ⚠️ Dans un heredoc du Bash de Claude Code, `\\` devient `\` :
+    un script Python passé ainsi perd ses barres obliques inverses doublées
+    (« malformed \N character escape »). Utiliser l'outil Edit.
+  - 30/11/2026 (BL-011) : **ni PHP ni Playwright sur le poste** ; Docker oui.
+    Depuis le Bash de Claude Code (`export MSYS_NO_PATHCONV=1`, sinon `/app`
+    devient un chemin Windows) :
+    essais de l'API : `docker run --rm -v "$(pwd -W):/app" -w /app php:8.3-cli php tests/api_test.php` ;
+    parcours : un réseau (`docker network create nihonjo-essai`), le serveur
+    `docker run -d --name nihonjo-essai-php --network nihonjo-essai -v "$(pwd -W):/app" -w /app -e NIHONJO_AUTH=dev -e NIHONJO_BASE=/tmp/essai.sqlite php:8.3-cli php -S 0.0.0.0:8765 -t .`,
+    puis `mcr.microsoft.com/playwright/python:v1.48.0-jammy` avec
+    `NIHONJO_URL=http://nihonjo-essai-php:8765/` (`pip install playwright==1.48.0`
+    d'abord). ⚠️ Base à effacer entre deux passages
+    (`docker exec nihonjo-essai-php rm -f /tmp/essai.sqlite`). ⚠️ L'adresse
+    n'étant pas `localhost`, la page n'est pas un « contexte sûr » :
+    `navigator.clipboard` n'existe pas et le parcours s'arrête à « texte
+    pour l'IA copié » (section Importer) — tout ce qui précède est éprouvé.
+    « clic sur l'état : il change » (Liste) a échoué une fois sur trois
+    passages : attente de 400 ms un peu courte, pas un défaut.
+  - 30/11/2026 (BL-013) : pour passer le presse-papiers (section Importer),
+    lancer le conteneur Playwright **dans le réseau du serveur** :
+    `docker run --rm --network container:nihonjo-essai-php -v "$(pwd -W):/app" -w /app mcr.microsoft.com/playwright/python:v1.48.0-jammy bash -c "pip install -q playwright==1.48.0; python3 tests/parcours_navigateur.py"`
+    — l'adresse par défaut `127.0.0.1:8765` est alors un contexte sûr, et le
+    parcours va au bout (« Console : propre, ÉCHECS : aucun »). Un passage sur
+    deux a donné « choix de lecture réussi : en cours » en échec, puis plus :
+    instable, pas lié au lot (déjà dans `en_suspens.md`, 12/11).
+  - 30/11/2026 (BL-012) : `tests/application_simulee.py` lance lui-même
+    `php -S` et Chromium : il tourne dans l'image Playwright si l'on y
+    installe PHP **avec mbstring** (sans `php-mbstring`, l'inscription répond
+    500 et le test attend `.puce-chapitre` 30 s, sans dire pourquoi) :
+    `docker run --rm -v "$(pwd -W):/app" -w /app mcr.microsoft.com/playwright/python:v1.48.0-jammy bash -c "apt-get update -qq && apt-get install -y -qq php-cli php-sqlite3 php-mbstring && pip install -q playwright==1.48.0 && python3 tests/application_simulee.py"`
+    (avec `MSYS_NO_PATHCONV=1`). Les heures y sont affichées en AM/PM (locale
+    du conteneur), pas sur un téléphone français.
 - **Cowork** (bac à sable Linux, dossiers montés) : non relevé pour ce
   projet ; voir la section Cowork de `../odyvresse_all/carnet_agent/environnement.md`,
   probablement proche (montage lent, `rm` refusé sans permission).

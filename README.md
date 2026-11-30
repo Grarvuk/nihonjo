@@ -80,6 +80,7 @@ progression et réglages sont dans la base, rattachés au compte.
 | les mécaniques (schéma, API, comptes et connexion, exercices, données, déploiement) | `doc_pour_agents/` |
 | ce qui a changé et pourquoi | `CHANGEMENTS_2026-10.md` |
 | couleurs, polices, règles visuelles | `CHARTE_GRAPHIQUE.md` |
-| décisions, tâches | `tickets/` |
+| décisions | `doc_pour_agents/decisions/` |
+| tâches (un fichier par ticket) | `backlog/` (`index.md` pour commencer) |
 | consignes pour les agents IA | `CLAUDE.md`, `.claude/skills/`, `carnet_agent/` |
 | essais | `php tests/api_test.php`, `tests/parcours_navigateur.py` (serveur lancé avec `NIHONJO_AUTH=dev`) |

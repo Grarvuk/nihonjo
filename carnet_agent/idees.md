@@ -24,7 +24,7 @@ Le plus utile en haut. Barrer et dater ce qui est fait ou écarté.
    comptes : une restauration remplace la base de tout le monde.
 7. ~~**Un écran « Comptes » pour l'administrateur** : voir qui s'est connecté,
    donner ou retirer le rôle administrateur~~ — fait le 24/10 : « Gérer les
-   comptes » (`vues/comptes.js`, T-010).
+   comptes » (`vues/comptes.js`, BL-010).
 8. **Les katakana étendus** (ファ, ティ, ヴ…) dans la page et le jeu des kana :
    ils n'ont pas de hiragana, donc une liste à part dans `syllabaires.js`.
 9. **Le jeu des kana à l'envers** : la lecture s'affiche, on choisit le

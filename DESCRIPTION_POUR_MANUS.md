@@ -269,5 +269,5 @@ La documentation du projet, à lire avant de toucher aux comptes :
   consoles Firebase et Discord.
 - `.claude/skills/comptes-et-connexion-nihonjo/SKILL.md` : la fiche de
   travail, avec le tableau « symptôme → cause ».
-- `tickets/decisions/D-002-comptes-firebase.md` : pourquoi ces choix.
+- `doc_pour_agents/decisions/D-002-comptes-firebase.md` : pourquoi ces choix.
 - `carnet_agent/en_suspens.md` : ce qui est livré sans avoir pu être vérifié.

@@ -6,7 +6,7 @@ description: Toucher à la connexion de Nihonjo (Google/Firebase, Discord, jeton
 # Comptes et connexion
 
 Référence : `doc_pour_agents/comptes_et_connexion.md` (les deux flux, les
-actions, les cookies, les trois modes). Décision : `tickets/decisions/D-002-comptes-firebase.md`.
+actions, les cookies, les trois modes). Décision : `doc_pour_agents/decisions/D-002-comptes-firebase.md`.
 Modèle suivi : Odyvresse (`odyvresse_all/compte-auth.service.ts`, écrans
 `connection` et `profil` ; Discord de `deckolector/doc_pour_agents/connexion_utilisateur.md`).
 

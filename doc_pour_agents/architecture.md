@@ -119,6 +119,8 @@ déjà ; depuis le schéma v3, les **préférences** aussi : table `preference`
 | `kanji_niveau` | groupe affiché sur la page Kanji | `vues/kanji.js` |
 | `jeu_kanji` | réglages du jeu des kanjis (exercice, groupe, nombre) | `vues/jeu_kanji.js` → `reglagesJeuKanji` |
 | `dernier_mode` | dernier exercice lancé d'une carte : celui du grand bouton | `vues/reviser.js` |
+| `objectif_jour` | réponses par jour pour tenir la série (entier, 1 à 500 ; absente : 10) | **le serveur** (`Depot::serieDesJours`) ; écrite par « changer » sur l'accueil (`vues/reviser.js`) |
+| `rappel` | rappel quotidien de l'application Android : `{ actif, heure: "HH:MM" }` (absente : actif, 19:00) | `rappels.js` → `reglageRappel` ; écrite par « Mon compte » (`vues/compte.js`, section visible dans l'application seulement) |
 | `migration_v1` | bilan de la reprise des données v1 | `migration_navigateur.js` |
 
 Accès : `preference(cle, defaut)` (lecture de la copie arrivée avec

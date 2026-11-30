@@ -96,3 +96,4 @@ Les mots du code et des conversations qui ne se devinent pas. Relevé le
 | **reprise v1** / **migration navigateur** | import, depuis le bandeau de l'accueil, de ce que la v1 a laissé dans un navigateur (`migration_navigateur.js`) |
 | **NihonjoDB** | le nom de l'IndexedDB de la v1 |
 | **copies** | les mots du cours que la v1 clonait dans le lexique perso en peuplant un chapitre ; fusionnés à la reprise |
+| **BL-NNN / T-NNN** | un ticket du backlog (`backlog/todo/`, `backlog/done/`) ; jusqu'au 14/11/2026 il s'appelait T-NNN, dans `tickets/` : même numéro (`CHANGEMENTS_2026-11.md`, § 3) |

@@ -1,6 +1,6 @@
 ---
 name: redaction-doc-agents
-description: Écrire ou mettre à jour la documentation et les commentaires de code de Nihonjo — CLAUDE.md, contexte.md, doc_pour_agents/, CHANGEMENTS_AAAA-MM.md, CHARTE_GRAPHIQUE.md, tickets, carnet_agent, en-têtes de fonction. À utiliser dès qu'un .md du projet est créé ou modifié, ou qu'un commentaire est ajouté au code.
+description: Écrire ou mettre à jour la documentation et les commentaires de code de Nihonjo — CLAUDE.md, contexte.md, doc_pour_agents/, CHANGEMENTS_AAAA-MM.md, CHARTE_GRAPHIQUE.md, backlog, carnet_agent, en-têtes de fonction. À utiliser dès qu'un .md du projet est créé ou modifié, ou qu'un commentaire est ajouté au code.
 ---
 
 # Écrire la doc et les commentaires de Nihonjo
@@ -53,7 +53,8 @@ contre-intuitif. Trois ⚠️ à la suite sans incident raconté : deux de trop.
 | `.claude/skills/*/SKILL.md` | comment travailler sur une classe de tâche, les pièges |
 | `CHARTE_GRAPHIQUE.md` | jetons, polices, règles visuelles |
 | `CHANGEMENTS_AAAA-MM.md` | le journal mensuel, orienté « pourquoi » |
-| `tickets/` | le travail à faire (INBOX, BACKLOG, tâches, décisions), pas la doc |
+| `backlog/` | le travail à faire, un fichier par ticket (skill `backlog`), pas la doc |
+| `doc_pour_agents/decisions/` | une décision d'architecture par fichier |
 | `carnet_agent/` | les notes de travail des agents (voir son `LISEZ-MOI.md`) |
 
 ⚠️ **Mettre à jour la doc fait partie du travail, pas après.** Une section qui
@@ -63,6 +64,7 @@ qui le décrit.
 ## ⚠️ Documenter n'est pas corriger
 
 Une tâche de doc porte sur les `.md`. Un défaut découvert en rédigeant se
-**signale** (et se note dans `carnet_agent/en_suspens.md`), il ne se corrige
-pas dans la foulée. Et l'inverse : une tâche de code ne devient pas une
-réécriture de la prose alentour.
+**signale**, il ne se corrige pas dans la foulée : s'il est sûr, il devient un
+ticket `backlog/todo/BL-NNN.md` (skill `backlog`) ; s'il reste à vérifier, une
+note de `carnet_agent/en_suspens.md`. Et l'inverse : une tâche de code ne
+devient pas une réécriture de la prose alentour.
