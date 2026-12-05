@@ -19,6 +19,13 @@ application_android/node_modules/
 application_android/www/
 application_android/android/
 sortie_android/
+# Clé d'envoi du Play Store (BL-026) : elle vit hors du dépôt (%USERPROFILE%/.nihonjo/) ;
+# ceci n'est qu'un garde-fou si quelqu'un l'y copiait.
+*.jks
+*.keystore
+cle_envoi_nihonjo.properties
 # Version de production (construire_version_prod.bat) : se refait à chaque fois.
 version_prod/
 nihonjo_prod_*.zip
+# Caches de Python (outils/, tests/).
+__pycache__/
