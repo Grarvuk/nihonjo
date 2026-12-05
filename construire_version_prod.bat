@@ -12,8 +12,8 @@ setlocal EnableExtensions
 ::
 ::  Ce fichier copie dans version_prod\ SEULEMENT ce qui doit partir :
 ::    index.html, manifest.webmanifest, .htaccess (celui de la racine),
-::    assets\, api\ (sans config.local.php), data\.htaccess (et rien
-::    d'autre de data\).
+::    robots.txt, sitemap.xml, assets\, legal\, vocabulaire\, professeurs\,
+::    api\ (sans config.local.php), data\.htaccess (et rien d'autre de data\).
 ::  Avant : les essais de l'API, si Docker tourne (un essai rate = rien
 ::  n'est prepare). Apres : il verifie qu'aucun fichier dangereux n'est
 ::  dans la copie, et en fait un zip.
@@ -67,11 +67,36 @@ copy /y "index.html" "%SORTIE%\" >nul || goto echec
 copy /y "manifest.webmanifest" "%SORTIE%\" >nul || goto echec
 copy /y ".htaccess" "%SORTIE%\" >nul || goto echec
 echo [OK] index.html, manifest.webmanifest, .htaccess
+:: Pour les moteurs de recherche (BL-067) ; sitemap.xml est fabrique par
+:: outils\jlpt\generer_pages_publiques.py.
+copy /y "robots.txt" "%SORTIE%\" >nul || goto echec
+copy /y "sitemap.xml" "%SORTIE%\" >nul || goto echec
+echo [OK] robots.txt, sitemap.xml
 
 :: robocopy : un code de retour de 8 ou plus est une erreur.
 robocopy "assets" "%SORTIE%\assets" %COPIE% >nul
 if errorlevel 8 goto echec
 echo [OK] assets\
+
+:: Les pages legales publiques (BL-024) : sans connexion, adresses saisies
+:: dans la Play Console.
+robocopy "legal" "%SORTIE%\legal" %COPIE% >nul
+if errorlevel 8 goto echec
+echo [OK] legal\
+
+:: Les pages publiques de vocabulaire JLPT N5 (BL-067), fabriquees par
+:: outils\jlpt\generer_pages_publiques.py. Liees depuis l'accueil public.
+robocopy "vocabulaire" "%SORTIE%\vocabulaire" %COPIE% >nul
+if errorlevel 8 goto echec
+if not exist "%SORTIE%\vocabulaire\index.html" goto echec
+echo [OK] vocabulaire\
+
+:: La page publique "Pour les professeurs" (BL-074), ecrite a la main ;
+:: captures et fiche A4 en PDF : outils\captures_professeurs.py.
+robocopy "professeurs" "%SORTIE%\professeurs" %COPIE% >nul
+if errorlevel 8 goto echec
+if not exist "%SORTIE%\professeurs\index.html" goto echec
+echo [OK] professeurs\
 
 robocopy "api" "%SORTIE%\api" %COPIE% /XF "config.local.php" "*.local.php" >nul
 if errorlevel 8 goto echec

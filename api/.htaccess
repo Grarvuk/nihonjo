@@ -1,5 +1,6 @@
-# Les réglages (chemin de la base, éventuels secrets locaux) ne se lisent pas par URL.
-<FilesMatch "^config(\.local)?\.php$">
+# Les réglages (chemin de la base, éventuels secrets locaux) ne se lisent pas par URL,
+# et le défi Discord (BL-050) ne se lance qu'en ligne de commande (tâche planifiée).
+<FilesMatch "^(config(\.local)?|defi_discord)\.php$">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>

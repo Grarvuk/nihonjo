@@ -37,6 +37,28 @@ $config = [
     // compte connecté l'est. À renseigner dans api/config.local.php.
     'administrateurs' => [],
 
+    // Sauvegarde automatique hors d'OVH (BL-032, doc_pour_agents/sauvegarde.md) :
+    // api/sauvegarde_auto.php rend la base à qui présente cette clé.
+    // ⚠️ SECRET (elle lit tous les comptes) : jamais ici ni dans git, dans
+    // api/config.local.php du serveur ('cle_sauvegarde' => '…', 32 caractères
+    // au moins). Vide : le point d'accès répond 404.
+    'cle_sauvegarde' => '',
+
+    // « Défi du jour » Discord (BL-050, doc_pour_agents/defi_discord.md) :
+    // api/defi_discord.php, lancé chaque jour par la tâche planifiée d'OVH,
+    // envoie `nombre` mots du cours (chapitre `chapitre` s'il existe, sinon
+    // tout le cours) à chaque webhook, avec `lien`.
+    // ⚠️ Une adresse de webhook est un SECRET (qui la connaît écrit dans le
+    // salon) : jamais ici ni dans git, dans api/config.local.php du serveur
+    // ('defi_discord' => ['webhooks' => ['https://discord.com/api/webhooks/…']]).
+    // Vide : rien ne part.
+    'defi_discord' => [
+        'webhooks' => [],
+        'lien'     => 'https://nihonjo.odyvresse.com/',
+        'nombre'   => 5,
+        'chapitre' => 'JLPT_N5',
+    ],
+
     // Cache des certificats publics de Google (vérification des jetons).
     // null : à côté de la base (calculé plus bas).
     'chemin_certificats' => null,
@@ -74,12 +96,14 @@ $config = [
 if (is_file(__DIR__ . '/config.local.php')) {
     $local = require __DIR__ . '/config.local.php';
     if (is_array($local)) {
-        // Fusion au premier niveau, sauf « discord » : un config.local.php qui
-        // ne donne que le secret garde le client_id ci-dessus.
-        $discord = $config['discord'];
+        // Fusion au premier niveau, sauf « discord » et « defi_discord » : un
+        // config.local.php qui ne donne que le secret garde le reste ci-dessus.
+        $avant = $config;
         $config = array_merge($config, $local);
-        if (isset($local['discord']) && is_array($local['discord'])) {
-            $config['discord'] = array_merge($discord, $local['discord']);
+        foreach (['discord', 'defi_discord'] as $cle) {
+            if (isset($local[$cle]) && is_array($local[$cle])) {
+                $config[$cle] = array_merge($avant[$cle], $local[$cle]);
+            }
         }
     }
 }

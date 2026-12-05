@@ -3,7 +3,12 @@ services:
     build: .
     container_name: nihonjo_web
     ports:
-      - "8080:80" # L'app sera accessible sur http://localhost:8080
+      # http://localhost:8080, sur CE poste seulement (BL-021, 02/12) : le
+      # port n'est pas ouvert aux autres appareils du réseau local, qui
+      # joindraient sinon la base de tous les comptes. Pour essayer depuis
+      # un téléphone du même réseau, remplacer le temps de l'essai par
+      # "8080:80", puis remettre cette ligne.
+      - "127.0.0.1:8080:80"
     volumes:
       # La base SQLite est le fichier data\nihonjo.sqlite DU POSTE (dossier
       # partagé avec le conteneur, 25/10) : DB Browser for SQLite ouvre la

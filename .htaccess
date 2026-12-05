@@ -30,14 +30,17 @@
   RewriteCond %{HTTP_HOST} ^www\.nihonjo\.odyvresse\.com$ [NC]
   RewriteRule ^(.*)$ https://nihonjo.odyvresse.com/$1 [R=302,L]
 
-  # http → https : DÉSACTIVÉ, par prudence. Si le serveur ne voit pas le bon
-  # port derrière les équipements d'OVH, la règle renverrait vers https en
-  # boucle (« trop de redirections ») et le site serait de nouveau perdu.
-  # Pour l'essayer : retirer les « # » des trois lignes, envoyer, ouvrir
-  # http://nihonjo.odyvresse.com/ ; en cas de boucle, remettre les « # ».
-  # RewriteCond %{SERVER_PORT} ^80$
-  # RewriteCond %{HTTP_HOST} ^nihonjo\.odyvresse\.com$ [NC]
-  # RewriteRule ^(.*)$ https://nihonjo.odyvresse.com/$1 [R=302,L]
+  # http → https : ACTIVÉ le 30/11/2026 (BL-020). 302 tant que le réglage
+  # n'est pas éprouvé chez OVH. En cas de boucle (« trop de redirections » :
+  # le serveur ne voit pas le port 80 derrière les équipements d'OVH),
+  # remplacer la première condition par
+  #   RewriteCond %{HTTPS} !=on
+  # ou par
+  #   RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  # et, si rien ne marche, remettre les « # » devant les trois lignes.
+  RewriteCond %{SERVER_PORT} ^80$
+  RewriteCond %{HTTP_HOST} ^nihonjo\.odyvresse\.com$ [NC]
+  RewriteRule ^(.*)$ https://nihonjo.odyvresse.com/$1 [R=302,L]
 </IfModule>
 
 
@@ -70,10 +73,33 @@ DirectoryIndex index.html
 </FilesMatch>
 
 
-# --- 5. Quelques en-têtes de sécurité, sans risque ---------------------------
+# --- 5. En-têtes de sécurité ------------------------------------------------
+#
+# BL-020 (30/11/2026). Trois réglages PROVISOIRES, à durcir une fois le site
+# vérifié en ligne (ticket humain BL-034) :
+#  - HSTS à 300 s (5 min) : une erreur ne reste pas gravée dans les
+#    navigateurs. Passer à 31536000 (un an) quand http → https est éprouvé.
+#    Jamais includeSubDomains ni preload : odyvresse.com porte d'autres sites.
+#  - CSP en RAPPORT SEUL (…-Report-Only) : le navigateur signale les
+#    violations dans la console sans rien bloquer. La rendre bloquante
+#    (retirer « -Report-Only ») après une connexion Google ET une connexion
+#    Discord sans violation dans la console.
+#  - 'unsafe-inline' dans style-src : les vues écrivent des attributs
+#    style="…" (masu.js, composants.js, vues/*.js). Aucun script en ligne :
+#    script-src s'en passe.
+# Origines : SDK Firebase (www.gstatic.com) ; sa fenêtre Google
+# (apis.google.com, odyvresse.firebaseapp.com, accounts.google.com) ; ses
+# appels (*.googleapis.com) ; polices Google ; photos des comptes
+# (*.googleusercontent.com, cdn.discordapp.com). Discord : une navigation
+# (location.assign vers api/discord.php), que la CSP ne restreint pas.
+# frame-ancestors est ignoré en rapport seul : X-Frame-Options couvre le
+# cadre en attendant.
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Strict-Transport-Security "max-age=300"
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googleusercontent.com https://cdn.discordapp.com; connect-src 'self' https://*.googleapis.com https://www.gstatic.com https://odyvresse.firebaseapp.com; frame-src https://odyvresse.firebaseapp.com https://accounts.google.com; form-action 'self' https://discord.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
 </IfModule>
 
 
