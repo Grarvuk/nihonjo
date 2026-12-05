@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Nihonjo pour les professeurs — fiche A4</title>
+    <!-- Source de la fiche A4 (BL-074) : outils/captures_professeurs.py la
+         tire en professeurs/nihonjo-fiche-professeurs.pdf (Chromium).
+         Après une modification : relancer ce script, sur une base d'essai.
+         Les jetons (couleurs, polices) viennent de la feuille du site. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="../assets/css/nihonjo.css">
+    <style>
+        @page { size: A4; margin: 12mm 13mm; }
+        html, body { background: #fff; }
+        body { margin: 0; color: var(--encre); font-family: var(--police-ui); font-size: 10.5pt; line-height: 1.4; }
+        .fiche { display: grid; gap: 6mm; }
+        .fiche-tete { display: grid; grid-template-columns: 1fr auto; gap: 4mm; align-items: end; border-bottom: 2px solid var(--ai); padding-bottom: 4mm; }
+        .fiche-marque { font-family: var(--police-titre); font-weight: 800; font-size: 13pt; color: var(--ai-fonce); margin: 0; }
+        .fiche h1 { font-family: var(--police-titre); font-size: 21pt; line-height: 1.12; letter-spacing: -0.01em; margin: 1mm 0 2mm; }
+        .fiche-chapeau { margin: 0; color: var(--encre-2); font-size: 11pt; }
+        .fiche-kanji { font-family: "Noto Sans JP", sans-serif; font-size: 26pt; font-weight: 700; color: var(--ai); letter-spacing: 0.08em; }
+        .etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin: 0; padding: 0; list-style: none; counter-reset: etape; }
+        .etapes li { display: grid; grid-template-rows: auto auto 1fr; gap: 2mm; counter-increment: etape; }
+        .etapes h2 { font-family: var(--police-titre); font-size: 12pt; margin: 0; }
+        .etapes h2::before { content: counter(etape); display: inline-grid; place-items: center; width: 6.5mm; height: 6.5mm; margin-right: 2mm; border-radius: 50%; background: var(--ai); color: #fff; font-size: 10pt; }
+        .etapes p { margin: 0; color: var(--encre-2); font-size: 9.5pt; min-height: 17mm; }
+        .etapes img { width: 100%; height: 104mm; object-fit: cover; object-position: top; border: 1px solid var(--trait-fort); border-radius: 3mm; }
+        .colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+        .colonnes h2 { font-family: var(--police-titre); font-size: 12pt; margin: 0 0 1.5mm; }
+        .colonnes ul { margin: 0; padding-left: 4.5mm; }
+        .colonnes li + li { margin-top: 1mm; }
+        .fiche-pied { display: grid; grid-template-columns: 1fr auto; gap: 4mm; align-items: center; background: var(--ai-pale); border-radius: 3mm; padding: 4mm 5mm; }
+        .fiche-pied p { margin: 0; }
+        .fiche-adresse { font-family: var(--police-titre); font-weight: 800; font-size: 16pt; color: var(--ai-fonce); }
+        .fiche-gratuit { font-weight: 700; text-align: right; }
+    </style>
+</head>
+<body>
+<main class="fiche">
+    <header class="fiche-tete">
+        <div>
+            <p class="fiche-marque">Nihonjo · pour les professeurs</p>
+            <h1>Donnez le vocabulaire de vos cours à toute votre classe, en un code</h1>
+            <p class="fiche-chapeau">Vous choisissez les chapitres ; chaque élève les reçoit dans son compte et les révise à son rythme, corrigé en français. Vous voyez où en est le groupe.</p>
+        </div>
+        <span class="fiche-kanji" lang="ja" aria-hidden="true">日本語</span>
+    </header>
+
+    <ol class="etapes">
+        <li>
+            <h2>Créez le groupe</h2>
+            <p>Menu du compte → « Mes groupes » → un nom, « Créer le groupe ». Nihonjo donne un code de huit caractères à dicter ou à écrire au tableau.</p>
+            <img src="../professeurs/images/creer.jpg" alt="Le groupe créé et son code à donner aux élèves">
+        </li>
+        <li>
+            <h2>Choisissez les chapitres</h2>
+            <p>Les vôtres (vos listes de mots) ou ceux du cours déjà saisis. Un chapitre ajouté plus tard arrive chez les élèves à leur prochaine visite.</p>
+            <img src="../professeurs/images/chapitres.jpg" alt="Le choix des chapitres du groupe">
+        </li>
+        <li>
+            <h2>Suivez la classe</h2>
+            <p>Par chapitre : combien d'élèves l'ont reçu, la part des mots acquis et les notes d'interro, sans aucun nom.</p>
+            <img src="../professeurs/images/suivre.jpg" alt="Le bilan du groupe : membres, mots acquis, notes d'interro">
+        </li>
+    </ol>
+
+    <section class="colonnes">
+        <div>
+            <h2>Côté élève</h2>
+            <ul>
+                <li>Il crée son compte (Google ou Discord), puis « Mes groupes » → il entre le code.</li>
+                <li>Il reçoit une copie des chapitres : il peut y ajouter ses mots, et la garde s'il quitte le groupe.</li>
+                <li>Nihonjo lui redonne chaque mot au moment où il allait l'oublier ; « Faire l'interro » prépare le contrôle, noté sur 20.</li>
+            </ul>
+        </div>
+        <div>
+            <h2>Bon à savoir</h2>
+            <ul>
+                <li>Gratuit, sans abonnement, sur ordinateur et téléphone.</li>
+                <li>Aucun nom d'élève ni adresse n'est montré au professeur : seulement des totaux.</li>
+                <li>Un code qui a trop circulé se change d'un clic ; les membres restent.</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer class="fiche-pied">
+        <p><span class="fiche-adresse">nihonjo.odyvresse.com</span><br>Présentation détaillée : nihonjo.odyvresse.com/professeurs/</p>
+        <p class="fiche-gratuit">Gratuit<br>sans abonnement</p>
+    </footer>
+</main>
+</body>
+</html>

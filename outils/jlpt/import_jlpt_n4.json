@@ -1,0 +1,14273 @@
+{
+ "type": "nihonjo_mots",
+ "source": "Listes JLPT de Jonathan Waller (tanos.co.uk, CC BY) via open-anki-jlpt-decks (Jamie Sinclair, MIT) ; traduction française Nihonjo.",
+ "categories_chapitres": {
+  "JLPT_N4": "JLPT"
+ },
+ "mots": [
+  {
+   "fr": [
+    "marcher sur",
+    "piétiner"
+   ],
+   "jp_romaji": [
+    "fumu"
+   ],
+   "jp_kanji": [
+    "踏む"
+   ],
+   "jp_kana": [
+    "ふむ"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "arrondissement (~ku)"
+   ],
+   "jp_romaji": [
+    "~ku"
+   ],
+   "jp_kanji": [
+    "~区"
+   ],
+   "jp_kana": [
+    "~く"
+   ],
+   "context": "",
+   "thematiques": [
+    "compteur",
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "d'un coup",
+    "directement"
+   ],
+   "jp_romaji": [
+    "sutto"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "すっと"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "voler (dérober)"
+   ],
+   "jp_romaji": [
+    "nusumu"
+   ],
+   "jp_kanji": [
+    "盗む"
+   ],
+   "jp_kana": [
+    "ぬすむ"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "d'habitude",
+    "généralement"
+   ],
+   "jp_romaji": [
+    "taitei"
+   ],
+   "jp_kanji": [
+    "大抵"
+   ],
+   "jp_kana": [
+    "たいてい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "finalement",
+    "enfin"
+   ],
+   "jp_romaji": [
+    "toutou"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "とうとう"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "essence"
+   ],
+   "jp_romaji": [
+    "gasorin"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ガソリン"
+   ],
+   "context": "",
+   "thematiques": [
+    "transport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "sonner",
+    "retentir"
+   ],
+   "jp_romaji": [
+    "naru"
+   ],
+   "jp_kanji": [
+    "鳴る"
+   ],
+   "jp_kana": [
+    "なる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "fermement",
+    "solidement"
+   ],
+   "jp_romaji": [
+    "shikkari"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "しっかり"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "vivre"
+   ],
+   "jp_romaji": [
+    "ikiru"
+   ],
+   "jp_kanji": [
+    "生きる"
+   ],
+   "jp_kana": [
+    "いきる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "amer"
+   ],
+   "jp_romaji": [
+    "nigai"
+   ],
+   "jp_kanji": [
+    "苦い"
+   ],
+   "jp_kana": [
+    "にがい"
+   ],
+   "context": "Adjectif en -i",
+   "thematiques": [
+    "adjectif",
+    "nourriture"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "bouillir"
+   ],
+   "jp_romaji": [
+    "waku"
+   ],
+   "jp_kanji": [
+    "沸く"
+   ],
+   "jp_kana": [
+    "わく"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "opinion",
+    "avis"
+   ],
+   "jp_romaji": [
+    "iken"
+   ],
+   "jp_kanji": [
+    "意見"
+   ],
+   "jp_kana": [
+    "いけん"
+   ],
+   "context": "",
+   "thematiques": [
+    "communication"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "comme je le pensais",
+    "finalement"
+   ],
+   "jp_romaji": [
+    "yahari",
+    "yappari"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "やはり",
+    "やっぱり"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "manga"
+   ],
+   "jp_romaji": [
+    "manga"
+   ],
+   "jp_kanji": [
+    "漫画"
+   ],
+   "jp_kana": [
+    "まんが"
+   ],
+   "context": "",
+   "thematiques": [
+    "divertissement",
+    "lecture",
+    "loisir"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "chaîne stéréo"
+   ],
+   "jp_romaji": [
+    "sutereo"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ステレオ"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "médecine (science)"
+   ],
+   "jp_romaji": [
+    "igaku"
+   ],
+   "jp_kanji": [
+    "医学"
+   ],
+   "jp_kana": [
+    "いがく"
+   ],
+   "context": "",
+   "thematiques": [
+    "santé",
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "manuel",
+    "texte"
+   ],
+   "jp_romaji": [
+    "tekisuto"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "テキスト"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "mois (~tsuki)"
+   ],
+   "jp_romaji": [
+    "~tsuki"
+   ],
+   "jp_kanji": [
+    "~月"
+   ],
+   "jp_kana": [
+    "~つき"
+   ],
+   "context": "",
+   "thematiques": [
+    "compteur",
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "casser",
+    "plier"
+   ],
+   "jp_romaji": [
+    "oru"
+   ],
+   "jp_kanji": [
+    "折る"
+   ],
+   "jp_kana": [
+    "おる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "réunion (~kai)"
+   ],
+   "jp_romaji": [
+    "~kai"
+   ],
+   "jp_kanji": [
+    "~会"
+   ],
+   "jp_kana": [
+    "~かい"
+   ],
+   "context": "",
+   "thematiques": [
+    "compteur"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "demander (humble)",
+    "rendre visite (humble)"
+   ],
+   "jp_romaji": [
+    "ukagau"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "うかがう"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "être entendu",
+    "s'entendre"
+   ],
+   "jp_romaji": [
+    "kikoeru"
+   ],
+   "jp_kanji": [
+    "聞こえる"
+   ],
+   "jp_kana": [
+    "きこえる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "je",
+    "moi (garçon, homme)"
+   ],
+   "jp_romaji": [
+    "boku"
+   ],
+   "jp_kanji": [
+    "僕"
+   ],
+   "jp_kana": [
+    "ぼく"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "sans faute",
+    "à coup sûr"
+   ],
+   "jp_romaji": [
+    "kanarazu"
+   ],
+   "jp_kanji": [
+    "必ず"
+   ],
+   "jp_kana": [
+    "かならず"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "casser",
+    "détruire"
+   ],
+   "jp_romaji": [
+    "kowasu"
+   ],
+   "jp_kanji": [
+    "壊す"
+   ],
+   "jp_kana": [
+    "こわす"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "se fâcher",
+    "gronder"
+   ],
+   "jp_romaji": [
+    "okoru"
+   ],
+   "jp_kanji": [
+    "怒る"
+   ],
+   "jp_kana": [
+    "おこる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "coiffeur (pour hommes)"
+   ],
+   "jp_romaji": [
+    "tokoya"
+   ],
+   "jp_kanji": [
+    "床屋"
+   ],
+   "jp_kana": [
+    "とこや"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "moto"
+   ],
+   "jp_romaji": [
+    "ootobai"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "オートバイ"
+   ],
+   "context": "",
+   "thematiques": [
+    "transport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "exercice physique",
+    "sport"
+   ],
+   "jp_romaji": [
+    "undou"
+   ],
+   "jp_kanji": [
+    "運動"
+   ],
+   "jp_kana": [
+    "うんどう"
+   ],
+   "context": "",
+   "thematiques": [
+    "sport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "cesser",
+    "s'arrêter (pluie)"
+   ],
+   "jp_romaji": [
+    "yamu"
+   ],
+   "jp_kanji": [
+    "止む"
+   ],
+   "jp_kana": [
+    "やむ"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe",
+    "météo"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "si"
+   ],
+   "jp_romaji": [
+    "moshi"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "もし"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "devant",
+    "surface",
+    "dehors"
+   ],
+   "jp_romaji": [
+    "omote"
+   ],
+   "jp_kanji": [
+    "表"
+   ],
+   "jp_kana": [
+    "おもて"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "étudiant"
+   ],
+   "jp_romaji": [
+    "daigakusei"
+   ],
+   "jp_kanji": [
+    "大学生"
+   ],
+   "jp_kana": [
+    "だいがくせい"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne",
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "chauffeur"
+   ],
+   "jp_romaji": [
+    "untenshu"
+   ],
+   "jp_kanji": [
+    "運転手"
+   ],
+   "jp_kana": [
+    "うんてんしゅ"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne",
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "préparation des leçons"
+   ],
+   "jp_romaji": [
+    "yoshuu"
+   ],
+   "jp_kanji": [
+    "予習"
+   ],
+   "jp_kana": [
+    "よしゅう"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "inquiétude",
+    "s'inquiéter"
+   ],
+   "jp_romaji": [
+    "shinpai"
+   ],
+   "jp_kanji": [
+    "心配"
+   ],
+   "jp_kana": [
+    "しんぱい"
+   ],
+   "context": "",
+   "thematiques": [
+    "sentiment"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "autre",
+    "différent"
+   ],
+   "jp_romaji": [
+    "betsu"
+   ],
+   "jp_kanji": [
+    "別"
+   ],
+   "jp_kana": [
+    "べつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "extrêmement"
+   ],
+   "jp_romaji": [
+    "hijouni"
+   ],
+   "jp_kanji": [
+    "非常に"
+   ],
+   "jp_kana": [
+    "ひじょうに"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "maison (de quelqu'un, poli)"
+   ],
+   "jp_romaji": [
+    "otaku"
+   ],
+   "jp_kanji": [
+    "お宅"
+   ],
+   "jp_kana": [
+    "おたく"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "mou",
+    "tendre"
+   ],
+   "jp_romaji": [
+    "yawarakai"
+   ],
+   "jp_kanji": [
+    "柔らかい"
+   ],
+   "jp_kana": [
+    "やわらかい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "ramasser"
+   ],
+   "jp_romaji": [
+    "hirou"
+   ],
+   "jp_kanji": [
+    "拾う"
+   ],
+   "jp_kana": [
+    "ひろう"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "être",
+    "se trouver (très poli)"
+   ],
+   "jp_romaji": [
+    "~gozaimasu"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "~ございます"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "esprit",
+    "énergie"
+   ],
+   "jp_romaji": [
+    "ki"
+   ],
+   "jp_kanji": [
+    "気"
+   ],
+   "jp_kana": [
+    "き"
+   ],
+   "context": "Concept spirituel ou météo",
+   "thematiques": [
+    "abstrait"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "comparer"
+   ],
+   "jp_romaji": [
+    "kuraberu"
+   ],
+   "jp_kanji": [
+    "比べる"
+   ],
+   "jp_kana": [
+    "くらべる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "presque",
+    "la plupart"
+   ],
+   "jp_romaji": [
+    "hotondo"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ほとんど"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "intention"
+   ],
+   "jp_romaji": [
+    "tsumori"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "つもり"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "banlieue"
+   ],
+   "jp_romaji": [
+    "kougai"
+   ],
+   "jp_kanji": [
+    "郊外"
+   ],
+   "jp_kana": [
+    "こうがい"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "inutile",
+    "pas bien",
+    "interdit"
+   ],
+   "jp_romaji": [
+    "dame"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "だめ"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "rayon (de magasin)"
+   ],
+   "jp_romaji": [
+    "uriba"
+   ],
+   "jp_kanji": [
+    "売り場"
+   ],
+   "jp_kana": [
+    "うりば"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "Nouvel An"
+   ],
+   "jp_romaji": [
+    "shougatsu"
+   ],
+   "jp_kanji": [
+    "正月"
+   ],
+   "jp_kana": [
+    "しょうがつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "règle",
+    "règlement"
+   ],
+   "jp_romaji": [
+    "kisoku"
+   ],
+   "jp_kanji": [
+    "規則"
+   ],
+   "jp_kana": [
+    "きそく"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "oui (familier)"
+   ],
+   "jp_romaji": [
+    "un"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "うん"
+   ],
+   "context": "",
+   "thematiques": [
+    "expression"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "prononciation"
+   ],
+   "jp_romaji": [
+    "hatsuon"
+   ],
+   "jp_kanji": [
+    "発音"
+   ],
+   "jp_kana": [
+    "はつおん"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "griller",
+    "cuire au four"
+   ],
+   "jp_romaji": [
+    "yaku"
+   ],
+   "jp_kanji": [
+    "焼く"
+   ],
+   "jp_kana": [
+    "やく"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe",
+    "nourriture"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "toit (en terrasse)"
+   ],
+   "jp_romaji": [
+    "okujou"
+   ],
+   "jp_kanji": [
+    "屋上"
+   ],
+   "jp_kana": [
+    "おくじょう"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "impolitesse",
+    "excusez-moi"
+   ],
+   "jp_romaji": [
+    "shitsurei"
+   ],
+   "jp_kanji": [
+    "失礼"
+   ],
+   "jp_kana": [
+    "しつれい"
+   ],
+   "context": "",
+   "thematiques": [
+    "expression"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "ordures",
+    "déchets"
+   ],
+   "jp_romaji": [
+    "gomi"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ごみ"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "Afrique"
+   ],
+   "jp_romaji": [
+    "afurika"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "アフリカ"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "point"
+   ],
+   "jp_romaji": [
+    "ten"
+   ],
+   "jp_kanji": [
+    "点"
+   ],
+   "jp_kana": [
+    "てん"
+   ],
+   "context": "Géométrie / Score",
+   "thematiques": [
+    "nombre"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "de toutes ses forces"
+   ],
+   "jp_romaji": [
+    "isshoukenmei"
+   ],
+   "jp_kanji": [
+    "一生懸命"
+   ],
+   "jp_kana": [
+    "いっしょうけんめい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "cette fois",
+    "la prochaine fois"
+   ],
+   "jp_romaji": [
+    "kondo"
+   ],
+   "jp_kanji": [
+    "今度"
+   ],
+   "jp_kana": [
+    "こんど"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "occasion",
+    "chance"
+   ],
+   "jp_romaji": [
+    "kikai"
+   ],
+   "jp_kanji": [
+    "機会"
+   ],
+   "jp_kana": [
+    "きかい"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "construire"
+   ],
+   "jp_romaji": [
+    "tateru"
+   ],
+   "jp_kanji": [
+    "建てる"
+   ],
+   "jp_kana": [
+    "たてる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "compliqué",
+    "complexe"
+   ],
+   "jp_romaji": [
+    "fukuzatsu"
+   ],
+   "jp_kanji": [
+    "複雑"
+   ],
+   "jp_kana": [
+    "ふくざつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "il",
+    "petit ami"
+   ],
+   "jp_romaji": [
+    "kare"
+   ],
+   "jp_kanji": [
+    "彼"
+   ],
+   "jp_kana": [
+    "かれ"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "aller, venir, être (honorifique)"
+   ],
+   "jp_romaji": [
+    "irassharu"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "いらっしゃる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "futon"
+   ],
+   "jp_romaji": [
+    "futon"
+   ],
+   "jp_kanji": [
+    "布団"
+   ],
+   "jp_kana": [
+    "ふとん"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "important",
+    "précieux"
+   ],
+   "jp_romaji": [
+    "daiji"
+   ],
+   "jp_kanji": [
+    "大事"
+   ],
+   "jp_kana": [
+    "だいじ"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "cadeau"
+   ],
+   "jp_romaji": [
+    "okurimono"
+   ],
+   "jp_kanji": [
+    "贈り物"
+   ],
+   "jp_kana": [
+    "おくりもの"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "voleur",
+    "cambrioleur"
+   ],
+   "jp_romaji": [
+    "dorobou"
+   ],
+   "jp_kanji": [
+    "泥棒"
+   ],
+   "jp_kana": [
+    "どろぼう"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "fabriqué en ~ (~sei)"
+   ],
+   "jp_romaji": [
+    "~sei"
+   ],
+   "jp_kanji": [
+    "~製"
+   ],
+   "jp_kana": [
+    "~せい"
+   ],
+   "context": "",
+   "thematiques": [
+    "compteur"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "attention",
+    "prudence"
+   ],
+   "jp_romaji": [
+    "chuui"
+   ],
+   "jp_kanji": [
+    "注意"
+   ],
+   "jp_kana": [
+    "ちゅうい"
+   ],
+   "context": "",
+   "thematiques": [
+    "expression"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "typhon"
+   ],
+   "jp_romaji": [
+    "taifuu"
+   ],
+   "jp_kanji": [
+    "台風"
+   ],
+   "jp_kana": [
+    "たいふう"
+   ],
+   "context": "",
+   "thematiques": [
+    "météo"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "jour",
+    "soleil"
+   ],
+   "jp_romaji": [
+    "hi"
+   ],
+   "jp_kanji": [
+    "日"
+   ],
+   "jp_kana": [
+    "ひ"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps",
+    "météo"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "~ maisons (compteur)"
+   ],
+   "jp_romaji": [
+    "~ken"
+   ],
+   "jp_kanji": [
+    "~軒"
+   ],
+   "jp_kana": [
+    "~けん"
+   ],
+   "context": "",
+   "thematiques": [
+    "compteur"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "ah bon ?",
+    "c'est ça"
+   ],
+   "jp_romaji": [
+    "sou"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "そう"
+   ],
+   "context": "",
+   "thematiques": [
+    "expression"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "passer (par)",
+    "traverser"
+   ],
+   "jp_romaji": [
+    "tooru"
+   ],
+   "jp_kanji": [
+    "通る"
+   ],
+   "jp_kana": [
+    "とおる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "dépasser",
+    "passer (temps)"
+   ],
+   "jp_romaji": [
+    "sugiru"
+   ],
+   "jp_kanji": [
+    "過ぎる"
+   ],
+   "jp_kana": [
+    "すぎる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "rapport",
+    "exposé"
+   ],
+   "jp_romaji": [
+    "repooto",
+    "ripooto"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "レポート",
+    "リポート"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "feuille (d'arbre)"
+   ],
+   "jp_romaji": [
+    "ha"
+   ],
+   "jp_kanji": [
+    "葉"
+   ],
+   "jp_kana": [
+    "は"
+   ],
+   "context": "",
+   "thematiques": [
+    "nature"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "nécessaire"
+   ],
+   "jp_romaji": [
+    "hitsuyou"
+   ],
+   "jp_kanji": [
+    "必要"
+   ],
+   "jp_kana": [
+    "ひつよう"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "chef de service"
+   ],
+   "jp_romaji": [
+    "kachou"
+   ],
+   "jp_kanji": [
+    "課長"
+   ],
+   "jp_kana": [
+    "かちょう"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne",
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "tremblement de terre"
+   ],
+   "jp_romaji": [
+    "jishin"
+   ],
+   "jp_kanji": [
+    "地震"
+   ],
+   "jp_kana": [
+    "じしん"
+   ],
+   "context": "",
+   "thematiques": [
+    "météo"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "alors",
+    "sur ce"
+   ],
+   "jp_romaji": [
+    "suruto"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "すると"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "arrêter (une habitude)",
+    "abandonner"
+   ],
+   "jp_romaji": [
+    "yameru"
+   ],
+   "jp_kanji": [
+    "止める"
+   ],
+   "jp_kana": [
+    "やめる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "verre (matière)",
+    "vitre"
+   ],
+   "jp_romaji": [
+    "garasu"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ガラス"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "faculté (université) (~gakubu)"
+   ],
+   "jp_romaji": [
+    "~gakubu"
+   ],
+   "jp_kanji": [
+    "~学部"
+   ],
+   "jp_kana": [
+    "~がくぶ"
+   ],
+   "context": "",
+   "thematiques": [
+    "compteur",
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "sévère",
+    "strict",
+    "dur"
+   ],
+   "jp_romaji": [
+    "kibishii"
+   ],
+   "jp_kanji": [
+    "厳しい"
+   ],
+   "jp_kana": [
+    "きびしい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "escalier mécanique",
+    "escalator"
+   ],
+   "jp_romaji": [
+    "esukareetaa"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "エスカレーター"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "population"
+   ],
+   "jp_romaji": [
+    "jinkou"
+   ],
+   "jp_kanji": [
+    "人口"
+   ],
+   "jp_kana": [
+    "じんこう"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "mois (kanji)",
+    "lune"
+   ],
+   "jp_romaji": [
+    "tsuki",
+    "getsu"
+   ],
+   "jp_kanji": [
+    "月"
+   ],
+   "jp_kana": [
+    "つき",
+    "げつ"
+   ],
+   "context": "Astre ou durée",
+   "thematiques": [
+    "temps",
+    "nature"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "soie"
+   ],
+   "jp_romaji": [
+    "kinu"
+   ],
+   "jp_kanji": [
+    "絹"
+   ],
+   "jp_kana": [
+    "きぬ"
+   ],
+   "context": "",
+   "thematiques": [
+    "vêtement"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "pas du tout (avec négation)"
+   ],
+   "jp_romaji": [
+    "chittomo"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ちっとも"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "profond"
+   ],
+   "jp_romaji": [
+    "fukai"
+   ],
+   "jp_kanji": [
+    "深い"
+   ],
+   "jp_kana": [
+    "ふかい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "se casser",
+    "tomber en panne"
+   ],
+   "jp_romaji": [
+    "kowareru"
+   ],
+   "jp_kanji": [
+    "壊れる"
+   ],
+   "jp_kana": [
+    "こわれる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "trembler",
+    "se balancer"
+   ],
+   "jp_romaji": [
+    "yureru"
+   ],
+   "jp_kanji": [
+    "揺れる"
+   ],
+   "jp_kana": [
+    "ゆれる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "tomber"
+   ],
+   "jp_romaji": [
+    "ochiru"
+   ],
+   "jp_kanji": [
+    "落る"
+   ],
+   "jp_kana": [
+    "おちる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "autant que possible"
+   ],
+   "jp_romaji": [
+    "dekiru dake"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "できるだけ"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "triste"
+   ],
+   "jp_romaji": [
+    "kanashii"
+   ],
+   "jp_kanji": [
+    "悲しい"
+   ],
+   "jp_kana": [
+    "かなしい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif",
+    "sentiment"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "collège (école)"
+   ],
+   "jp_romaji": [
+    "chuugakkou"
+   ],
+   "jp_kanji": [
+    "中学校"
+   ],
+   "jp_kana": [
+    "ちゅうがっこう"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu",
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "gaz"
+   ],
+   "jp_romaji": [
+    "gasu"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ガス"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "prier",
+    "souhaiter"
+   ],
+   "jp_romaji": [
+    "inoru"
+   ],
+   "jp_kanji": [
+    "祈る"
+   ],
+   "jp_kana": [
+    "いのる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "prospère",
+    "florissant"
+   ],
+   "jp_romaji": [
+    "sakan"
+   ],
+   "jp_kanji": [
+    "盛ん"
+   ],
+   "jp_kana": [
+    "さかん"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "job",
+    "travail à temps partiel"
+   ],
+   "jp_romaji": [
+    "arubaito"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "アルバイト"
+   ],
+   "context": "",
+   "thematiques": [
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "réveiller (quelqu'un)",
+    "provoquer"
+   ],
+   "jp_romaji": [
+    "okosu"
+   ],
+   "jp_kanji": [
+    "起こす"
+   ],
+   "jp_kana": [
+    "おこす"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "faire (très humble)"
+   ],
+   "jp_romaji": [
+    "itasu"
+   ],
+   "jp_kanji": [
+    "致す"
+   ],
+   "jp_kana": [
+    "いたす"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "mordre",
+    "mâcher"
+   ],
+   "jp_romaji": [
+    "kamu"
+   ],
+   "jp_kanji": [
+    "噛む"
+   ],
+   "jp_kana": [
+    "かむ"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "bébé"
+   ],
+   "jp_romaji": [
+    "akachan"
+   ],
+   "jp_kanji": [
+    "赤ちゃん"
+   ],
+   "jp_kana": [
+    "あかちゃん"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "peu profond",
+    "superficiel"
+   ],
+   "jp_romaji": [
+    "asai"
+   ],
+   "jp_kanji": [
+    "浅い"
+   ],
+   "jp_kana": [
+    "あさい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "mensonge"
+   ],
+   "jp_romaji": [
+    "uso"
+   ],
+   "jp_kanji": [
+    "嘘"
+   ],
+   "jp_kana": [
+    "うそ"
+   ],
+   "context": "",
+   "thematiques": [
+    "communication"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "roman"
+   ],
+   "jp_romaji": [
+    "shousetsu"
+   ],
+   "jp_kanji": [
+    "小説"
+   ],
+   "jp_kana": [
+    "しょうせつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "divertissement",
+    "lecture"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "parent",
+    "intime"
+   ],
+   "jp_romaji": [
+    "oya",
+    "shin"
+   ],
+   "jp_kanji": [
+    "親"
+   ],
+   "jp_kana": [
+    "おや",
+    "しん"
+   ],
+   "context": "Famille / Relation",
+   "thematiques": [
+    "famille",
+    "social"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "en plus",
+    "de plus"
+   ],
+   "jp_romaji": [
+    "soreni"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "それに"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "Occident"
+   ],
+   "jp_romaji": [
+    "seiyou"
+   ],
+   "jp_kanji": [
+    "西洋"
+   ],
+   "jp_kana": [
+    "せいよう"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "penser",
+    "croire"
+   ],
+   "jp_romaji": [
+    "omou"
+   ],
+   "jp_kanji": [
+    "思う"
+   ],
+   "jp_kana": [
+    "おもう"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "temps partiel (travail)"
+   ],
+   "jp_romaji": [
+    "paato",
+    "paatotaimu"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "パート",
+    "パートタイム"
+   ],
+   "context": "",
+   "thematiques": [
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "époque",
+    "ère"
+   ],
+   "jp_romaji": [
+    "jidai"
+   ],
+   "jp_kanji": [
+    "時代"
+   ],
+   "jp_kana": [
+    "じだい"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "dire (très humble)"
+   ],
+   "jp_romaji": [
+    "moushiageru"
+   ],
+   "jp_kanji": [
+    "申し上げる"
+   ],
+   "jp_kana": [
+    "もうしあげる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "cérémonie de ~",
+    "style ~ (~shiki)"
+   ],
+   "jp_romaji": [
+    "~shiki"
+   ],
+   "jp_kanji": [
+    "~式"
+   ],
+   "jp_kana": [
+    "~しき"
+   ],
+   "context": "",
+   "thematiques": [
+    "compteur"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "présence",
+    "assister"
+   ],
+   "jp_romaji": [
+    "shusseki"
+   ],
+   "jp_kanji": [
+    "出席"
+   ],
+   "jp_kana": [
+    "しゅっせき"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "spécialiste de ~ (~ka)"
+   ],
+   "jp_romaji": [
+    "~ka"
+   ],
+   "jp_kanji": [
+    "~家"
+   ],
+   "jp_kana": [
+    "~か"
+   ],
+   "context": "",
+   "thematiques": [
+    "compteur",
+    "personne"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "accueillir",
+    "aller chercher"
+   ],
+   "jp_romaji": [
+    "mukaeru"
+   ],
+   "jp_kanji": [
+    "迎える"
+   ],
+   "jp_kana": [
+    "むかえる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "toucher"
+   ],
+   "jp_romaji": [
+    "sawaru"
+   ],
+   "jp_kanji": [
+    "触る"
+   ],
+   "jp_kana": [
+    "さわる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "à ~ étages",
+    "maison individuelle (~date)"
+   ],
+   "jp_romaji": [
+    "~date"
+   ],
+   "jp_kanji": [
+    "~建て"
+   ],
+   "jp_kana": [
+    "~だて"
+   ],
+   "context": "",
+   "thematiques": [
+    "compteur",
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "PDG",
+    "président (d'entreprise)"
+   ],
+   "jp_romaji": [
+    "shachou"
+   ],
+   "jp_kanji": [
+    "社長"
+   ],
+   "jp_kana": [
+    "しゃちょう"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne",
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "zoo"
+   ],
+   "jp_romaji": [
+    "doubutsuen"
+   ],
+   "jp_kanji": [
+    "動物園"
+   ],
+   "jp_kana": [
+    "どうぶつえん"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu",
+    "animal"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "attraper",
+    "arrêter (quelqu'un)"
+   ],
+   "jp_romaji": [
+    "tsukamaeru"
+   ],
+   "jp_kanji": [
+    "捕まえる"
+   ],
+   "jp_kana": [
+    "つかまえる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "saison"
+   ],
+   "jp_romaji": [
+    "kisetsu"
+   ],
+   "jp_kanji": [
+    "季節"
+   ],
+   "jp_kana": [
+    "きせつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps",
+    "nature"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "passer (chez quelqu'un)",
+    "s'approcher"
+   ],
+   "jp_romaji": [
+    "yoru"
+   ],
+   "jp_kanji": [
+    "寄る"
+   ],
+   "jp_kana": [
+    "よる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "être décidé",
+    "être fixé"
+   ],
+   "jp_romaji": [
+    "kimaru"
+   ],
+   "jp_kanji": [
+    "決まる"
+   ],
+   "jp_kana": [
+    "きまる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "ouvrir",
+    "organiser (un événement)"
+   ],
+   "jp_romaji": [
+    "hiraku"
+   ],
+   "jp_kanji": [
+    "開く"
+   ],
+   "jp_kana": [
+    "ひらく"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "s'enfuir",
+    "fuir"
+   ],
+   "jp_romaji": [
+    "nigeru"
+   ],
+   "jp_kanji": [
+    "逃げる"
+   ],
+   "jp_kana": [
+    "にげる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "c'est pourquoi",
+    "donc"
+   ],
+   "jp_romaji": [
+    "dakara"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "だから"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "dommage",
+    "regrettable"
+   ],
+   "jp_romaji": [
+    "zannen"
+   ],
+   "jp_kanji": [
+    "残念"
+   ],
+   "jp_kana": [
+    "ざんねん"
+   ],
+   "context": "Adjectif en -na",
+   "thematiques": [
+    "adjectif",
+    "sentiment"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "tatami"
+   ],
+   "jp_romaji": [
+    "tatami"
+   ],
+   "jp_kanji": [
+    "畳"
+   ],
+   "jp_kana": [
+    "たたみ"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "poli",
+    "soigneux"
+   ],
+   "jp_romaji": [
+    "teinei"
+   ],
+   "jp_kanji": [
+    "丁寧"
+   ],
+   "jp_kana": [
+    "ていねい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "géographie"
+   ],
+   "jp_romaji": [
+    "chiri"
+   ],
+   "jp_kanji": [
+    "地理"
+   ],
+   "jp_kana": [
+    "ちり"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "tout à l'heure (passé)"
+   ],
+   "jp_romaji": [
+    "sakki"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "さっき"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "effrayant",
+    "avoir peur"
+   ],
+   "jp_romaji": [
+    "kowai"
+   ],
+   "jp_kanji": [
+    "怖い"
+   ],
+   "jp_kana": [
+    "こわい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif",
+    "sentiment"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "envelopper",
+    "emballer"
+   ],
+   "jp_romaji": [
+    "tsutsumu"
+   ],
+   "jp_kanji": [
+    "包む"
+   ],
+   "jp_kana": [
+    "つつむ"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "si possible",
+    "autant que possible"
+   ],
+   "jp_romaji": [
+    "narubeku"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "なるべく"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "impossible",
+    "déraisonnable"
+   ],
+   "jp_romaji": [
+    "muri"
+   ],
+   "jp_kanji": [
+    "無理"
+   ],
+   "jp_kana": [
+    "むり"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "sandwich"
+   ],
+   "jp_romaji": [
+    "sandoitchi"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "サンドイッチ"
+   ],
+   "context": "",
+   "thematiques": [
+    "nourriture"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "salle de réunion"
+   ],
+   "jp_romaji": [
+    "kaigishitsu"
+   ],
+   "jp_kanji": [
+    "会議室"
+   ],
+   "jp_kana": [
+    "かいぎしつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu",
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "marchandise",
+    "article"
+   ],
+   "jp_romaji": [
+    "shinamono"
+   ],
+   "jp_kanji": [
+    "品物"
+   ],
+   "jp_kana": [
+    "しなもの"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "poupée"
+   ],
+   "jp_romaji": [
+    "ningyou"
+   ],
+   "jp_kanji": [
+    "人形"
+   ],
+   "jp_kana": [
+    "にんぎょう"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "utilisation",
+    "utiliser"
+   ],
+   "jp_romaji": [
+    "riyou"
+   ],
+   "jp_kanji": [
+    "利用"
+   ],
+   "jp_kana": [
+    "りよう"
+   ],
+   "context": "",
+   "thematiques": [
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "décorer"
+   ],
+   "jp_romaji": [
+    "kazaru"
+   ],
+   "jp_kanji": [
+    "飾る"
+   ],
+   "jp_kana": [
+    "かざる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "arrêter (quelque chose)",
+    "garer"
+   ],
+   "jp_romaji": [
+    "tomeru"
+   ],
+   "jp_kanji": [
+    "止める"
+   ],
+   "jp_kana": [
+    "とめる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "honteux",
+    "gêné"
+   ],
+   "jp_romaji": [
+    "hazukashii"
+   ],
+   "jp_kanji": [
+    "恥ずかしい"
+   ],
+   "jp_kana": [
+    "はずかしい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif",
+    "sentiment"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "avoir beau ~"
+   ],
+   "jp_romaji": [
+    "ikura~temo"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "いくら~ても"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "affaire",
+    "chose à faire"
+   ],
+   "jp_romaji": [
+    "youji"
+   ],
+   "jp_kanji": [
+    "用事"
+   ],
+   "jp_kana": [
+    "ようじ"
+   ],
+   "context": "",
+   "thematiques": [
+    "social"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "immeuble",
+    "bâtiment"
+   ],
+   "jp_romaji": [
+    "biru"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ビル"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "dispute",
+    "se disputer"
+   ],
+   "jp_romaji": [
+    "kenkasuru"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "けんかする"
+   ],
+   "context": "",
+   "thematiques": [
+    "sentiment"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "faire de son mieux",
+    "tenir bon"
+   ],
+   "jp_romaji": [
+    "ganbaru"
+   ],
+   "jp_kanji": [
+    "頑張る"
+   ],
+   "jp_kana": [
+    "がんばる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "lancer",
+    "jeter"
+   ],
+   "jp_romaji": [
+    "nageru"
+   ],
+   "jp_kanji": [
+    "投げる"
+   ],
+   "jp_kana": [
+    "なげる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "panne",
+    "tomber en panne"
+   ],
+   "jp_romaji": [
+    "koshou"
+   ],
+   "jp_kanji": [
+    "故障"
+   ],
+   "jp_kana": [
+    "こしょう"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "force",
+    "puissance"
+   ],
+   "jp_romaji": [
+    "chikara",
+    "ryoku"
+   ],
+   "jp_kanji": [
+    "力"
+   ],
+   "jp_kana": [
+    "ちから",
+    "りょく"
+   ],
+   "context": "Concept de puissance",
+   "thematiques": [
+    "abstrait"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "recevoir",
+    "passer (un examen)"
+   ],
+   "jp_romaji": [
+    "ukeru"
+   ],
+   "jp_kanji": [
+    "受ける"
+   ],
+   "jp_kana": [
+    "うける"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "humeur",
+    "état (de santé)"
+   ],
+   "jp_romaji": [
+    "kibun"
+   ],
+   "jp_kanji": [
+    "気分"
+   ],
+   "jp_kana": [
+    "きぶん"
+   ],
+   "context": "",
+   "thematiques": [
+    "sentiment"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "se tromper",
+    "faire une erreur"
+   ],
+   "jp_romaji": [
+    "machigaeru"
+   ],
+   "jp_kanji": [
+    "間違える"
+   ],
+   "jp_kana": [
+    "まちがえる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "tel",
+    "comme ça (là)"
+   ],
+   "jp_romaji": [
+    "sonna"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "そんな"
+   ],
+   "context": "",
+   "thematiques": [
+    "expression"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "étoile"
+   ],
+   "jp_romaji": [
+    "hoshi",
+    "sei"
+   ],
+   "jp_kanji": [
+    "星"
+   ],
+   "jp_kana": [
+    "ほし",
+    "せい"
+   ],
+   "context": "Espace",
+   "thematiques": [
+    "nature"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "cas",
+    "situation"
+   ],
+   "jp_romaji": [
+    "baai"
+   ],
+   "jp_kanji": [
+    "場合"
+   ],
+   "jp_kana": [
+    "ばあい"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "enfin",
+    "finalement"
+   ],
+   "jp_romaji": [
+    "yatto"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "やっと"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "suffire",
+    "être suffisant"
+   ],
+   "jp_romaji": [
+    "tariru"
+   ],
+   "jp_kanji": [
+    "足りる"
+   ],
+   "jp_kana": [
+    "たりる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "effectuer",
+    "organiser"
+   ],
+   "jp_romaji": [
+    "okonau"
+   ],
+   "jp_kanji": [
+    "行う"
+   ],
+   "jp_kana": [
+    "おこなう"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "raisin"
+   ],
+   "jp_romaji": [
+    "budou"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ぶどう"
+   ],
+   "context": "",
+   "thematiques": [
+    "nourriture"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "disparaître",
+    "être perdu"
+   ],
+   "jp_romaji": [
+    "nakunaru"
+   ],
+   "jp_kanji": [
+    "無くなる"
+   ],
+   "jp_kana": [
+    "なくなる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "préparatifs",
+    "préparer"
+   ],
+   "jp_romaji": [
+    "junbi"
+   ],
+   "jp_kanji": [
+    "準備"
+   ],
+   "jp_kana": [
+    "じゅんび"
+   ],
+   "context": "",
+   "thematiques": [
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "monde"
+   ],
+   "jp_romaji": [
+    "sekai"
+   ],
+   "jp_kanji": [
+    "世界"
+   ],
+   "jp_kana": [
+    "せかい"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "adresse"
+   ],
+   "jp_romaji": [
+    "juusho"
+   ],
+   "jp_kanji": [
+    "住所"
+   ],
+   "jp_kana": [
+    "じゅうしょ"
+   ],
+   "context": "",
+   "thematiques": [
+    "social"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "dans deux mois"
+   ],
+   "jp_romaji": [
+    "saraigetsu"
+   ],
+   "jp_kanji": [
+    "再来月"
+   ],
+   "jp_kana": [
+    "さらいげつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "bois"
+   ],
+   "jp_romaji": [
+    "hayashi",
+    "rin"
+   ],
+   "jp_kanji": [
+    "林"
+   ],
+   "jp_kana": [
+    "はやし",
+    "りん"
+   ],
+   "context": "Petit bois",
+   "thematiques": [
+    "nature",
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "double",
+    "~ fois plus"
+   ],
+   "jp_romaji": [
+    "bai"
+   ],
+   "jp_kanji": [
+    "倍"
+   ],
+   "jp_kana": [
+    "ばい"
+   ],
+   "context": "",
+   "thematiques": [
+    "nombre"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "maigrir"
+   ],
+   "jp_romaji": [
+    "yaseru"
+   ],
+   "jp_kanji": [
+    "痩せる"
+   ],
+   "jp_kana": [
+    "やせる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe",
+    "santé"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "ligne"
+   ],
+   "jp_romaji": [
+    "sen"
+   ],
+   "jp_kanji": [
+    "線"
+   ],
+   "jp_kana": [
+    "せん"
+   ],
+   "context": "Géométrie / Trajet",
+   "thematiques": [
+    "forme"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "guerre"
+   ],
+   "jp_romaji": [
+    "sensou"
+   ],
+   "jp_kanji": [
+    "戦争"
+   ],
+   "jp_kana": [
+    "せんそう"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "décider"
+   ],
+   "jp_romaji": [
+    "kimeru"
+   ],
+   "jp_kanji": [
+    "決める"
+   ],
+   "jp_kana": [
+    "きめる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "chercher (une information)",
+    "vérifier",
+    "examiner"
+   ],
+   "jp_romaji": [
+    "shiraberu"
+   ],
+   "jp_kanji": [
+    "調べる"
+   ],
+   "jp_kana": [
+    "しらべる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "grasse matinée",
+    "se lever en retard"
+   ],
+   "jp_romaji": [
+    "nebou"
+   ],
+   "jp_kanji": [
+    "寝坊"
+   ],
+   "jp_kana": [
+    "ねぼう"
+   ],
+   "context": "",
+   "thematiques": [
+    "loisir"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "papa"
+   ],
+   "jp_romaji": [
+    "papa"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "パパ"
+   ],
+   "context": "",
+   "thematiques": [
+    "famille"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "briller"
+   ],
+   "jp_romaji": [
+    "hikaru"
+   ],
+   "jp_kanji": [
+    "光る"
+   ],
+   "jp_kana": [
+    "ひかる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "mari",
+    "époux"
+   ],
+   "jp_romaji": [
+    "otto"
+   ],
+   "jp_kanji": [
+    "夫"
+   ],
+   "jp_kana": [
+    "おっと"
+   ],
+   "context": "son propre mari",
+   "thematiques": [
+    "famille"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "nuage"
+   ],
+   "jp_romaji": [
+    "kumo",
+    "un"
+   ],
+   "jp_kanji": [
+    "雲"
+   ],
+   "jp_kana": [
+    "くも",
+    "うん"
+   ],
+   "context": "Météo",
+   "thematiques": [
+    "nature",
+    "météo"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "pente",
+    "côte"
+   ],
+   "jp_romaji": [
+    "saka"
+   ],
+   "jp_kanji": [
+    "坂"
+   ],
+   "jp_kana": [
+    "さか"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "finir par ~",
+    "avoir fini de ~"
+   ],
+   "jp_romaji": [
+    "~teshimau"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "~てしまう"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "aéroport (hikoujou)"
+   ],
+   "jp_romaji": [
+    "hikoujou"
+   ],
+   "jp_kanji": [
+    "飛行場"
+   ],
+   "jp_kana": [
+    "ひこうじょう"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu",
+    "transport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "judo"
+   ],
+   "jp_romaji": [
+    "juudou"
+   ],
+   "jp_kanji": [
+    "柔道"
+   ],
+   "jp_kana": [
+    "じゅうどう"
+   ],
+   "context": "",
+   "thematiques": [
+    "sport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "jamais (avec négation)"
+   ],
+   "jp_romaji": [
+    "kesshite"
+   ],
+   "jp_kanji": [
+    "決して"
+   ],
+   "jp_kana": [
+    "けっして"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "bureau (lieu de travail)"
+   ],
+   "jp_romaji": [
+    "jimusho"
+   ],
+   "jp_kanji": [
+    "事務所"
+   ],
+   "jp_kana": [
+    "じむしょ"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu",
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "contact",
+    "prévenir"
+   ],
+   "jp_romaji": [
+    "renraku"
+   ],
+   "jp_kanji": [
+    "連絡"
+   ],
+   "jp_kana": [
+    "れんらく"
+   ],
+   "context": "",
+   "thematiques": [
+    "communication"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "école primaire"
+   ],
+   "jp_romaji": [
+    "shougakkou"
+   ],
+   "jp_kanji": [
+    "小学校"
+   ],
+   "jp_kana": [
+    "しょうがっこう"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu",
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "client",
+    "invité"
+   ],
+   "jp_romaji": [
+    "kyaku"
+   ],
+   "jp_kanji": [
+    "客"
+   ],
+   "jp_kana": [
+    "きゃく"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "autrefois",
+    "jadis"
+   ],
+   "jp_romaji": [
+    "mukashi"
+   ],
+   "jp_kanji": [
+    "昔"
+   ],
+   "jp_kana": [
+    "むかし"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "beau",
+    "magnifique"
+   ],
+   "jp_romaji": [
+    "utsukushii"
+   ],
+   "jp_kanji": [
+    "美しい"
+   ],
+   "jp_kana": [
+    "うつくしい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "jeter"
+   ],
+   "jp_romaji": [
+    "suteru"
+   ],
+   "jp_kanji": [
+    "捨てる"
+   ],
+   "jp_kana": [
+    "すてる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "faire (honorifique)"
+   ],
+   "jp_romaji": [
+    "nasaru"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "なさる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "chose",
+    "fait"
+   ],
+   "jp_romaji": [
+    "koto"
+   ],
+   "jp_kanji": [
+    "事"
+   ],
+   "jp_kana": [
+    "こと"
+   ],
+   "context": "",
+   "thematiques": [
+    "divers"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "rapidement",
+    "de plus en plus"
+   ],
+   "jp_romaji": [
+    "dondon"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "どんどん"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "match",
+    "partie"
+   ],
+   "jp_romaji": [
+    "shiai"
+   ],
+   "jp_kanji": [
+    "試合"
+   ],
+   "jp_kana": [
+    "しあい"
+   ],
+   "context": "",
+   "thematiques": [
+    "sport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "approprié",
+    "convenable"
+   ],
+   "jp_romaji": [
+    "tekitou"
+   ],
+   "jp_kanji": [
+    "適当"
+   ],
+   "jp_kana": [
+    "てきとう"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "merveilleux",
+    "formidable"
+   ],
+   "jp_romaji": [
+    "subarashii"
+   ],
+   "jp_kanji": [
+    "素晴らしい"
+   ],
+   "jp_kana": [
+    "すばらしい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "musée d'art"
+   ],
+   "jp_romaji": [
+    "bijutsukan"
+   ],
+   "jp_kanji": [
+    "美術館"
+   ],
+   "jp_kana": [
+    "びじゅつかん"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu",
+    "loisir"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "grammaire"
+   ],
+   "jp_romaji": [
+    "bunpou"
+   ],
+   "jp_kanji": [
+    "文法"
+   ],
+   "jp_kana": [
+    "ぶんぽう"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "fin"
+   ],
+   "jp_romaji": [
+    "owari"
+   ],
+   "jp_kanji": [
+    "終わり"
+   ],
+   "jp_kana": [
+    "おわり"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "mur"
+   ],
+   "jp_romaji": [
+    "kabe"
+   ],
+   "jp_kanji": [
+    "壁"
+   ],
+   "jp_kana": [
+    "かべ"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "une fois"
+   ],
+   "jp_romaji": [
+    "ichido"
+   ],
+   "jp_kanji": [
+    "一度"
+   ],
+   "jp_kana": [
+    "いちど"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "remerciements",
+    "cadeau de remerciement"
+   ],
+   "jp_romaji": [
+    "orei"
+   ],
+   "jp_kanji": [
+    "お礼"
+   ],
+   "jp_kana": [
+    "おれい"
+   ],
+   "context": "",
+   "thematiques": [
+    "expression"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "gentil",
+    "gentillesse"
+   ],
+   "jp_romaji": [
+    "shinsetsu"
+   ],
+   "jp_kanji": [
+    "親切"
+   ],
+   "jp_kana": [
+    "しんせつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "informer",
+    "faire savoir"
+   ],
+   "jp_romaji": [
+    "shiraseru"
+   ],
+   "jp_kanji": [
+    "知らせる"
+   ],
+   "jp_kana": [
+    "しらせる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "dentiste"
+   ],
+   "jp_romaji": [
+    "haisha"
+   ],
+   "jp_kanji": [
+    "歯医者"
+   ],
+   "jp_kana": [
+    "はいしゃ"
+   ],
+   "context": "",
+   "thematiques": [
+    "santé",
+    "personne",
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "zélé",
+    "enthousiaste"
+   ],
+   "jp_romaji": [
+    "nesshin"
+   ],
+   "jp_kanji": [
+    "熱心"
+   ],
+   "jp_kana": [
+    "ねっしん"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "commencer (quelque chose)"
+   ],
+   "jp_romaji": [
+    "hajimeru"
+   ],
+   "jp_kanji": [
+    "始める"
+   ],
+   "jp_kana": [
+    "はじめる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "recevoir"
+   ],
+   "jp_romaji": [
+    "morau"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "もらう"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "pleurer"
+   ],
+   "jp_romaji": [
+    "naku"
+   ],
+   "jp_kanji": [
+    "泣く"
+   ],
+   "jp_kana": [
+    "なく"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "guérir"
+   ],
+   "jp_romaji": [
+    "naoru"
+   ],
+   "jp_kanji": [
+    "治る"
+   ],
+   "jp_kana": [
+    "なおる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe",
+    "santé"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "fièvre"
+   ],
+   "jp_romaji": [
+    "netsu"
+   ],
+   "jp_kanji": [
+    "熱"
+   ],
+   "jp_kana": [
+    "ねつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "santé"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "fête traditionnelle",
+    "matsuri"
+   ],
+   "jp_romaji": [
+    "omatsuri",
+    "matsuri",
+    "(o)matsuri"
+   ],
+   "jp_kanji": [
+    "お祭り",
+    "祭り",
+    "（お）祭り"
+   ],
+   "jp_kana": [
+    "おまつり",
+    "まつり",
+    "（お）まつり"
+   ],
+   "context": "",
+   "thematiques": [
+    "culture"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "eau courante",
+    "canalisation"
+   ],
+   "jp_romaji": [
+    "suidou"
+   ],
+   "jp_kanji": [
+    "水道"
+   ],
+   "jp_kana": [
+    "すいどう"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "odeur"
+   ],
+   "jp_romaji": [
+    "nioi"
+   ],
+   "jp_kanji": [
+    "匂い"
+   ],
+   "jp_kana": [
+    "におい"
+   ],
+   "context": "",
+   "thematiques": [
+    "nature"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "sonnette",
+    "cloche"
+   ],
+   "jp_romaji": [
+    "beru"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ベル"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "bébé (akanbou)"
+   ],
+   "jp_romaji": [
+    "akanbou"
+   ],
+   "jp_kanji": [
+    "赤ん坊"
+   ],
+   "jp_kana": [
+    "あかんぼう"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "bizarre",
+    "drôle"
+   ],
+   "jp_romaji": [
+    "okashii"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "おかしい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "accident"
+   ],
+   "jp_romaji": [
+    "jiko"
+   ],
+   "jp_kanji": [
+    "事故"
+   ],
+   "jp_kana": [
+    "じこ"
+   ],
+   "context": "",
+   "thematiques": [
+    "transport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "étrange",
+    "bizarre"
+   ],
+   "jp_romaji": [
+    "hen"
+   ],
+   "jp_kanji": [
+    "変"
+   ],
+   "jp_kana": [
+    "へん"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "dictionnaire",
+    "encyclopédie"
+   ],
+   "jp_romaji": [
+    "jiten"
+   ],
+   "jp_kanji": [
+    "辞典"
+   ],
+   "jp_kana": [
+    "じてん"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet",
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "rester"
+   ],
+   "jp_romaji": [
+    "nokoru"
+   ],
+   "jp_kanji": [
+    "残る"
+   ],
+   "jp_kana": [
+    "のこる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "dresser",
+    "mettre debout"
+   ],
+   "jp_romaji": [
+    "tateru"
+   ],
+   "jp_kanji": [
+    "立てる"
+   ],
+   "jp_kana": [
+    "たてる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "donner (à moi)",
+    "faire pour moi"
+   ],
+   "jp_romaji": [
+    "kureru"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "くれる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "membre de ~ (~in)"
+   ],
+   "jp_romaji": [
+    "~in"
+   ],
+   "jp_kanji": [
+    "~員"
+   ],
+   "jp_kana": [
+    "~いん"
+   ],
+   "context": "",
+   "thematiques": [
+    "compteur",
+    "personne"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "cause",
+    "origine"
+   ],
+   "jp_romaji": [
+    "gen-in"
+   ],
+   "jp_kanji": [
+    "原因"
+   ],
+   "jp_kana": [
+    "げんいん"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "être surpris"
+   ],
+   "jp_romaji": [
+    "odoroku"
+   ],
+   "jp_kanji": [
+    "驚く"
+   ],
+   "jp_kana": [
+    "おどろく"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe",
+    "sentiment"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "recevoir",
+    "manger, boire (humble)"
+   ],
+   "jp_romaji": [
+    "itadaku"
+   ],
+   "jp_kanji": [
+    "頂く"
+   ],
+   "jp_kana": [
+    "いただく"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "grand-mère (la mienne)"
+   ],
+   "jp_romaji": [
+    "sobo"
+   ],
+   "jp_kanji": [
+    "祖母"
+   ],
+   "jp_kana": [
+    "そぼ"
+   ],
+   "context": "",
+   "thematiques": [
+    "famille"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "lieu",
+    "endroit"
+   ],
+   "jp_romaji": [
+    "basho"
+   ],
+   "jp_kanji": [
+    "場所"
+   ],
+   "jp_kana": [
+    "ばしょ"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "répondre",
+    "réponse"
+   ],
+   "jp_romaji": [
+    "kotaeru",
+    "kotae",
+    "tou"
+   ],
+   "jp_kanji": [
+    "答"
+   ],
+   "jp_kana": [
+    "こたえる",
+    "こたえ",
+    "とう"
+   ],
+   "context": "Communication",
+   "thematiques": [
+    "communication"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "bien sûr"
+   ],
+   "jp_romaji": [
+    "mochiron"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "もちろん"
+   ],
+   "context": "",
+   "thematiques": [
+    "expression"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "tremper",
+    "mariner"
+   ],
+   "jp_romaji": [
+    "tsukeru"
+   ],
+   "jp_kanji": [
+    "漬ける"
+   ],
+   "jp_kana": [
+    "つける"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe",
+    "nourriture"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "réception",
+    "accueil"
+   ],
+   "jp_romaji": [
+    "uketsuke"
+   ],
+   "jp_kanji": [
+    "受付"
+   ],
+   "jp_kana": [
+    "うけつけ"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "intérieur"
+   ],
+   "jp_romaji": [
+    "uchi",
+    "nai"
+   ],
+   "jp_kanji": [
+    "内"
+   ],
+   "jp_kana": [
+    "うち",
+    "ない"
+   ],
+   "context": "Position",
+   "thematiques": [
+    "position"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "écran"
+   ],
+   "jp_romaji": [
+    "sukuriin"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "スクリーン"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "augmenter"
+   ],
+   "jp_romaji": [
+    "fueru"
+   ],
+   "jp_kanji": [
+    "増える"
+   ],
+   "jp_kana": [
+    "ふえる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "ou",
+    "ou bien"
+   ],
+   "jp_romaji": [
+    "mataha"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "または"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "blessure",
+    "se blesser"
+   ],
+   "jp_romaji": [
+    "kegasuru"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "けがする"
+   ],
+   "context": "",
+   "thematiques": [
+    "santé"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "moins de",
+    "au-dessous"
+   ],
+   "jp_romaji": [
+    "ika"
+   ],
+   "jp_kanji": [
+    "以下"
+   ],
+   "jp_kana": [
+    "いか"
+   ],
+   "context": "",
+   "thematiques": [
+    "nombre"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "choisir"
+   ],
+   "jp_romaji": [
+    "erabu"
+   ],
+   "jp_kanji": [
+    "選ぶ"
+   ],
+   "jp_kana": [
+    "えらぶ"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "seulement",
+    "venir de ~"
+   ],
+   "jp_romaji": [
+    "~bakari"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "~ばかり"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "cœur"
+   ],
+   "jp_romaji": [
+    "kokoro",
+    "shin"
+   ],
+   "jp_kanji": [
+    "心"
+   ],
+   "jp_kana": [
+    "こころ",
+    "しん"
+   ],
+   "context": "Organe / Émotion",
+   "thematiques": [
+    "corps",
+    "sentiment"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "se mettre à ~"
+   ],
+   "jp_romaji": [
+    "~dasu"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "~だす"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "salade"
+   ],
+   "jp_romaji": [
+    "sarada"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "サラダ"
+   ],
+   "context": "",
+   "thematiques": [
+    "nourriture"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "livrer",
+    "faire parvenir"
+   ],
+   "jp_romaji": [
+    "todokeru"
+   ],
+   "jp_kanji": [
+    "届ける"
+   ],
+   "jp_kana": [
+    "とどける"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "salutation",
+    "saluer"
+   ],
+   "jp_romaji": [
+    "aisatsu"
+   ],
+   "jp_kanji": [
+    "挨拶"
+   ],
+   "jp_kana": [
+    "あいさつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "expression"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "paysage"
+   ],
+   "jp_romaji": [
+    "keshiki"
+   ],
+   "jp_kanji": [
+    "景色"
+   ],
+   "jp_kana": [
+    "けしき"
+   ],
+   "context": "",
+   "thematiques": [
+    "voyage",
+    "nature"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "il me semble que",
+    "certain"
+   ],
+   "jp_romaji": [
+    "tashika"
+   ],
+   "jp_kanji": [
+    "確か"
+   ],
+   "jp_kana": [
+    "たしか"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "steak"
+   ],
+   "jp_romaji": [
+    "suteeki"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ステーキ"
+   ],
+   "context": "",
+   "thematiques": [
+    "nourriture"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "denrées alimentaires",
+    "épicerie"
+   ],
+   "jp_romaji": [
+    "shokuryouhin"
+   ],
+   "jp_kanji": [
+    "食料品"
+   ],
+   "jp_kana": [
+    "しょくりょうひん"
+   ],
+   "context": "",
+   "thematiques": [
+    "nourriture"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "forêt"
+   ],
+   "jp_romaji": [
+    "mori",
+    "shin"
+   ],
+   "jp_kanji": [
+    "森"
+   ],
+   "jp_kana": [
+    "もり",
+    "しん"
+   ],
+   "context": "Grande forêt",
+   "thematiques": [
+    "nature",
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "dans un délai de",
+    "pas plus de"
+   ],
+   "jp_romaji": [
+    "inai"
+   ],
+   "jp_kanji": [
+    "以内"
+   ],
+   "jp_kana": [
+    "いない"
+   ],
+   "context": "",
+   "thematiques": [
+    "nombre"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "programme",
+    "projet"
+   ],
+   "jp_romaji": [
+    "yotei"
+   ],
+   "jp_kanji": [
+    "予定"
+   ],
+   "jp_kana": [
+    "よてい"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "pardessus",
+    "exagéré"
+   ],
+   "jp_romaji": [
+    "oobaa"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "オーバー"
+   ],
+   "context": "",
+   "thematiques": [
+    "vêtement"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "sécher"
+   ],
+   "jp_romaji": [
+    "kawaku"
+   ],
+   "jp_kanji": [
+    "乾く"
+   ],
+   "jp_kana": [
+    "かわく"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "pierre"
+   ],
+   "jp_romaji": [
+    "ishi",
+    "seki"
+   ],
+   "jp_kanji": [
+    "石"
+   ],
+   "jp_kana": [
+    "いし",
+    "せき"
+   ],
+   "context": "Minéral",
+   "thematiques": [
+    "nature"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "se souvenir"
+   ],
+   "jp_romaji": [
+    "omoidasu"
+   ],
+   "jp_kanji": [
+    "思い出す"
+   ],
+   "jp_kana": [
+    "おもいだす"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "danser"
+   ],
+   "jp_romaji": [
+    "odoru"
+   ],
+   "jp_kanji": [
+    "踊る"
+   ],
+   "jp_kana": [
+    "おどる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe",
+    "loisir"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "détaillé",
+    "fin",
+    "menu"
+   ],
+   "jp_romaji": [
+    "komakai"
+   ],
+   "jp_kanji": [
+    "細かい"
+   ],
+   "jp_kana": [
+    "こまかい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "peindre",
+    "étaler"
+   ],
+   "jp_romaji": [
+    "nuru"
+   ],
+   "jp_kanji": [
+    "塗る"
+   ],
+   "jp_kana": [
+    "ぬる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "mari (de quelqu'un)"
+   ],
+   "jp_romaji": [
+    "goshujin"
+   ],
+   "jp_kanji": [
+    "ご主人"
+   ],
+   "jp_kana": [
+    "ごしゅじん"
+   ],
+   "context": "",
+   "thematiques": [
+    "famille"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "rare",
+    "inhabituel"
+   ],
+   "jp_romaji": [
+    "mezurashii"
+   ],
+   "jp_kanji": [
+    "珍しい"
+   ],
+   "jp_kana": [
+    "めずらしい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "utilisation"
+   ],
+   "jp_romaji": [
+    "mochiiru",
+    "you"
+   ],
+   "jp_kanji": [
+    "用"
+   ],
+   "jp_kana": [
+    "もちいる",
+    "よう"
+   ],
+   "context": "Usage / Action",
+   "thematiques": [
+    "action"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "fonctionnaire"
+   ],
+   "jp_romaji": [
+    "koumuin"
+   ],
+   "jp_kanji": [
+    "公務員"
+   ],
+   "jp_kana": [
+    "こうむいん"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne",
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "demoiselle",
+    "fille (de quelqu'un)"
+   ],
+   "jp_romaji": [
+    "ojousan"
+   ],
+   "jp_kanji": [
+    "お嬢さん"
+   ],
+   "jp_kana": [
+    "おじょうさん"
+   ],
+   "context": "",
+   "thematiques": [
+    "famille"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "préparation"
+   ],
+   "jp_romaji": [
+    "youi"
+   ],
+   "jp_kanji": [
+    "用意"
+   ],
+   "jp_kana": [
+    "ようい"
+   ],
+   "context": "",
+   "thematiques": [
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "chercher"
+   ],
+   "jp_romaji": [
+    "sagasu"
+   ],
+   "jp_kanji": [
+    "探す"
+   ],
+   "jp_kana": [
+    "さがす"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "forme"
+   ],
+   "jp_romaji": [
+    "katachi",
+    "kei"
+   ],
+   "jp_kanji": [
+    "形"
+   ],
+   "jp_kana": [
+    "かたち",
+    "けい"
+   ],
+   "context": "Apparence",
+   "thematiques": [
+    "forme"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "conduite",
+    "conduire"
+   ],
+   "jp_romaji": [
+    "unten"
+   ],
+   "jp_kanji": [
+    "運転"
+   ],
+   "jp_kana": [
+    "うんてん"
+   ],
+   "context": "",
+   "thematiques": [
+    "transport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "complètement"
+   ],
+   "jp_romaji": [
+    "sukkari"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "すっかり"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "présentateur"
+   ],
+   "jp_romaji": [
+    "anaunsaa"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "アナウンサー"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne",
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "souvenir (cadeau)"
+   ],
+   "jp_romaji": [
+    "omiyage",
+    "miyage",
+    "(o)miyage"
+   ],
+   "jp_kanji": [
+    "お土産",
+    "土産",
+    "（お）土産"
+   ],
+   "jp_kana": [
+    "おみやげ",
+    "みやげ",
+    "（お）みやげ"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet",
+    "voyage"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "gomme"
+   ],
+   "jp_romaji": [
+    "keshigomu"
+   ],
+   "jp_kanji": [
+    "消しゴム"
+   ],
+   "jp_kana": [
+    "けしゴム"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "auberge japonaise"
+   ],
+   "jp_romaji": [
+    "ryokan"
+   ],
+   "jp_kanji": [
+    "旅館"
+   ],
+   "jp_kana": [
+    "りょかん"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "côte",
+    "bord de mer"
+   ],
+   "jp_romaji": [
+    "kaigan"
+   ],
+   "jp_kanji": [
+    "海岸"
+   ],
+   "jp_kana": [
+    "かいがん"
+   ],
+   "context": "",
+   "thematiques": [
+    "nature"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "triste",
+    "seul"
+   ],
+   "jp_romaji": [
+    "sabishii"
+   ],
+   "jp_kanji": [
+    "寂しい"
+   ],
+   "jp_kana": [
+    "さびしい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif",
+    "sentiment"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "feu"
+   ],
+   "jp_romaji": [
+    "hi",
+    "ka"
+   ],
+   "jp_kanji": [
+    "火"
+   ],
+   "jp_kana": [
+    "ひ",
+    "か"
+   ],
+   "context": "Élément naturel",
+   "thematiques": [
+    "nature"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "élever (un enfant)"
+   ],
+   "jp_romaji": [
+    "sodateru"
+   ],
+   "jp_kanji": [
+    "育てる"
+   ],
+   "jp_kana": [
+    "そだてる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "miso"
+   ],
+   "jp_romaji": [
+    "miso"
+   ],
+   "jp_kanji": [
+    "味噌"
+   ],
+   "jp_kana": [
+    "みそ"
+   ],
+   "context": "",
+   "thematiques": [
+    "nourriture"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "félicitations",
+    "fête"
+   ],
+   "jp_romaji": [
+    "oiwai"
+   ],
+   "jp_kanji": [
+    "お祝い"
+   ],
+   "jp_kana": [
+    "おいわい"
+   ],
+   "context": "",
+   "thematiques": [
+    "expression"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "véhicule"
+   ],
+   "jp_romaji": [
+    "norimono"
+   ],
+   "jp_kanji": [
+    "乗り物"
+   ],
+   "jp_kana": [
+    "のりもの"
+   ],
+   "context": "",
+   "thematiques": [
+    "transport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "guide",
+    "guider"
+   ],
+   "jp_romaji": [
+    "annai"
+   ],
+   "jp_kanji": [
+    "案内"
+   ],
+   "jp_kana": [
+    "あんない"
+   ],
+   "context": "",
+   "thematiques": [
+    "communication"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "faire la navette",
+    "fréquenter"
+   ],
+   "jp_romaji": [
+    "kayou"
+   ],
+   "jp_kanji": [
+    "通う"
+   ],
+   "jp_kana": [
+    "かよう"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "emmener (quelqu'un)"
+   ],
+   "jp_romaji": [
+    "tsureru"
+   ],
+   "jp_kanji": [
+    "連れる"
+   ],
+   "jp_kana": [
+    "つれる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "technique",
+    "technologie"
+   ],
+   "jp_romaji": [
+    "gijutsu"
+   ],
+   "jp_kanji": [
+    "技術"
+   ],
+   "jp_kana": [
+    "ぎじゅつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "petit oiseau"
+   ],
+   "jp_romaji": [
+    "kotori"
+   ],
+   "jp_kanji": [
+    "小鳥"
+   ],
+   "jp_kana": [
+    "ことり"
+   ],
+   "context": "",
+   "thematiques": [
+    "animal"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "chambre chez l'habitant",
+    "pension"
+   ],
+   "jp_romaji": [
+    "geshuku"
+   ],
+   "jp_kanji": [
+    "下宿"
+   ],
+   "jp_kana": [
+    "げしゅく"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "confiture"
+   ],
+   "jp_romaji": [
+    "jamu"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ジャム"
+   ],
+   "context": "",
+   "thematiques": [
+    "nourriture"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "invitation",
+    "inviter"
+   ],
+   "jp_romaji": [
+    "shoutai"
+   ],
+   "jp_kanji": [
+    "招待"
+   ],
+   "jp_kana": [
+    "しょうたい"
+   ],
+   "context": "",
+   "thematiques": [
+    "communication"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "miroir"
+   ],
+   "jp_romaji": [
+    "kagami"
+   ],
+   "jp_kanji": [
+    "鏡"
+   ],
+   "jp_kana": [
+    "かがみ"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "devoir (en principe)",
+    "normalement"
+   ],
+   "jp_romaji": [
+    "hazu"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "はず"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "loi"
+   ],
+   "jp_romaji": [
+    "houritsu"
+   ],
+   "jp_kanji": [
+    "法律"
+   ],
+   "jp_kana": [
+    "ほうりつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "avancer",
+    "progresser"
+   ],
+   "jp_romaji": [
+    "susumu"
+   ],
+   "jp_kanji": [
+    "進む"
+   ],
+   "jp_kana": [
+    "すすむ"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "s'amuser",
+    "apprécier"
+   ],
+   "jp_romaji": [
+    "tanoshimu"
+   ],
+   "jp_kanji": [
+    "楽む"
+   ],
+   "jp_kana": [
+    "たのしむ"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "commerce (international)"
+   ],
+   "jp_romaji": [
+    "boueki"
+   ],
+   "jp_kanji": [
+    "貿易"
+   ],
+   "jp_kana": [
+    "ぼうえき"
+   ],
+   "context": "",
+   "thematiques": [
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "opposition",
+    "contraire"
+   ],
+   "jp_romaji": [
+    "hantai"
+   ],
+   "jp_kanji": [
+    "反対"
+   ],
+   "jp_kana": [
+    "はんたい"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "être (très humble)"
+   ],
+   "jp_romaji": [
+    "oru"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "おる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "dire",
+    "s'appeler (très humble)"
+   ],
+   "jp_romaji": [
+    "mousu"
+   ],
+   "jp_kanji": [
+    "申す"
+   ],
+   "jp_kana": [
+    "もうす"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "examen"
+   ],
+   "jp_romaji": [
+    "shiken"
+   ],
+   "jp_kanji": [
+    "試験"
+   ],
+   "jp_kana": [
+    "しけん"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "sérieux",
+    "appliqué"
+   ],
+   "jp_romaji": [
+    "majime"
+   ],
+   "jp_kanji": [
+    "真面目"
+   ],
+   "jp_kana": [
+    "まじめ"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "regarder (honorifique)"
+   ],
+   "jp_romaji": [
+    "goranninaru"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ごらんになる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "vendeur",
+    "employé de magasin"
+   ],
+   "jp_romaji": [
+    "ten-in"
+   ],
+   "jp_kanji": [
+    "店員"
+   ],
+   "jp_kana": [
+    "てんいん"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne",
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "loger",
+    "passer la nuit"
+   ],
+   "jp_romaji": [
+    "tomaru"
+   ],
+   "jp_kanji": [
+    "泊まる"
+   ],
+   "jp_kana": [
+    "とまる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "bien",
+    "d'accord (poli)"
+   ],
+   "jp_romaji": [
+    "yoroshii"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "よろしい"
+   ],
+   "context": "",
+   "thematiques": [
+    "expression"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "ce soir (konya)"
+   ],
+   "jp_romaji": [
+    "kon-ya"
+   ],
+   "jp_kanji": [
+    "今夜"
+   ],
+   "jp_kana": [
+    "こんや"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "monnaie (rendue)"
+   ],
+   "jp_romaji": [
+    "otsuri"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "おつり"
+   ],
+   "context": "",
+   "thematiques": [
+    "argent"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "vérifier",
+    "cocher"
+   ],
+   "jp_romaji": [
+    "chekkusuru"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "チェックする"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "conversation"
+   ],
+   "jp_romaji": [
+    "kaiwa"
+   ],
+   "jp_kanji": [
+    "会話"
+   ],
+   "jp_kana": [
+    "かいわ"
+   ],
+   "context": "",
+   "thematiques": [
+    "communication"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "air"
+   ],
+   "jp_romaji": [
+    "kuuki"
+   ],
+   "jp_kanji": [
+    "空気"
+   ],
+   "jp_kana": [
+    "くうき"
+   ],
+   "context": "",
+   "thematiques": [
+    "nature"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "circulation",
+    "transports"
+   ],
+   "jp_romaji": [
+    "koutsuu"
+   ],
+   "jp_kanji": [
+    "交通"
+   ],
+   "jp_kana": [
+    "こうつう"
+   ],
+   "context": "",
+   "thematiques": [
+    "transport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "traitement de texte"
+   ],
+   "jp_romaji": [
+    "waapuro"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ワープロ"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "se réjouir",
+    "être content"
+   ],
+   "jp_romaji": [
+    "yorokobu"
+   ],
+   "jp_kanji": [
+    "喜ぶ"
+   ],
+   "jp_kana": [
+    "よろこぶ"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe",
+    "sentiment"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "express (train, bus)"
+   ],
+   "jp_romaji": [
+    "kyuukou"
+   ],
+   "jp_kanji": [
+    "急行"
+   ],
+   "jp_kana": [
+    "きゅうこう"
+   ],
+   "context": "",
+   "thematiques": [
+    "transport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "tout le monde (mina)"
+   ],
+   "jp_romaji": [
+    "mina"
+   ],
+   "jp_kanji": [
+    "皆"
+   ],
+   "jp_kana": [
+    "みな"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "goût",
+    "saveur"
+   ],
+   "jp_romaji": [
+    "aji"
+   ],
+   "jp_kanji": [
+    "味"
+   ],
+   "jp_kana": [
+    "あじ"
+   ],
+   "context": "",
+   "thematiques": [
+    "nourriture"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "aéroport"
+   ],
+   "jp_romaji": [
+    "kuukou"
+   ],
+   "jp_kanji": [
+    "空港"
+   ],
+   "jp_kana": [
+    "くうこう"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu",
+    "transport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "gants"
+   ],
+   "jp_romaji": [
+    "tebukuro"
+   ],
+   "jp_kanji": [
+    "手袋"
+   ],
+   "jp_kana": [
+    "てぶくろ"
+   ],
+   "context": "",
+   "thematiques": [
+    "vêtement"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "directeur d'école"
+   ],
+   "jp_romaji": [
+    "kouchou"
+   ],
+   "jp_kanji": [
+    "校長"
+   ],
+   "jp_kana": [
+    "こうちょう"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne",
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "festin",
+    "régaler"
+   ],
+   "jp_romaji": [
+    "gochisou"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ごちそう"
+   ],
+   "context": "",
+   "thematiques": [
+    "nourriture"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "danse"
+   ],
+   "jp_romaji": [
+    "odori"
+   ],
+   "jp_kanji": [
+    "踊り"
+   ],
+   "jp_kana": [
+    "おどり"
+   ],
+   "context": "",
+   "thematiques": [
+    "loisir"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "intérêt"
+   ],
+   "jp_romaji": [
+    "kyoumi"
+   ],
+   "jp_kanji": [
+    "興味"
+   ],
+   "jp_kana": [
+    "きょうみ"
+   ],
+   "context": "",
+   "thematiques": [
+    "sentiment"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "déménager"
+   ],
+   "jp_romaji": [
+    "hikkosu"
+   ],
+   "jp_kanji": [
+    "引っ越す"
+   ],
+   "jp_kana": [
+    "ひっこす"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "climatisation"
+   ],
+   "jp_romaji": [
+    "reibou"
+   ],
+   "jp_kanji": [
+    "冷房"
+   ],
+   "jp_kana": [
+    "れいぼう"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "disponibilité",
+    "convenance"
+   ],
+   "jp_romaji": [
+    "tsugou"
+   ],
+   "jp_kanji": [
+    "都合"
+   ],
+   "jp_kana": [
+    "つごう"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "réserve",
+    "se retenir"
+   ],
+   "jp_romaji": [
+    "enryo"
+   ],
+   "jp_kanji": [
+    "遠慮"
+   ],
+   "jp_kana": [
+    "えんりょ"
+   ],
+   "context": "",
+   "thematiques": [
+    "expression"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "décéder"
+   ],
+   "jp_romaji": [
+    "nakunaru"
+   ],
+   "jp_kanji": [
+    "亡くなる"
+   ],
+   "jp_kana": [
+    "なくなる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "science"
+   ],
+   "jp_romaji": [
+    "kagaku"
+   ],
+   "jp_kanji": [
+    "科学"
+   ],
+   "jp_kana": [
+    "かがく"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "clairement",
+    "nettement"
+   ],
+   "jp_romaji": [
+    "hakkiri"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "はっきり"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "donner (très humble)"
+   ],
+   "jp_romaji": [
+    "sashiageru"
+   ],
+   "jp_kanji": [
+    "差し上げる"
+   ],
+   "jp_kana": [
+    "さしあげる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "sentiment",
+    "sensation"
+   ],
+   "jp_romaji": [
+    "kimochi"
+   ],
+   "jp_kanji": [
+    "気持ち"
+   ],
+   "jp_kana": [
+    "きもち"
+   ],
+   "context": "",
+   "thematiques": [
+    "sentiment"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "grand-père"
+   ],
+   "jp_romaji": [
+    "sofu"
+   ],
+   "jp_kanji": [
+    "祖父"
+   ],
+   "jp_kana": [
+    "そふ"
+   ],
+   "context": "propre grand-père",
+   "thematiques": [
+    "famille"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "port"
+   ],
+   "jp_romaji": [
+    "minato"
+   ],
+   "jp_kanji": [
+    "港"
+   ],
+   "jp_kana": [
+    "みなと"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "réservation"
+   ],
+   "jp_romaji": [
+    "yoyaku"
+   ],
+   "jp_kanji": [
+    "予約"
+   ],
+   "jp_kana": [
+    "よやく"
+   ],
+   "context": "",
+   "thematiques": [
+    "loisir"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "incroyable",
+    "génial"
+   ],
+   "jp_romaji": [
+    "sugoi"
+   ],
+   "jp_kanji": [
+    "凄い"
+   ],
+   "jp_kana": [
+    "すごい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "entrée à l'école",
+    "s'inscrire (école)"
+   ],
+   "jp_romaji": [
+    "nyuugaku"
+   ],
+   "jp_kanji": [
+    "入学"
+   ],
+   "jp_kana": [
+    "にゅうがく"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "ranger"
+   ],
+   "jp_romaji": [
+    "katazukeru"
+   ],
+   "jp_kanji": [
+    "片付ける"
+   ],
+   "jp_kana": [
+    "かたづける"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "recopier",
+    "photographier"
+   ],
+   "jp_romaji": [
+    "utsusu"
+   ],
+   "jp_kanji": [
+    "写す"
+   ],
+   "jp_kana": [
+    "うつす"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "ordinateur"
+   ],
+   "jp_romaji": [
+    "pasokon"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "パソコン"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "directeur de département"
+   ],
+   "jp_romaji": [
+    "buchou"
+   ],
+   "jp_kanji": [
+    "部長"
+   ],
+   "jp_kana": [
+    "ぶちょう"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne",
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "incendie"
+   ],
+   "jp_romaji": [
+    "kaji"
+   ],
+   "jp_kanji": [
+    "火事"
+   ],
+   "jp_kana": [
+    "かじ"
+   ],
+   "context": "",
+   "thematiques": [
+    "météo"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "additionner",
+    "ajouter"
+   ],
+   "jp_romaji": [
+    "tasu"
+   ],
+   "jp_kanji": [
+    "足す"
+   ],
+   "jp_kana": [
+    "たす"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "église"
+   ],
+   "jp_romaji": [
+    "kyoukai"
+   ],
+   "jp_kanji": [
+    "教会"
+   ],
+   "jp_kana": [
+    "きょうかい"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu",
+    "religion"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "ils"
+   ],
+   "jp_romaji": [
+    "karera"
+   ],
+   "jp_kanji": [
+    "彼ら"
+   ],
+   "jp_kana": [
+    "かれら"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "plein",
+    "un verre (de)"
+   ],
+   "jp_romaji": [
+    "ippai"
+   ],
+   "jp_kanji": [
+    "一杯"
+   ],
+   "jp_kana": [
+    "いっぱい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "Amérique",
+    "États-Unis"
+   ],
+   "jp_romaji": [
+    "amerika"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "アメリカ"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "homme (sexe masculin)"
+   ],
+   "jp_romaji": [
+    "dansei"
+   ],
+   "jp_kanji": [
+    "男性"
+   ],
+   "jp_kana": [
+    "だんせい"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "raison",
+    "motif"
+   ],
+   "jp_romaji": [
+    "riyuu"
+   ],
+   "jp_kanji": [
+    "理由"
+   ],
+   "jp_kana": [
+    "りゆう"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "production",
+    "produire"
+   ],
+   "jp_romaji": [
+    "seisan"
+   ],
+   "jp_kanji": [
+    "生産"
+   ],
+   "jp_kana": [
+    "せいさん"
+   ],
+   "context": "",
+   "thematiques": [
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "kimono"
+   ],
+   "jp_romaji": [
+    "kimono"
+   ],
+   "jp_kanji": [
+    "着物"
+   ],
+   "jp_kana": [
+    "きもの"
+   ],
+   "context": "",
+   "thematiques": [
+    "vêtement"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "jouet"
+   ],
+   "jp_romaji": [
+    "omocha"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "おもちゃ"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "tomber (la nuit)",
+    "s'achever"
+   ],
+   "jp_romaji": [
+    "kureru"
+   ],
+   "jp_kanji": [
+    "暮れる"
+   ],
+   "jp_kana": [
+    "くれる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe",
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "pêcher"
+   ],
+   "jp_romaji": [
+    "tsuru"
+   ],
+   "jp_kanji": [
+    "釣る"
+   ],
+   "jp_kana": [
+    "つる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe",
+    "loisir"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "(suffixe affectueux) ~chan"
+   ],
+   "jp_romaji": [
+    "~chan"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "~ちゃん"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "frapper",
+    "taper"
+   ],
+   "jp_romaji": [
+    "utsu"
+   ],
+   "jp_kanji": [
+    "打つ"
+   ],
+   "jp_kana": [
+    "うつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "tel",
+    "comme ça (là-bas)"
+   ],
+   "jp_romaji": [
+    "anna"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "あんな"
+   ],
+   "context": "",
+   "thematiques": [
+    "expression"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "s'excuser"
+   ],
+   "jp_romaji": [
+    "ayamaru"
+   ],
+   "jp_kanji": [
+    "謝る"
+   ],
+   "jp_kana": [
+    "あやまる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "journée",
+    "pendant le jour"
+   ],
+   "jp_romaji": [
+    "hiruma"
+   ],
+   "jp_kanji": [
+    "昼間"
+   ],
+   "jp_kana": [
+    "ひるま"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "éducation"
+   ],
+   "jp_romaji": [
+    "kyouiku"
+   ],
+   "jp_kanji": [
+    "教育"
+   ],
+   "jp_kana": [
+    "きょういく"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "femme (sexe féminin)"
+   ],
+   "jp_romaji": [
+    "josei"
+   ],
+   "jp_kanji": [
+    "女性"
+   ],
+   "jp_kana": [
+    "じょせい"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "riz (grain)"
+   ],
+   "jp_romaji": [
+    "kome"
+   ],
+   "jp_kanji": [
+    "米"
+   ],
+   "jp_kana": [
+    "こめ"
+   ],
+   "context": "",
+   "thematiques": [
+    "nourriture"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "gêne",
+    "déranger"
+   ],
+   "jp_romaji": [
+    "jama"
+   ],
+   "jp_kanji": [
+    "邪魔"
+   ],
+   "jp_kana": [
+    "じゃま"
+   ],
+   "context": "",
+   "thematiques": [
+    "expression"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "international"
+   ],
+   "jp_romaji": [
+    "kokusai"
+   ],
+   "jp_kanji": [
+    "国際"
+   ],
+   "jp_kana": [
+    "こくさい"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "coin (intérieur)"
+   ],
+   "jp_romaji": [
+    "sumi"
+   ],
+   "jp_kanji": [
+    "隅"
+   ],
+   "jp_kana": [
+    "すみ"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "rendre visite",
+    "demander (humble)"
+   ],
+   "jp_romaji": [
+    "ukagau"
+   ],
+   "jp_kanji": [
+    "伺う"
+   ],
+   "jp_kana": [
+    "うかがう"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "dans deux semaines"
+   ],
+   "jp_romaji": [
+    "saraishuu"
+   ],
+   "jp_kanji": [
+    "再来週"
+   ],
+   "jp_kana": [
+    "さらいしゅう"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "rêve"
+   ],
+   "jp_romaji": [
+    "yume"
+   ],
+   "jp_kanji": [
+    "夢"
+   ],
+   "jp_kana": [
+    "ゆめ"
+   ],
+   "context": "",
+   "thematiques": [
+    "sentiment"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "gorge"
+   ],
+   "jp_romaji": [
+    "nodo"
+   ],
+   "jp_kanji": [
+    "喉"
+   ],
+   "jp_kana": [
+    "のど"
+   ],
+   "context": "",
+   "thematiques": [
+    "corps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "récemment",
+    "ces derniers temps"
+   ],
+   "jp_romaji": [
+    "saikin"
+   ],
+   "jp_kanji": [
+    "最近"
+   ],
+   "jp_kana": [
+    "さいきん"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "alentours",
+    "entourage"
+   ],
+   "jp_romaji": [
+    "mawari"
+   ],
+   "jp_kanji": [
+    "周り"
+   ],
+   "jp_kana": [
+    "まわり"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "histoire (discipline)"
+   ],
+   "jp_romaji": [
+    "rekishi"
+   ],
+   "jp_kanji": [
+    "歴史"
+   ],
+   "jp_kana": [
+    "れきし"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "peu pratique",
+    "incommode"
+   ],
+   "jp_romaji": [
+    "fuben"
+   ],
+   "jp_kanji": [
+    "不便"
+   ],
+   "jp_kana": [
+    "ふべん"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "sang"
+   ],
+   "jp_romaji": [
+    "chi"
+   ],
+   "jp_kanji": [
+    "血"
+   ],
+   "jp_kana": [
+    "ち"
+   ],
+   "context": "",
+   "thematiques": [
+    "corps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "continuer à ~"
+   ],
+   "jp_romaji": [
+    "~tsuzukeru"
+   ],
+   "jp_kanji": [
+    "~続ける"
+   ],
+   "jp_kana": [
+    "~つづける"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "poil",
+    "cheveu"
+   ],
+   "jp_romaji": [
+    "ke",
+    "mou"
+   ],
+   "jp_kanji": [
+    "毛"
+   ],
+   "jp_kana": [
+    "け",
+    "もう"
+   ],
+   "context": "Biologie",
+   "thematiques": [
+    "corps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "terrible",
+    "cruel"
+   ],
+   "jp_romaji": [
+    "hidoi"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ひどい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "par exemple"
+   ],
+   "jp_romaji": [
+    "tatoeba"
+   ],
+   "jp_kanji": [
+    "例えば"
+   ],
+   "jp_kana": [
+    "たとえば"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "assez",
+    "plutôt",
+    "pas facilement (avec négation)"
+   ],
+   "jp_romaji": [
+    "nakanaka"
+   ],
+   "jp_kanji": [
+    "中々"
+   ],
+   "jp_kana": [
+    "なかなか"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "considérablement",
+    "très"
+   ],
+   "jp_romaji": [
+    "zuibun"
+   ],
+   "jp_kanji": [
+    "随分"
+   ],
+   "jp_kana": [
+    "ずいぶん"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "facile à ~"
+   ],
+   "jp_romaji": [
+    "~yasui"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "~やすい"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "placard (japonais)"
+   ],
+   "jp_romaji": [
+    "oshiire"
+   ],
+   "jp_kanji": [
+    "押し入れ"
+   ],
+   "jp_kana": [
+    "おしいれ"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "lampe électrique"
+   ],
+   "jp_romaji": [
+    "dentou"
+   ],
+   "jp_kanji": [
+    "電灯"
+   ],
+   "jp_kana": [
+    "でんとう"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "gronder"
+   ],
+   "jp_romaji": [
+    "shikaru"
+   ],
+   "jp_kanji": [
+    "叱る"
+   ],
+   "jp_kana": [
+    "しかる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "sandale"
+   ],
+   "jp_romaji": [
+    "sandaru"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "サンダル"
+   ],
+   "context": "",
+   "thematiques": [
+    "vêtement"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "être surpris"
+   ],
+   "jp_romaji": [
+    "bikkurisuru"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "びっくりする"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe",
+    "sentiment"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "bon (goût)",
+    "habile"
+   ],
+   "jp_romaji": [
+    "umai"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "うまい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "changer (quelque chose)"
+   ],
+   "jp_romaji": [
+    "kaeru"
+   ],
+   "jp_kanji": [
+    "変える"
+   ],
+   "jp_kana": [
+    "かえる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "auditorium",
+    "amphithéâtre"
+   ],
+   "jp_romaji": [
+    "koudou"
+   ],
+   "jp_kanji": [
+    "講堂"
+   ],
+   "jp_kana": [
+    "こうどう"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu",
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "enfant (kanji)"
+   ],
+   "jp_romaji": [
+    "ko",
+    "shi"
+   ],
+   "jp_kanji": [
+    "子"
+   ],
+   "jp_kana": [
+    "こ",
+    "し"
+   ],
+   "context": "Être humain",
+   "thematiques": [
+    "humain"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "faire bouillir"
+   ],
+   "jp_romaji": [
+    "wakasu"
+   ],
+   "jp_kanji": [
+    "沸かす"
+   ],
+   "jp_kana": [
+    "わかす"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe",
+    "nourriture"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "caisse"
+   ],
+   "jp_romaji": [
+    "reji"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "レジ"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu",
+    "achat"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "un moment",
+    "un certain temps"
+   ],
+   "jp_romaji": [
+    "shibaraku"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "しばらく"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "particulièrement",
+    "surtout"
+   ],
+   "jp_romaji": [
+    "toku ni"
+   ],
+   "jp_kanji": [
+    "特に"
+   ],
+   "jp_kana": [
+    "とくに"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "se libérer",
+    "être vide (place)"
+   ],
+   "jp_romaji": [
+    "aku"
+   ],
+   "jp_kanji": [
+    "空く"
+   ],
+   "jp_kana": [
+    "あく"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "projet",
+    "planifier"
+   ],
+   "jp_romaji": [
+    "keikaku"
+   ],
+   "jp_kanji": [
+    "計画"
+   ],
+   "jp_kana": [
+    "けいかく"
+   ],
+   "context": "",
+   "thematiques": [
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "rue",
+    "avenue"
+   ],
+   "jp_romaji": [
+    "toori"
+   ],
+   "jp_kanji": [
+    "通り"
+   ],
+   "jp_kana": [
+    "とおり"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "sous-vêtements"
+   ],
+   "jp_romaji": [
+    "shitagi"
+   ],
+   "jp_kanji": [
+    "下着"
+   ],
+   "jp_kana": [
+    "したぎ"
+   ],
+   "context": "",
+   "thematiques": [
+    "vêtement"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "économie"
+   ],
+   "jp_romaji": [
+    "keizai"
+   ],
+   "jp_kanji": [
+    "経済"
+   ],
+   "jp_kana": [
+    "けいざい"
+   ],
+   "context": "",
+   "thematiques": [
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "ainsi",
+    "comme ceci"
+   ],
+   "jp_romaji": [
+    "kou"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "こう"
+   ],
+   "context": "",
+   "thematiques": [
+    "expression"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "absolument",
+    "à tout prix"
+   ],
+   "jp_romaji": [
+    "zehi"
+   ],
+   "jp_kanji": [
+    "是非"
+   ],
+   "jp_kana": [
+    "ぜひ"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "envers",
+    "dos",
+    "arrière"
+   ],
+   "jp_romaji": [
+    "ura"
+   ],
+   "jp_kanji": [
+    "裏"
+   ],
+   "jp_kana": [
+    "うら"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "pour",
+    "dans le but de"
+   ],
+   "jp_romaji": [
+    "tame"
+   ],
+   "jp_kanji": [
+    "為"
+   ],
+   "jp_kana": [
+    "ため"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "être, venir, aller (honorifique)"
+   ],
+   "jp_romaji": [
+    "oideninaru"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "おいでになる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "changer",
+    "se transformer"
+   ],
+   "jp_romaji": [
+    "kawaru"
+   ],
+   "jp_kanji": [
+    "変わる"
+   ],
+   "jp_kana": [
+    "かわる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "à part",
+    "sauf"
+   ],
+   "jp_romaji": [
+    "igai"
+   ],
+   "jp_kanji": [
+    "以外"
+   ],
+   "jp_kana": [
+    "いがい"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "se terminer",
+    "être réglé"
+   ],
+   "jp_romaji": [
+    "sumu"
+   ],
+   "jp_kanji": [
+    "済む"
+   ],
+   "jp_kana": [
+    "すむ"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "hambourg",
+    "steak haché"
+   ],
+   "jp_romaji": [
+    "hanbaagu"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ハンバーグ"
+   ],
+   "context": "",
+   "thematiques": [
+    "nourriture"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "marché",
+    "ville"
+   ],
+   "jp_romaji": [
+    "ichi",
+    "shi"
+   ],
+   "jp_kanji": [
+    "市"
+   ],
+   "jp_kana": [
+    "いち",
+    "し"
+   ],
+   "context": "Lieu urbain",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "tiroir"
+   ],
+   "jp_romaji": [
+    "hikidashi"
+   ],
+   "jp_kanji": [
+    "引き出し"
+   ],
+   "jp_kana": [
+    "ひきだし"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "jeu",
+    "amusement"
+   ],
+   "jp_romaji": [
+    "asobi"
+   ],
+   "jp_kanji": [
+    "遊び"
+   ],
+   "jp_kana": [
+    "あそび"
+   ],
+   "context": "",
+   "thematiques": [
+    "loisir"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "préparatifs",
+    "se préparer"
+   ],
+   "jp_romaji": [
+    "shitaku"
+   ],
+   "jp_kanji": [
+    "支度"
+   ],
+   "jp_kana": [
+    "したく"
+   ],
+   "context": "",
+   "thematiques": [
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "commencer à ~"
+   ],
+   "jp_romaji": [
+    "~hajimeru"
+   ],
+   "jp_kanji": [
+    "~始める"
+   ],
+   "jp_kana": [
+    "~はじめる"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "être visible",
+    "se voir"
+   ],
+   "jp_romaji": [
+    "mieru"
+   ],
+   "jp_kanji": [
+    "見える"
+   ],
+   "jp_kana": [
+    "みえる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "suffisant",
+    "assez"
+   ],
+   "jp_romaji": [
+    "juubun"
+   ],
+   "jp_kanji": [
+    "十分"
+   ],
+   "jp_kana": [
+    "じゅうぶん"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "son",
+    "bruit"
+   ],
+   "jp_romaji": [
+    "oto"
+   ],
+   "jp_kanji": [
+    "音"
+   ],
+   "jp_kana": [
+    "おと"
+   ],
+   "context": "",
+   "thematiques": [
+    "divers"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "sûrement",
+    "certainement"
+   ],
+   "jp_romaji": [
+    "kitto"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "きっと"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "d'abord",
+    "tout d'abord"
+   ],
+   "jp_romaji": [
+    "mazu"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "まず"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "au loin"
+   ],
+   "jp_romaji": [
+    "tooku"
+   ],
+   "jp_kanji": [
+    "遠く"
+   ],
+   "jp_kana": [
+    "とおく"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "à peu près",
+    "en général"
+   ],
+   "jp_romaji": [
+    "daitai"
+   ],
+   "jp_kanji": [
+    "大体"
+   ],
+   "jp_kana": [
+    "だいたい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "se casser",
+    "se plier"
+   ],
+   "jp_romaji": [
+    "oreru"
+   ],
+   "jp_kanji": [
+    "折れる"
+   ],
+   "jp_kana": [
+    "おれる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "correct",
+    "juste"
+   ],
+   "jp_romaji": [
+    "tadashii"
+   ],
+   "jp_kanji": [
+    "正しい"
+   ],
+   "jp_kana": [
+    "ただしい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "importation"
+   ],
+   "jp_romaji": [
+    "yunyuu"
+   ],
+   "jp_kanji": [
+    "輸入"
+   ],
+   "jp_kana": [
+    "ゆにゅう"
+   ],
+   "context": "",
+   "thematiques": [
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "réponse"
+   ],
+   "jp_romaji": [
+    "henji"
+   ],
+   "jp_kanji": [
+    "返事"
+   ],
+   "jp_kana": [
+    "へんじ"
+   ],
+   "context": "",
+   "thematiques": [
+    "communication"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "capitale (Tokyo-to)"
+   ],
+   "jp_romaji": [
+    "to"
+   ],
+   "jp_kanji": [
+    "都"
+   ],
+   "jp_kana": [
+    "と"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "industrie"
+   ],
+   "jp_romaji": [
+    "sangyou"
+   ],
+   "jp_kanji": [
+    "産業"
+   ],
+   "jp_kana": [
+    "さんぎょう"
+   ],
+   "context": "",
+   "thematiques": [
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "transmettre",
+    "faire savoir"
+   ],
+   "jp_romaji": [
+    "tsutaeru"
+   ],
+   "jp_kanji": [
+    "伝える"
+   ],
+   "jp_kana": [
+    "つたえる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "personne riche"
+   ],
+   "jp_romaji": [
+    "okanemochi",
+    "kanemochi"
+   ],
+   "jp_kanji": [
+    "お金持ち",
+    "金持ち"
+   ],
+   "jp_kana": [
+    "おかねもち",
+    "かねもち"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "explication",
+    "expliquer"
+   ],
+   "jp_romaji": [
+    "setsumei"
+   ],
+   "jp_kanji": [
+    "説明"
+   ],
+   "jp_kana": [
+    "せつめい"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "île"
+   ],
+   "jp_romaji": [
+    "shima"
+   ],
+   "jp_kanji": [
+    "島"
+   ],
+   "jp_kana": [
+    "しま"
+   ],
+   "context": "",
+   "thematiques": [
+    "nature"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "outil"
+   ],
+   "jp_romaji": [
+    "dougu"
+   ],
+   "jp_kanji": [
+    "道具"
+   ],
+   "jp_kana": [
+    "どうぐ"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "glisser"
+   ],
+   "jp_romaji": [
+    "suberu"
+   ],
+   "jp_kanji": [
+    "滑る"
+   ],
+   "jp_kana": [
+    "すべる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "pas tant que ça (avec négation)"
+   ],
+   "jp_romaji": [
+    "sorehodo"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "それほど"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "plus de",
+    "au-delà"
+   ],
+   "jp_romaji": [
+    "ijou"
+   ],
+   "jp_kanji": [
+    "以上"
+   ],
+   "jp_kana": [
+    "いじょう"
+   ],
+   "context": "",
+   "thematiques": [
+    "divers"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "tel quel",
+    "en l'état"
+   ],
+   "jp_romaji": [
+    "~mama"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "~まま"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "express limité (train rapide)"
+   ],
+   "jp_romaji": [
+    "tokkyuu"
+   ],
+   "jp_kanji": [
+    "特急"
+   ],
+   "jp_kana": [
+    "とっきゅう"
+   ],
+   "context": "",
+   "thematiques": [
+    "transport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "cadeau"
+   ],
+   "jp_romaji": [
+    "purezento"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "プレゼント"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "selon ~",
+    "d'après ~"
+   ],
+   "jp_romaji": [
+    "~niyoruto"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "~によると"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "femme (sa propre épouse)",
+    "épouse"
+   ],
+   "jp_romaji": [
+    "tsuma"
+   ],
+   "jp_kanji": [
+    "妻"
+   ],
+   "jp_kana": [
+    "つま"
+   ],
+   "context": "sa propre femme",
+   "thematiques": [
+    "famille"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "retour"
+   ],
+   "jp_romaji": [
+    "kaeri"
+   ],
+   "jp_kanji": [
+    "帰り"
+   ],
+   "jp_kana": [
+    "かえり"
+   ],
+   "context": "",
+   "thematiques": [
+    "transport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "état",
+    "santé"
+   ],
+   "jp_romaji": [
+    "guai"
+   ],
+   "jp_kanji": [
+    "具合"
+   ],
+   "jp_kana": [
+    "ぐあい"
+   ],
+   "context": "",
+   "thematiques": [
+    "santé"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "dur",
+    "solide"
+   ],
+   "jp_romaji": [
+    "katai"
+   ],
+   "jp_kanji": [
+    "固い"
+   ],
+   "jp_kana": [
+    "かたい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "parking"
+   ],
+   "jp_romaji": [
+    "chuushajou"
+   ],
+   "jp_kanji": [
+    "駐車場"
+   ],
+   "jp_kana": [
+    "ちゅうしゃじょう"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu",
+    "transport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "costume (tailleur)"
+   ],
+   "jp_romaji": [
+    "suutsu"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "スーツ"
+   ],
+   "context": "",
+   "thematiques": [
+    "vêtement"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "danger"
+   ],
+   "jp_romaji": [
+    "kiken"
+   ],
+   "jp_kanji": [
+    "危険"
+   ],
+   "jp_kana": [
+    "きけん"
+   ],
+   "context": "",
+   "thematiques": [
+    "santé"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "cheveux"
+   ],
+   "jp_romaji": [
+    "kami"
+   ],
+   "jp_kanji": [
+    "髪"
+   ],
+   "jp_kana": [
+    "かみ"
+   ],
+   "context": "",
+   "thematiques": [
+    "corps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "météo (bulletin)",
+    "prévisions météo"
+   ],
+   "jp_romaji": [
+    "tenkiyohou"
+   ],
+   "jp_kanji": [
+    "天気予報"
+   ],
+   "jp_kana": [
+    "てんきよほう"
+   ],
+   "context": "",
+   "thematiques": [
+    "météo"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "elle",
+    "petite amie"
+   ],
+   "jp_romaji": [
+    "kanojo"
+   ],
+   "jp_kanji": [
+    "彼女"
+   ],
+   "jp_kana": [
+    "かのじょ"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "entre",
+    "intervalle"
+   ],
+   "jp_romaji": [
+    "aida"
+   ],
+   "jp_kanji": [
+    "間"
+   ],
+   "jp_kana": [
+    "あいだ"
+   ],
+   "context": "préposition de lieu",
+   "thematiques": [
+    "position"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "remise des diplômes",
+    "finir ses études"
+   ],
+   "jp_romaji": [
+    "sotsugyou"
+   ],
+   "jp_kanji": [
+    "卒業"
+   ],
+   "jp_kana": [
+    "そつぎょう"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "et donc",
+    "et puis"
+   ],
+   "jp_romaji": [
+    "sore de"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "それで"
+   ],
+   "context": "",
+   "thematiques": [
+    "liaison"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "branche"
+   ],
+   "jp_romaji": [
+    "eda"
+   ],
+   "jp_kanji": [
+    "枝"
+   ],
+   "jp_kana": [
+    "えだ"
+   ],
+   "context": "",
+   "thematiques": [
+    "nature"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "spécialité"
+   ],
+   "jp_romaji": [
+    "senmon"
+   ],
+   "jp_kanji": [
+    "専門"
+   ],
+   "jp_kana": [
+    "せんもん"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "bientôt",
+    "il est temps"
+   ],
+   "jp_romaji": [
+    "sorosoro"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "そろそろ"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "envoyer",
+    "raccompagner"
+   ],
+   "jp_romaji": [
+    "okuru"
+   ],
+   "jp_kanji": [
+    "送る"
+   ],
+   "jp_kana": [
+    "おくる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "donner"
+   ],
+   "jp_romaji": [
+    "ageru"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "あげる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "faire du bruit",
+    "s'agiter"
+   ],
+   "jp_romaji": [
+    "sawagu"
+   ],
+   "jp_kanji": [
+    "騒ぐ"
+   ],
+   "jp_kana": [
+    "さわぐ"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "demander (une question)"
+   ],
+   "jp_romaji": [
+    "tazuneru"
+   ],
+   "jp_kanji": [
+    "尋ねる"
+   ],
+   "jp_kana": [
+    "たずねる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "émission",
+    "diffusion"
+   ],
+   "jp_romaji": [
+    "housou"
+   ],
+   "jp_kanji": [
+    "放送"
+   ],
+   "jp_kana": [
+    "ほうそう"
+   ],
+   "context": "",
+   "thematiques": [
+    "loisir"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "politique"
+   ],
+   "jp_romaji": [
+    "seiji"
+   ],
+   "jp_kanji": [
+    "政治"
+   ],
+   "jp_kana": [
+    "せいじ"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "citoyen"
+   ],
+   "jp_romaji": [
+    "shimin"
+   ],
+   "jp_kanji": [
+    "市民"
+   ],
+   "jp_kana": [
+    "しみん"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "fax"
+   ],
+   "jp_romaji": [
+    "fakkusu"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ファックス"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "perdre (un match)",
+    "être battu"
+   ],
+   "jp_romaji": [
+    "makeru"
+   ],
+   "jp_kanji": [
+    "負ける"
+   ],
+   "jp_kana": [
+    "まける"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "bague"
+   ],
+   "jp_romaji": [
+    "yubiwa"
+   ],
+   "jp_kanji": [
+    "指輪"
+   ],
+   "jp_kana": [
+    "ゆびわ"
+   ],
+   "context": "",
+   "thematiques": [
+    "vêtement"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "campagne"
+   ],
+   "jp_romaji": [
+    "inaka"
+   ],
+   "jp_kanji": [
+    "田舎"
+   ],
+   "jp_kana": [
+    "いなか"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "trouver"
+   ],
+   "jp_romaji": [
+    "mitsukeru"
+   ],
+   "jp_kanji": [
+    "見つける"
+   ],
+   "jp_kana": [
+    "みつける"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "lycéen"
+   ],
+   "jp_romaji": [
+    "koukousei"
+   ],
+   "jp_kanji": [
+    "高校生"
+   ],
+   "jp_kana": [
+    "こうこうせい"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne",
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "cours magistral"
+   ],
+   "jp_romaji": [
+    "kougi"
+   ],
+   "jp_kanji": [
+    "講義"
+   ],
+   "jp_kana": [
+    "こうぎ"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "tant que ça",
+    "à ce point"
+   ],
+   "jp_romaji": [
+    "sonnani"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "そんなに"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "pause de midi"
+   ],
+   "jp_romaji": [
+    "hiruyasumi"
+   ],
+   "jp_kanji": [
+    "昼休み"
+   ],
+   "jp_kana": [
+    "ひるやすみ"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "objet oublié"
+   ],
+   "jp_romaji": [
+    "wasuremono"
+   ],
+   "jp_kanji": [
+    "忘れ物"
+   ],
+   "jp_kana": [
+    "わすれもの"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "descendre"
+   ],
+   "jp_romaji": [
+    "oriru"
+   ],
+   "jp_kanji": [
+    "下りる"
+   ],
+   "jp_kana": [
+    "おりる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "bras"
+   ],
+   "jp_romaji": [
+    "ude"
+   ],
+   "jp_kanji": [
+    "腕"
+   ],
+   "jp_kana": [
+    "うで"
+   ],
+   "context": "",
+   "thematiques": [
+    "corps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "raison",
+    "explication"
+   ],
+   "jp_romaji": [
+    "wake"
+   ],
+   "jp_kanji": [
+    "訳"
+   ],
+   "jp_kana": [
+    "わけ"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "d'accord",
+    "consentir"
+   ],
+   "jp_romaji": [
+    "shouchi"
+   ],
+   "jp_kanji": [
+    "承知"
+   ],
+   "jp_kana": [
+    "しょうち"
+   ],
+   "context": "",
+   "thematiques": [
+    "expression"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "journal intime"
+   ],
+   "jp_romaji": [
+    "nikki"
+   ],
+   "jp_kanji": [
+    "日記"
+   ],
+   "jp_kana": [
+    "にっき"
+   ],
+   "context": "",
+   "thematiques": [
+    "études",
+    "loisir"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "lycée"
+   ],
+   "jp_romaji": [
+    "koukou",
+    "koutougakkou"
+   ],
+   "jp_kanji": [
+    "高校",
+    "高等学校"
+   ],
+   "jp_kana": [
+    "こうこう",
+    "こうとうがっこう"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu",
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "ressembler"
+   ],
+   "jp_romaji": [
+    "niru"
+   ],
+   "jp_kanji": [
+    "似る"
+   ],
+   "jp_kana": [
+    "にる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "finir de ~"
+   ],
+   "jp_romaji": [
+    "~owaru"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "~おわる"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "chauffage"
+   ],
+   "jp_romaji": [
+    "danbou"
+   ],
+   "jp_kanji": [
+    "暖房"
+   ],
+   "jp_kana": [
+    "だんぼう"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "absence (de chez soi)"
+   ],
+   "jp_romaji": [
+    "rusu"
+   ],
+   "jp_kanji": [
+    "留守"
+   ],
+   "jp_kana": [
+    "るす"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "proportion",
+    "relativement"
+   ],
+   "jp_romaji": [
+    "wariai"
+   ],
+   "jp_kanji": [
+    "割合"
+   ],
+   "jp_kana": [
+    "わりあい"
+   ],
+   "context": "",
+   "thematiques": [
+    "nombre"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "temple"
+   ],
+   "jp_romaji": [
+    "tera",
+    "ji"
+   ],
+   "jp_kanji": [
+    "寺"
+   ],
+   "jp_kana": [
+    "てら",
+    "じ"
+   ],
+   "context": "Religion / Lieu",
+   "thematiques": [
+    "lieu",
+    "religion"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "s'habituer"
+   ],
+   "jp_romaji": [
+    "nareru"
+   ],
+   "jp_kanji": [
+    "慣れる"
+   ],
+   "jp_kana": [
+    "なれる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "ordinaire",
+    "normal"
+   ],
+   "jp_romaji": [
+    "futsuu"
+   ],
+   "jp_kanji": [
+    "普通"
+   ],
+   "jp_kana": [
+    "ふつう"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "aider"
+   ],
+   "jp_romaji": [
+    "tetsudau"
+   ],
+   "jp_kanji": [
+    "手伝う"
+   ],
+   "jp_kana": [
+    "てつだう"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "je vois",
+    "en effet"
+   ],
+   "jp_romaji": [
+    "naruhodo"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "なるほど"
+   ],
+   "context": "",
+   "thematiques": [
+    "expression"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "donner (honorifique)"
+   ],
+   "jp_romaji": [
+    "kudasaru"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "くださる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "fils"
+   ],
+   "jp_romaji": [
+    "musuko"
+   ],
+   "jp_kanji": [
+    "息子"
+   ],
+   "jp_kana": [
+    "むすこ"
+   ],
+   "context": "",
+   "thematiques": [
+    "famille"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "enfant d'autrui"
+   ],
+   "jp_romaji": [
+    "okosan"
+   ],
+   "jp_kanji": [
+    "お子さん"
+   ],
+   "jp_kana": [
+    "おこさん"
+   ],
+   "context": "",
+   "thematiques": [
+    "famille"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "salle (d'un événement)",
+    "lieu de réunion"
+   ],
+   "jp_romaji": [
+    "kaijou"
+   ],
+   "jp_kanji": [
+    "会場"
+   ],
+   "jp_kana": [
+    "かいじょう"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "rire",
+    "sourire"
+   ],
+   "jp_romaji": [
+    "warau"
+   ],
+   "jp_kanji": [
+    "笑う"
+   ],
+   "jp_kana": [
+    "わらう"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "transporter",
+    "porter"
+   ],
+   "jp_romaji": [
+    "hakobu"
+   ],
+   "jp_kanji": [
+    "運ぶ"
+   ],
+   "jp_kana": [
+    "はこぶ"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "littérature"
+   ],
+   "jp_romaji": [
+    "bungaku"
+   ],
+   "jp_kanji": [
+    "文学"
+   ],
+   "jp_kana": [
+    "ぶんがく"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "lumière"
+   ],
+   "jp_romaji": [
+    "hikari",
+    "kou"
+   ],
+   "jp_kanji": [
+    "光"
+   ],
+   "jp_kana": [
+    "ひかり",
+    "こう"
+   ],
+   "context": "Phénomène naturel",
+   "thematiques": [
+    "nature"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "visite à un malade"
+   ],
+   "jp_romaji": [
+    "omimai"
+   ],
+   "jp_kanji": [
+    "お見舞い"
+   ],
+   "jp_kana": [
+    "おみまい"
+   ],
+   "context": "",
+   "thematiques": [
+    "santé"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "place",
+    "siège"
+   ],
+   "jp_romaji": [
+    "seki"
+   ],
+   "jp_kanji": [
+    "席"
+   ],
+   "jp_kana": [
+    "せき"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "monsieur ~, madame ~ (très poli)"
+   ],
+   "jp_romaji": [
+    "~sama"
+   ],
+   "jp_kanji": [
+    "~様"
+   ],
+   "jp_kana": [
+    "~さま"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "savoir (honorifique)"
+   ],
+   "jp_romaji": [
+    "gozonji"
+   ],
+   "jp_kanji": [
+    "ご存じ"
+   ],
+   "jp_kana": [
+    "ごぞんじ"
+   ],
+   "context": "",
+   "thematiques": [
+    "expression"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "baisser",
+    "descendre"
+   ],
+   "jp_romaji": [
+    "sagaru"
+   ],
+   "jp_kanji": [
+    "下る"
+   ],
+   "jp_kana": [
+    "さがる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "caractère"
+   ],
+   "jp_romaji": [
+    "ji"
+   ],
+   "jp_kanji": [
+    "字"
+   ],
+   "jp_kana": [
+    "じ"
+   ],
+   "context": "Écriture",
+   "thematiques": [
+    "éducation"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "Asie"
+   ],
+   "jp_romaji": [
+    "ajia"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "アジア"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "féliciter",
+    "faire des compliments"
+   ],
+   "jp_romaji": [
+    "homeru"
+   ],
+   "jp_kanji": [
+    "褒める"
+   ],
+   "jp_kana": [
+    "ほめる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "être peu rempli",
+    "se vider"
+   ],
+   "jp_romaji": [
+    "suku"
+   ],
+   "jp_kanji": [
+    "空く"
+   ],
+   "jp_kana": [
+    "すく"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "ah"
+   ],
+   "jp_romaji": [
+    "a"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "あ"
+   ],
+   "context": "",
+   "thematiques": [
+    "expression"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "le plus"
+   ],
+   "jp_romaji": [
+    "mottomo"
+   ],
+   "jp_kanji": [
+    "最も"
+   ],
+   "jp_kana": [
+    "もっとも"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "aller (bien)",
+    "correspondre"
+   ],
+   "jp_romaji": [
+    "au"
+   ],
+   "jp_kanji": [
+    "合う"
+   ],
+   "jp_kana": [
+    "あう"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "époque ~",
+    "génération ~",
+    "les années ~"
+   ],
+   "jp_romaji": [
+    "~dai"
+   ],
+   "jp_kanji": [
+    "~代"
+   ],
+   "jp_kana": [
+    "~だい"
+   ],
+   "context": "",
+   "thematiques": [
+    "compteur",
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "dernier",
+    "fin"
+   ],
+   "jp_romaji": [
+    "saigo"
+   ],
+   "jp_kanji": [
+    "最後"
+   ],
+   "jp_kana": [
+    "さいご"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "prix"
+   ],
+   "jp_romaji": [
+    "nedan"
+   ],
+   "jp_kanji": [
+    "値段"
+   ],
+   "jp_kana": [
+    "ねだん"
+   ],
+   "context": "",
+   "thematiques": [
+    "argent"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "sortie de l'hôpital"
+   ],
+   "jp_romaji": [
+    "taiin"
+   ],
+   "jp_kanji": [
+    "退院"
+   ],
+   "jp_kana": [
+    "たいいん"
+   ],
+   "context": "",
+   "thematiques": [
+    "santé"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "exposition"
+   ],
+   "jp_romaji": [
+    "tenrankai"
+   ],
+   "jp_kanji": [
+    "展覧会"
+   ],
+   "jp_kana": [
+    "てんらんかい"
+   ],
+   "context": "",
+   "thematiques": [
+    "loisir"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "ça fait longtemps"
+   ],
+   "jp_romaji": [
+    "hisashiburi"
+   ],
+   "jp_kanji": [
+    "久しぶり"
+   ],
+   "jp_kana": [
+    "ひさしぶり"
+   ],
+   "context": "",
+   "thematiques": [
+    "expression"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "rideau"
+   ],
+   "jp_romaji": [
+    "kaaten"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "カーテン"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet",
+    "maison"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "train (à vapeur)"
+   ],
+   "jp_romaji": [
+    "kisha"
+   ],
+   "jp_kanji": [
+    "汽車"
+   ],
+   "jp_kana": [
+    "きしゃ"
+   ],
+   "context": "",
+   "thematiques": [
+    "transport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "être en retard"
+   ],
+   "jp_romaji": [
+    "okureru"
+   ],
+   "jp_kanji": [
+    "遅れる"
+   ],
+   "jp_kana": [
+    "おくれる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "être trouvé"
+   ],
+   "jp_romaji": [
+    "mitsukaru"
+   ],
+   "jp_kanji": [
+    "見つかる"
+   ],
+   "jp_kana": [
+    "みつかる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "manger, boire (honorifique)"
+   ],
+   "jp_romaji": [
+    "meshiagaru"
+   ],
+   "jp_kanji": [
+    "召し上がる"
+   ],
+   "jp_kana": [
+    "めしあがる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "grossir"
+   ],
+   "jp_romaji": [
+    "futoru"
+   ],
+   "jp_kanji": [
+    "太る"
+   ],
+   "jp_kana": [
+    "ふとる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe",
+    "santé"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "piqûre",
+    "injection"
+   ],
+   "jp_romaji": [
+    "chuusha"
+   ],
+   "jp_kanji": [
+    "注射"
+   ],
+   "jp_kana": [
+    "ちゅうしゃ"
+   ],
+   "context": "",
+   "thematiques": [
+    "santé"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "façon",
+    "manière"
+   ],
+   "jp_romaji": [
+    "you"
+   ],
+   "jp_kanji": [
+    "様"
+   ],
+   "jp_kana": [
+    "よう"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "tous les ~ (intervalle)"
+   ],
+   "jp_romaji": [
+    "~oki"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "~おき"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "début",
+    "premier"
+   ],
+   "jp_romaji": [
+    "saisho"
+   ],
+   "jp_kanji": [
+    "最初"
+   ],
+   "jp_kana": [
+    "さいしょ"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "préfixe de politesse (go~)"
+   ],
+   "jp_romaji": [
+    "go~"
+   ],
+   "jp_kanji": [
+    "御~"
+   ],
+   "jp_kana": [
+    "ご~"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "soulagement",
+    "être rassuré"
+   ],
+   "jp_romaji": [
+    "anshin"
+   ],
+   "jp_kanji": [
+    "安心"
+   ],
+   "jp_kana": [
+    "あんしん"
+   ],
+   "context": "",
+   "thematiques": [
+    "sentiment"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "être réparé",
+    "se remettre"
+   ],
+   "jp_romaji": [
+    "naoru"
+   ],
+   "jp_kanji": [
+    "直る"
+   ],
+   "jp_kana": [
+    "なおる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "rassembler",
+    "collectionner"
+   ],
+   "jp_romaji": [
+    "atsumeru"
+   ],
+   "jp_kanji": [
+    "集める"
+   ],
+   "jp_kana": [
+    "あつめる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "réparer",
+    "corriger"
+   ],
+   "jp_romaji": [
+    "naosu"
+   ],
+   "jp_kanji": [
+    "直す"
+   ],
+   "jp_kana": [
+    "なおす"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "continuer (quelque chose continue)"
+   ],
+   "jp_romaji": [
+    "tsuzuku"
+   ],
+   "jp_kanji": [
+    "続く"
+   ],
+   "jp_kana": [
+    "つづく"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "senpai",
+    "aîné"
+   ],
+   "jp_romaji": [
+    "senpai"
+   ],
+   "jp_kanji": [
+    "先輩"
+   ],
+   "jp_kana": [
+    "せんぱい"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne",
+    "social"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "rendez-vous",
+    "promesse"
+   ],
+   "jp_romaji": [
+    "yakusoku"
+   ],
+   "jp_kanji": [
+    "約束"
+   ],
+   "jp_kana": [
+    "やくそく"
+   ],
+   "context": "",
+   "thematiques": [
+    "social"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "soin",
+    "s'occuper de"
+   ],
+   "jp_romaji": [
+    "sewa"
+   ],
+   "jp_kanji": [
+    "世話"
+   ],
+   "jp_kana": [
+    "せわ"
+   ],
+   "context": "",
+   "thematiques": [
+    "famille"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "voisinage"
+   ],
+   "jp_romaji": [
+    "kinjo"
+   ],
+   "jp_kanji": [
+    "近所"
+   ],
+   "jp_kana": [
+    "きんじょ"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "avenir"
+   ],
+   "jp_romaji": [
+    "shourai"
+   ],
+   "jp_kanji": [
+    "将来"
+   ],
+   "jp_kana": [
+    "しょうらい"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "cent millions"
+   ],
+   "jp_romaji": [
+    "oku"
+   ],
+   "jp_kanji": [
+    "億"
+   ],
+   "jp_kana": [
+    "おく"
+   ],
+   "context": "",
+   "thematiques": [
+    "nombre"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "mathématiques"
+   ],
+   "jp_romaji": [
+    "suugaku"
+   ],
+   "jp_kanji": [
+    "数学"
+   ],
+   "jp_kana": [
+    "すうがく"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "culture"
+   ],
+   "jp_romaji": [
+    "bunka"
+   ],
+   "jp_kanji": [
+    "文化"
+   ],
+   "jp_kana": [
+    "ぶんか"
+   ],
+   "context": "",
+   "thematiques": [
+    "loisir"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "payer"
+   ],
+   "jp_romaji": [
+    "harau"
+   ],
+   "jp_kanji": [
+    "払う"
+   ],
+   "jp_kana": [
+    "はらう"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe",
+    "argent"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "habitude",
+    "coutume"
+   ],
+   "jp_romaji": [
+    "shuukan"
+   ],
+   "jp_kanji": [
+    "習慣"
+   ],
+   "jp_kana": [
+    "しゅうかん"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "brûler",
+    "griller (être grillé)"
+   ],
+   "jp_romaji": [
+    "yakeru"
+   ],
+   "jp_kanji": [
+    "焼ける"
+   ],
+   "jp_kana": [
+    "やける"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "tu",
+    "toi (familier)"
+   ],
+   "jp_romaji": [
+    "kimi"
+   ],
+   "jp_kanji": [
+    "君"
+   ],
+   "jp_kana": [
+    "きみ"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "refroidir",
+    "se refroidir"
+   ],
+   "jp_romaji": [
+    "hieru"
+   ],
+   "jp_kanji": [
+    "冷える"
+   ],
+   "jp_kana": [
+    "ひえる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "s'allumer"
+   ],
+   "jp_romaji": [
+    "tsuku"
+   ],
+   "jp_kanji": [
+    "点く"
+   ],
+   "jp_kana": [
+    "つく"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "l'autre jour",
+    "récemment"
+   ],
+   "jp_romaji": [
+    "konoaida"
+   ],
+   "jp_kanji": [
+    "この間"
+   ],
+   "jp_kana": [
+    "このあいだ"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "apparence",
+    "allure"
+   ],
+   "jp_romaji": [
+    "kakkou"
+   ],
+   "jp_kanji": [
+    "格好"
+   ],
+   "jp_kana": [
+    "かっこう"
+   ],
+   "context": "",
+   "thematiques": [
+    "vêtement"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "se soucier de",
+    "faire attention à"
+   ],
+   "jp_romaji": [
+    "kamau"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "かまう"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "continuer (quelque chose)"
+   ],
+   "jp_romaji": [
+    "tsuzukeru"
+   ],
+   "jp_kanji": [
+    "続ける"
+   ],
+   "jp_kana": [
+    "つづける"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "faire tomber",
+    "perdre"
+   ],
+   "jp_romaji": [
+    "otosu"
+   ],
+   "jp_kanji": [
+    "落す"
+   ],
+   "jp_kana": [
+    "おとす"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "demain (asu)"
+   ],
+   "jp_romaji": [
+    "asu"
+   ],
+   "jp_kanji": [
+    "明日"
+   ],
+   "jp_kana": [
+    "あす"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "départ",
+    "partir"
+   ],
+   "jp_romaji": [
+    "shuppatsu"
+   ],
+   "jp_kanji": [
+    "出発"
+   ],
+   "jp_kana": [
+    "しゅっぱつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "transport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "voir (humble)"
+   ],
+   "jp_romaji": [
+    "haiken"
+   ],
+   "jp_kanji": [
+    "拝見"
+   ],
+   "jp_kana": [
+    "はいけん"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "se casser",
+    "se briser"
+   ],
+   "jp_romaji": [
+    "wareru"
+   ],
+   "jp_kanji": [
+    "割れる"
+   ],
+   "jp_kana": [
+    "われる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "dos"
+   ],
+   "jp_romaji": [
+    "senaka"
+   ],
+   "jp_kanji": [
+    "背中"
+   ],
+   "jp_kana": [
+    "せなか"
+   ],
+   "context": "",
+   "thematiques": [
+    "corps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "maison de presse (journal)"
+   ],
+   "jp_romaji": [
+    "shinbunsha"
+   ],
+   "jp_kanji": [
+    "新聞社"
+   ],
+   "jp_kana": [
+    "しんぶんしゃ"
+   ],
+   "context": "",
+   "thematiques": [
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "harceler",
+    "maltraiter"
+   ],
+   "jp_romaji": [
+    "ijimeru"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "いじめる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "tourner",
+    "faire tourner"
+   ],
+   "jp_romaji": [
+    "mawaru",
+    "mawasu"
+   ],
+   "jp_kanji": [
+    "回る",
+    "回す"
+   ],
+   "jp_kana": [
+    "まわる",
+    "まわす"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "(suffixe familier pour garçons) ~kun"
+   ],
+   "jp_romaji": [
+    "~kun"
+   ],
+   "jp_kanji": [
+    "~君"
+   ],
+   "jp_kana": [
+    "~くん"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "dire (honorifique)"
+   ],
+   "jp_romaji": [
+    "ossharu"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "おっしゃる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "avoir sommeil"
+   ],
+   "jp_romaji": [
+    "nemui"
+   ],
+   "jp_kanji": [
+    "眠い"
+   ],
+   "jp_kana": [
+    "ねむい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif",
+    "sentiment"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "se mouiller"
+   ],
+   "jp_romaji": [
+    "nureru"
+   ],
+   "jp_kanji": [
+    "濡れる"
+   ],
+   "jp_kana": [
+    "ぬれる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "tomber",
+    "s'effondrer"
+   ],
+   "jp_romaji": [
+    "taoreru"
+   ],
+   "jp_kanji": [
+    "倒れる"
+   ],
+   "jp_kana": [
+    "たおれる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "supermarché"
+   ],
+   "jp_romaji": [
+    "suupaa"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "スーパー"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu",
+    "achat"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "accessoire"
+   ],
+   "jp_romaji": [
+    "akusesarii"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "アクセサリー"
+   ],
+   "context": "",
+   "thematiques": [
+    "vêtement"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "réfléchir",
+    "penser"
+   ],
+   "jp_romaji": [
+    "kangaeru"
+   ],
+   "jp_kanji": [
+    "考える"
+   ],
+   "jp_kana": [
+    "かんがえる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "se diriger vers",
+    "faire face"
+   ],
+   "jp_romaji": [
+    "mukau"
+   ],
+   "jp_kanji": [
+    "向かう"
+   ],
+   "jp_kana": [
+    "むかう"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "liberté"
+   ],
+   "jp_romaji": [
+    "jiyuu"
+   ],
+   "jp_kanji": [
+    "自由"
+   ],
+   "jp_kana": [
+    "じゆう"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "manière de faire",
+    "moyen"
+   ],
+   "jp_romaji": [
+    "shikata"
+   ],
+   "jp_kanji": [
+    "仕方"
+   ],
+   "jp_kana": [
+    "しかた"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "cou",
+    "chef"
+   ],
+   "jp_romaji": [
+    "kubi",
+    "shu"
+   ],
+   "jp_kanji": [
+    "首"
+   ],
+   "jp_kana": [
+    "くび",
+    "しゅ"
+   ],
+   "context": "Corps / Hiérarchie",
+   "thematiques": [
+    "corps",
+    "humain"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "degré",
+    "mesure"
+   ],
+   "jp_romaji": [
+    "hodo"
+   ],
+   "jp_kanji": [
+    "程"
+   ],
+   "jp_kana": [
+    "ほど"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "remplacement",
+    "à la place"
+   ],
+   "jp_romaji": [
+    "kawari"
+   ],
+   "jp_kanji": [
+    "代わり"
+   ],
+   "jp_kana": [
+    "かわり"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "échec",
+    "erreur"
+   ],
+   "jp_romaji": [
+    "shippai"
+   ],
+   "jp_kanji": [
+    "失敗"
+   ],
+   "jp_kana": [
+    "しっぱい"
+   ],
+   "context": "",
+   "thematiques": [
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "industrie (manufacturière)"
+   ],
+   "jp_romaji": [
+    "kougyou"
+   ],
+   "jp_kanji": [
+    "工業"
+   ],
+   "jp_kana": [
+    "こうぎょう"
+   ],
+   "context": "",
+   "thematiques": [
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "se déplacer",
+    "déménager"
+   ],
+   "jp_romaji": [
+    "utsuru"
+   ],
+   "jp_kanji": [
+    "移る"
+   ],
+   "jp_kana": [
+    "うつる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "valise"
+   ],
+   "jp_romaji": [
+    "suutsukeesu"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "スーツケース"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "barbe"
+   ],
+   "jp_romaji": [
+    "hige"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ひげ"
+   ],
+   "context": "",
+   "thematiques": [
+    "corps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "bureau de recherche",
+    "laboratoire"
+   ],
+   "jp_romaji": [
+    "kenkyuushitsu"
+   ],
+   "jp_kanji": [
+    "研究室"
+   ],
+   "jp_kana": [
+    "けんきゅうしつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu",
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "usine"
+   ],
+   "jp_romaji": [
+    "koujou"
+   ],
+   "jp_kanji": [
+    "工場"
+   ],
+   "jp_kana": [
+    "こうじょう"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu",
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "présentation",
+    "présenter"
+   ],
+   "jp_romaji": [
+    "shoukai"
+   ],
+   "jp_kanji": [
+    "紹介"
+   ],
+   "jp_kana": [
+    "しょうかい"
+   ],
+   "context": "",
+   "thematiques": [
+    "communication"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "mais",
+    "bien que"
+   ],
+   "jp_romaji": [
+    "keredo",
+    "keredomo"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "けれど",
+    "けれども"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "bateau"
+   ],
+   "jp_romaji": [
+    "fune"
+   ],
+   "jp_kanji": [
+    "舟"
+   ],
+   "jp_kana": [
+    "ふね"
+   ],
+   "context": "",
+   "thematiques": [
+    "transport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "bouger"
+   ],
+   "jp_romaji": [
+    "ugoku"
+   ],
+   "jp_kanji": [
+    "動く"
+   ],
+   "jp_kana": [
+    "うごく"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "à propos de ~"
+   ],
+   "jp_romaji": [
+    "~nitsuite"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "~について"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "concert"
+   ],
+   "jp_romaji": [
+    "konsaato"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "コンサート"
+   ],
+   "context": "",
+   "thematiques": [
+    "loisir",
+    "musique"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "insecte"
+   ],
+   "jp_romaji": [
+    "mushi",
+    "chuu"
+   ],
+   "jp_kanji": [
+    "虫"
+   ],
+   "jp_kana": [
+    "むし",
+    "ちゅう"
+   ],
+   "context": "Faune minuscule",
+   "thematiques": [
+    "animal"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "gentil"
+   ],
+   "jp_romaji": [
+    "yasashii"
+   ],
+   "jp_kanji": [
+    "優しい"
+   ],
+   "jp_kana": [
+    "やさしい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "ordinateur"
+   ],
+   "jp_romaji": [
+    "konpyuuta",
+    "konpyuutaa"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "コンピュータ",
+    "コンピューター"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "planter"
+   ],
+   "jp_romaji": [
+    "ueru"
+   ],
+   "jp_kanji": [
+    "植える"
+   ],
+   "jp_kana": [
+    "うえる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe",
+    "nature"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "les deux"
+   ],
+   "jp_romaji": [
+    "ryouhou"
+   ],
+   "jp_kanji": [
+    "両方"
+   ],
+   "jp_kana": [
+    "りょうほう"
+   ],
+   "context": "",
+   "thematiques": [
+    "nombre"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "se salir"
+   ],
+   "jp_romaji": [
+    "yogoreru"
+   ],
+   "jp_kanji": [
+    "汚れる"
+   ],
+   "jp_kana": [
+    "よごれる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "natation"
+   ],
+   "jp_romaji": [
+    "suiei"
+   ],
+   "jp_kanji": [
+    "水泳"
+   ],
+   "jp_kana": [
+    "すいえい"
+   ],
+   "context": "",
+   "thematiques": [
+    "sport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "expérience"
+   ],
+   "jp_romaji": [
+    "keiken"
+   ],
+   "jp_kanji": [
+    "経験"
+   ],
+   "jp_kana": [
+    "けいけん"
+   ],
+   "context": "",
+   "thematiques": [
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "gagner (un match)"
+   ],
+   "jp_romaji": [
+    "katsu"
+   ],
+   "jp_kanji": [
+    "勝つ"
+   ],
+   "jp_kana": [
+    "かつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "sable"
+   ],
+   "jp_romaji": [
+    "suna"
+   ],
+   "jp_kanji": [
+    "砂"
+   ],
+   "jp_kana": [
+    "すな"
+   ],
+   "context": "",
+   "thematiques": [
+    "nature"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "police"
+   ],
+   "jp_romaji": [
+    "keisatsu"
+   ],
+   "jp_kanji": [
+    "警察"
+   ],
+   "jp_kana": [
+    "けいさつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "échanger",
+    "remplacer"
+   ],
+   "jp_romaji": [
+    "torikaeru"
+   ],
+   "jp_kanji": [
+    "取り替える"
+   ],
+   "jp_kana": [
+    "とりかえる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "se dépêcher"
+   ],
+   "jp_romaji": [
+    "isogu"
+   ],
+   "jp_kanji": [
+    "急ぐ"
+   ],
+   "jp_kana": [
+    "いそぐ"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "facile",
+    "simple"
+   ],
+   "jp_romaji": [
+    "kantan"
+   ],
+   "jp_kanji": [
+    "簡単"
+   ],
+   "jp_kana": [
+    "かんたん"
+   ],
+   "context": "Adjectif en -na",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "aller, venir (humble)"
+   ],
+   "jp_romaji": [
+    "mairu"
+   ],
+   "jp_kanji": [
+    "参る"
+   ],
+   "jp_kana": [
+    "まいる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "pas du tout"
+   ],
+   "jp_romaji": [
+    "zenzen"
+   ],
+   "jp_kanji": [
+    "全然"
+   ],
+   "jp_kana": [
+    "ぜんぜん"
+   ],
+   "context": "Utilisé avec la forme négative.",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "spécial"
+   ],
+   "jp_romaji": [
+    "tokubetsu"
+   ],
+   "jp_kanji": [
+    "特別"
+   ],
+   "jp_kana": [
+    "とくべつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "révision (des leçons)"
+   ],
+   "jp_romaji": [
+    "fukushuu"
+   ],
+   "jp_kanji": [
+    "復習"
+   ],
+   "jp_kana": [
+    "ふくしゅう"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "être à temps"
+   ],
+   "jp_romaji": [
+    "maniau"
+   ],
+   "jp_kanji": [
+    "間に合う"
+   ],
+   "jp_kana": [
+    "まにあう"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "être utile"
+   ],
+   "jp_romaji": [
+    "yakunitatsu"
+   ],
+   "jp_kanji": [
+    "役に立つ"
+   ],
+   "jp_kana": [
+    "やくにたつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "bientôt"
+   ],
+   "jp_romaji": [
+    "mousugu"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "もうすぐ"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe",
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "milieu",
+    "centre"
+   ],
+   "jp_romaji": [
+    "mannaka"
+   ],
+   "jp_kanji": [
+    "真中"
+   ],
+   "jp_kana": [
+    "まんなか"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "revenir",
+    "retourner"
+   ],
+   "jp_romaji": [
+    "modoru"
+   ],
+   "jp_kanji": [
+    "戻る"
+   ],
+   "jp_kana": [
+    "もどる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "recherche",
+    "étude"
+   ],
+   "jp_romaji": [
+    "kenkyuu"
+   ],
+   "jp_kanji": [
+    "研究"
+   ],
+   "jp_kana": [
+    "けんきゅう"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "gâteau"
+   ],
+   "jp_romaji": [
+    "keeki"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ケーキ"
+   ],
+   "context": "",
+   "thematiques": [
+    "nourriture"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "herbe"
+   ],
+   "jp_romaji": [
+    "kusa",
+    "sou"
+   ],
+   "jp_kanji": [
+    "草"
+   ],
+   "jp_kana": [
+    "くさ",
+    "そう"
+   ],
+   "context": "Végétation au sol",
+   "thematiques": [
+    "nature"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "être bondé"
+   ],
+   "jp_romaji": [
+    "komu"
+   ],
+   "jp_kanji": [
+    "込む"
+   ],
+   "jp_kana": [
+    "こむ"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "ces temps-ci"
+   ],
+   "jp_romaji": [
+    "konogoro"
+   ],
+   "jp_kanji": [
+    "この頃"
+   ],
+   "jp_kana": [
+    "このごろ"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "rendre visite"
+   ],
+   "jp_romaji": [
+    "tazuneru"
+   ],
+   "jp_kanji": [
+    "訪ねる"
+   ],
+   "jp_kana": [
+    "たずねる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "baisser",
+    "accrocher"
+   ],
+   "jp_romaji": [
+    "sageru"
+   ],
+   "jp_kanji": [
+    "下げる"
+   ],
+   "jp_kana": [
+    "さげる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "contemplation des cerisiers en fleurs"
+   ],
+   "jp_romaji": [
+    "hanami"
+   ],
+   "jp_kanji": [
+    "花見"
+   ],
+   "jp_kana": [
+    "はなみ"
+   ],
+   "context": "",
+   "thematiques": [
+    "loisir"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "en chemin",
+    "à mi-chemin"
+   ],
+   "jp_romaji": [
+    "tochuu"
+   ],
+   "jp_kanji": [
+    "途中"
+   ],
+   "jp_kana": [
+    "とちゅう"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "hospitalisation"
+   ],
+   "jp_romaji": [
+    "nyuuin"
+   ],
+   "jp_kanji": [
+    "入院"
+   ],
+   "jp_kana": [
+    "にゅういん"
+   ],
+   "context": "",
+   "thematiques": [
+    "santé"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "changer (de train, de bus)"
+   ],
+   "jp_romaji": [
+    "norikaeru"
+   ],
+   "jp_kanji": [
+    "乗り換える"
+   ],
+   "jp_kana": [
+    "のりかえる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe",
+    "transport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "se séparer",
+    "quitter"
+   ],
+   "jp_romaji": [
+    "wakareru"
+   ],
+   "jp_kanji": [
+    "別れる"
+   ],
+   "jp_kana": [
+    "わかれる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "ville de ~",
+    "quartier ~ (~chou)"
+   ],
+   "jp_romaji": [
+    "~chou"
+   ],
+   "jp_kanji": [
+    "~町"
+   ],
+   "jp_kana": [
+    "~ちょう"
+   ],
+   "context": "",
+   "thematiques": [
+    "compteur",
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "sécurité"
+   ],
+   "jp_romaji": [
+    "anzen"
+   ],
+   "jp_kanji": [
+    "安全"
+   ],
+   "jp_kana": [
+    "あんぜん"
+   ],
+   "context": "",
+   "thematiques": [
+    "santé"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "infirmière"
+   ],
+   "jp_romaji": [
+    "kangofu"
+   ],
+   "jp_kanji": [
+    "看護婦"
+   ],
+   "jp_kana": [
+    "かんごふ"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne",
+    "santé"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "visite touristique"
+   ],
+   "jp_romaji": [
+    "kenbutsu"
+   ],
+   "jp_kanji": [
+    "見物"
+   ],
+   "jp_kana": [
+    "けんぶつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "loisir"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "consultation",
+    "demander conseil"
+   ],
+   "jp_romaji": [
+    "soudan"
+   ],
+   "jp_kanji": [
+    "相談"
+   ],
+   "jp_kana": [
+    "そうだん"
+   ],
+   "context": "",
+   "thematiques": [
+    "communication"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "station-service"
+   ],
+   "jp_romaji": [
+    "gasorinsutando"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ガソリンスタンド"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu",
+    "transport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "tennis"
+   ],
+   "jp_romaji": [
+    "tenisu"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "テニス"
+   ],
+   "context": "",
+   "thematiques": [
+    "sport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "dormir (nemuru)"
+   ],
+   "jp_romaji": [
+    "nemuru"
+   ],
+   "jp_kanji": [
+    "眠る"
+   ],
+   "jp_kana": [
+    "ねむる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "monter",
+    "s'élever"
+   ],
+   "jp_romaji": [
+    "agaru"
+   ],
+   "jp_kanji": [
+    "上がる"
+   ],
+   "jp_kana": [
+    "あがる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "traduction"
+   ],
+   "jp_romaji": [
+    "hon-yaku"
+   ],
+   "jp_kanji": [
+    "翻訳"
+   ],
+   "jp_kana": [
+    "ほんやく"
+   ],
+   "context": "",
+   "thematiques": [
+    "études"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "repas",
+    "prendre un repas"
+   ],
+   "jp_romaji": [
+    "shokuji"
+   ],
+   "jp_kanji": [
+    "食事"
+   ],
+   "jp_kana": [
+    "しょくじ"
+   ],
+   "context": "",
+   "thematiques": [
+    "nourriture"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "grâce à"
+   ],
+   "jp_romaji": [
+    "okage"
+   ],
+   "jp_kanji": [
+    "お陰"
+   ],
+   "jp_kana": [
+    "おかげ"
+   ],
+   "context": "",
+   "thematiques": [
+    "expression"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "fille"
+   ],
+   "jp_romaji": [
+    "musume"
+   ],
+   "jp_kanji": [
+    "娘"
+   ],
+   "jp_kana": [
+    "むすめ"
+   ],
+   "context": "",
+   "thematiques": [
+    "famille"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "eau chaude"
+   ],
+   "jp_romaji": [
+    "yu"
+   ],
+   "jp_kanji": [
+    "湯"
+   ],
+   "jp_kana": [
+    "ゆ"
+   ],
+   "context": "",
+   "thematiques": [
+    "boisson"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "concurrence",
+    "compétition"
+   ],
+   "jp_romaji": [
+    "kyousou"
+   ],
+   "jp_kanji": [
+    "競争"
+   ],
+   "jp_kana": [
+    "きょうそう"
+   ],
+   "context": "",
+   "thematiques": [
+    "sport"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "réunion",
+    "conférence"
+   ],
+   "jp_romaji": [
+    "kaigi"
+   ],
+   "jp_kanji": [
+    "会議"
+   ],
+   "jp_kana": [
+    "かいぎ"
+   ],
+   "context": "",
+   "thematiques": [
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "lac"
+   ],
+   "jp_romaji": [
+    "mizuumi"
+   ],
+   "jp_kanji": [
+    "湖"
+   ],
+   "jp_kana": [
+    "みずうみ"
+   ],
+   "context": "",
+   "thematiques": [
+    "nature"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "se rassembler"
+   ],
+   "jp_romaji": [
+    "atsumaru"
+   ],
+   "jp_kanji": [
+    "集まる"
+   ],
+   "jp_kana": [
+    "あつまる"
+   ],
+   "context": "",
+   "thematiques": [
+    "verbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "difficile à ~"
+   ],
+   "jp_romaji": [
+    "~nikui"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "~にくい"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "vie",
+    "existence"
+   ],
+   "jp_romaji": [
+    "seikatsu"
+   ],
+   "jp_kanji": [
+    "生活"
+   ],
+   "jp_kana": [
+    "せいかつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "vie quotidienne"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "fil"
+   ],
+   "jp_romaji": [
+    "ito",
+    "shi"
+   ],
+   "jp_kanji": [
+    "糸"
+   ],
+   "jp_kana": [
+    "いと",
+    "し"
+   ],
+   "context": "Objet de couture",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "relation",
+    "rapport"
+   ],
+   "jp_romaji": [
+    "kankei"
+   ],
+   "jp_kanji": [
+    "関係"
+   ],
+   "jp_kana": [
+    "かんけい"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "piano"
+   ],
+   "jp_romaji": [
+    "piano"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ピアノ"
+   ],
+   "context": "",
+   "thematiques": [
+    "musique",
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "~e (ordinal) (~me)"
+   ],
+   "jp_romaji": [
+    "~me"
+   ],
+   "jp_kanji": [
+    "~目"
+   ],
+   "jp_kana": [
+    "~め"
+   ],
+   "context": "",
+   "thematiques": [
+    "compteur"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "programme (télé, radio)"
+   ],
+   "jp_romaji": [
+    "bangumi"
+   ],
+   "jp_kanji": [
+    "番組"
+   ],
+   "jp_kana": [
+    "ばんぐみ"
+   ],
+   "context": "",
+   "thematiques": [
+    "loisir"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "soudain",
+    "urgent",
+    "raide"
+   ],
+   "jp_romaji": [
+    "kyuu"
+   ],
+   "jp_kanji": [
+    "急"
+   ],
+   "jp_kana": [
+    "きゅう"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "étagère"
+   ],
+   "jp_romaji": [
+    "tana"
+   ],
+   "jp_kanji": [
+    "棚"
+   ],
+   "jp_kana": [
+    "たな"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "coton"
+   ],
+   "jp_romaji": [
+    "momen"
+   ],
+   "jp_kanji": [
+    "木綿"
+   ],
+   "jp_kana": [
+    "もめん"
+   ],
+   "context": "",
+   "thematiques": [
+    "vêtement"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "exportation"
+   ],
+   "jp_romaji": [
+    "yushutsu"
+   ],
+   "jp_kanji": [
+    "輸出"
+   ],
+   "jp_kana": [
+    "ゆしゅつ"
+   ],
+   "context": "",
+   "thematiques": [
+    "travail"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "type",
+    "genre"
+   ],
+   "jp_romaji": [
+    "taipu"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "タイプ"
+   ],
+   "context": "",
+   "thematiques": [
+    "grammaire"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "pickpocket"
+   ],
+   "jp_romaji": [
+    "suri"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "すり"
+   ],
+   "context": "",
+   "thematiques": [
+    "personne"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "content",
+    "heureux"
+   ],
+   "jp_romaji": [
+    "ureshii"
+   ],
+   "jp_kanji": [
+    "嬉しい"
+   ],
+   "jp_kana": [
+    "うれしい"
+   ],
+   "context": "",
+   "thematiques": [
+    "adjectif",
+    "sentiment"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "alcool"
+   ],
+   "jp_romaji": [
+    "arukooru"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "アルコール"
+   ],
+   "context": "",
+   "thematiques": [
+    "boisson"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "doux",
+    "logiciel"
+   ],
+   "jp_romaji": [
+    "sofuto"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "ソフト"
+   ],
+   "context": "",
+   "thematiques": [
+    "objet"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "sanctuaire shinto",
+    "sanctuaire"
+   ],
+   "jp_romaji": [
+    "jinja"
+   ],
+   "jp_kanji": [
+    "神社"
+   ],
+   "jp_kana": [
+    "じんじゃ"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu",
+    "religion"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "beaucoup",
+    "considérablement"
+   ],
+   "jp_romaji": [
+    "daibu"
+   ],
+   "jp_kanji": [
+    "大分"
+   ],
+   "jp_kana": [
+    "だいぶ"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "plaisir",
+    "avoir hâte"
+   ],
+   "jp_romaji": [
+    "tanoshimi"
+   ],
+   "jp_kanji": [
+    "楽しみ"
+   ],
+   "jp_kana": [
+    "たのしみ"
+   ],
+   "context": "",
+   "thematiques": [
+    "sentiment"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "loisir",
+    "passe-temps"
+   ],
+   "jp_romaji": [
+    "shumi"
+   ],
+   "jp_kanji": [
+    "趣味"
+   ],
+   "jp_kana": [
+    "しゅみ"
+   ],
+   "context": "",
+   "thematiques": [
+    "loisir"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "télégramme"
+   ],
+   "jp_romaji": [
+    "denpou"
+   ],
+   "jp_kanji": [
+    "電報"
+   ],
+   "jp_kana": [
+    "でんぽう"
+   ],
+   "context": "",
+   "thematiques": [
+    "communication"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "épouse (la mienne, kanai)"
+   ],
+   "jp_romaji": [
+    "kanai"
+   ],
+   "jp_kanji": [
+    "家内"
+   ],
+   "jp_kana": [
+    "かない"
+   ],
+   "context": "",
+   "thematiques": [
+    "famille"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "doigt"
+   ],
+   "jp_romaji": [
+    "yubi"
+   ],
+   "jp_kanji": [
+    "指"
+   ],
+   "jp_kana": [
+    "ゆび"
+   ],
+   "context": "",
+   "thematiques": [
+    "corps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "à partir de maintenant"
+   ],
+   "jp_romaji": [
+    "korekara"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "これから"
+   ],
+   "context": "",
+   "thematiques": [
+    "temps"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "de temps en temps"
+   ],
+   "jp_romaji": [
+    "tamani"
+   ],
+   "jp_kanji": [],
+   "jp_kana": [
+    "たまに"
+   ],
+   "context": "",
+   "thematiques": [
+    "adverbe"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  },
+  {
+   "fr": [
+    "société (collectivité)"
+   ],
+   "jp_romaji": [
+    "shakai"
+   ],
+   "jp_kanji": [
+    "社会"
+   ],
+   "jp_kana": [
+    "しゃかい"
+   ],
+   "context": "",
+   "thematiques": [
+    "lieu"
+   ],
+   "chapitres": [
+    "JLPT_N4"
+   ]
+  }
+ ]
+}

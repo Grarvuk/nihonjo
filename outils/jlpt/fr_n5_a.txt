@@ -1,0 +1,360 @@
+0|ah !;oh !|x
+1|rencontrer;voir (quelqu'un)|v
+2|bleu (le bleu)|u
+3|bleu|u,a
+4|rouge (le rouge)|u
+5|rouge|u,a
+6|clair;lumineux;gai|a
+7|automne|t
+8|s'ouvrir|v
+9|ouvrir|v
+10|lever;monter (quelque chose)|v
+11|matin|t
+12|petit-déjeuner|n
+13|après-demain|t
+14|pied;jambe|c
+15|demain|t
+16|là-bas|l
+17|jouer;s'amuser|v,j
+18|doux (température);tiède|a,w
+19|tête|c
+20|nouveau;neuf|a
+21|par là (poli);là-bas (poli)|l
+22|chaud (temps qu'il fait)|a,w
+23|chaud (objet);brûlant|a
+24|épais|a
+25|là-bas (familier)|l
+26|après;plus tard;le reste|t
+27|vous;toi|p
+28|grand frère (le mien)|f
+29|grande sœur (la mienne)|f
+30|appartement|l
+31|ce … là-bas;euh…|x
+32|prendre (une douche, un bain);se baigner|v
+33|dangereux|a
+34|sucré;indulgent|a,n
+35|pas très (avec négation);reste;surplus|d
+36|pluie|w
+37|bonbon|n
+38|laver|v
+39|se trouver;exister (objets)|v
+40|avoir;posséder|v
+41|marcher|v
+42|cela (là-bas)|x
+43|bon;bien|a
+44|non|x
+45|dire|v
+46|maison|l
+47|comment (poli);que diriez-vous de|q
+48|aller|v
+49|combien (d'objets);quel âge|q
+50|combien (prix)|q,$
+51|étang|z
+52|médecin|p,s
+53|chaise|o
+54|occupé|a
+55|douloureux;avoir mal|a,s
+56|un|m
+57|une journée|t
+58|le plus;premier;numéro un|d
+59|quand|q
+60|le cinq (du mois);cinq jours|t
+61|ensemble|d
+62|cinq (objets)|m
+63|toujours;d'habitude|d
+64|chien|i
+65|maintenant|t
+66|sens;signification|e
+67|petite sœur (la mienne)|f
+68|désagréable;détestable|a
+69|entrée|l
+70|être;se trouver (êtres vivants)|v
+71|avoir besoin|v
+72|mettre dedans;insérer|v
+73|couleur|u
+74|divers;varié|a
+75|dessus;au-dessus;en haut|l
+76|derrière|l
+77|mince;fin;léger (goût, couleur)|a
+78|chanson|j
+79|chanter|v,j
+80|chez soi;maison|l
+81|naître|v
+82|mer|z
+83|vendre|v
+84|bruyant;agaçant|a
+85|veste|h
+86|tableau;dessin;image|j
+87|film|j
+88|cinéma (salle)|l,j
+89|anglais (langue)|e
+90|oui|x
+91|gare|l,r
+92|ascenseur|o
+93|yen|$,k
+94|crayon|o
+95|préfixe de politesse (o~)|g
+96|délicieux;bon (goût)|a,n
+97|nombreux;beaucoup|a
+98|grand|a
+99|grand (devant un nom)|a
+100|beaucoup de monde;foule|p
+101|mère (de quelqu'un, ou pour l'appeler)|f
+102|friandises;gâteaux;confiseries|n
+103|argent|$
+104|se lever;se réveiller;se produire|v
+105|poser;mettre|v
+106|épouse (de quelqu'un d'autre)|f
+107|alcool;saké|b
+108|assiette|o
+109|oncle;monsieur (homme d'âge mûr)|f
+110|grand-père;vieux monsieur|f
+111|enseigner;indiquer|v
+112|pousser;appuyer|v
+113|lent;tard;en retard|a
+114|thé (vert)|b
+115|toilettes|l
+116|père (de quelqu'un, ou pour l'appeler)|f
+117|petit frère|f
+118|homme|p
+119|garçon|p
+120|avant-hier|t
+121|il y a deux ans|t
+122|adulte|p
+123|ventre|c
+124|même;identique|a
+125|grand frère (de quelqu'un, ou pour l'appeler)|f
+126|grande sœur (de quelqu'un, ou pour l'appeler)|f
+127|tante|f
+128|grand-mère;vieille dame|f
+129|bain|l
+130|bento;repas en boîte|n
+131|retenir;mémoriser;apprendre|v
+132|agent de police (familier)|p
+133|lourd;grave|a
+134|intéressant;amusant|a
+135|nager|v,y
+136|descendre (d'un véhicule)|v,r
+137|finir;se terminer|v
+138|musique|j
+139|femme|p
+140|fille (enfant)|p
+141|~ fois|k
+142|~e étage|k
+143|pays étranger;étranger|l
+144|étranger (personne)|p
+145|entreprise;société|%
+146|escalier|l
+147|courses;achats|j
+148|acheter|v
+149|rendre;restituer|v
+150|rentrer;retourner|v
+151|visage|c
+152|prendre (du temps, de l'argent);coûter|v
+153|clé;serrure|o
+154|écrire|v
+155|étudiant;élève|p,e
+156|~ mois (durée)|k,t
+157|accrocher;suspendre;mettre (lunettes)|v
+158|téléphoner;s'asseoir|v
+159|parapluie|o
+160|prêter|v
+161|vent|w
+162|rhume|s
+163|personne (poli);façon de faire|p
+164|famille|f
+165|katakana|e
+166|mois de l'année (~gatsu)|k,t
+167|école|l,e
+168|tasse|o
+169|foyer;famille|f
+170|coin;angle|l
+171|sac;cartable|o
+172|vase|o
+173|mettre (un chapeau);coiffer|v,h
+174|papier|o
+175|appareil photo|o
+176|mardi|t
+177|épicé;piquant|a,n
+178|corps;santé|c
+179|emprunter|v
+180|(suffixe) montrer qu'il ressent|g
+181|léger|a
+182|curry|n
+183|calendrier|o
+184|rivière;fleuve|z
+185|côté (~gawa)|l
+186|mignon|a
+187|kanji|e
+188|arbre;bois|z
+189|jaune (le jaune)|u
+190|jaune|u,a
+191|disparaître;s'éteindre|v
+192|écouter;entendre;demander|v
+193|nord|l
+194|guitare|j
+195|sale|a
+196|café (lieu);salon de thé|l
+197|timbre|o
+198|billet;ticket|r
+199|hier|t
+200|neuf|m
+201|bœuf (viande)|n
+202|lait|b
+203|aujourd'hui|t
+204|salle de classe|l,e
+205|frères et sœurs|f
+206|l'année dernière|t
+207|détesté;ne pas aimer|a
+208|couper;raccrocher (le téléphone)|v
+209|mettre (un vêtement du haut);porter|v,h
+210|joli;propre|a
+211|kilo (kilogramme)|k
+212|kilomètre|k
+213|banque|l,$
+214|vendredi|t
+215|neuf (ku)|m
+216|médicament|s
+217|s'il vous plaît, donnez-moi;veuillez|x
+218|fruit|n
+219|bouche|c
+220|chaussures|h
+221|chaussettes|h
+222|pays|l
+223|temps nuageux|w
+224|se couvrir (de nuages)|v,w
+225|sombre|a
+226|environ (quantité)|g
+227|classe (groupe d'élèves)|e
+228|gramme|k
+229|venir|v
+230|voiture|r
+231|noir (le noir)|u
+232|noir|u,a
+233|agent de police|p
+234|ce matin|t
+235|éteindre;effacer|v
+236|très bien;ça suffit;assez|x
+237|mariage|j
+238|lundi|t
+239|entrée (d'une maison)|l
+240|en forme;bonne santé|a,s
+241|~ pièces (petits objets)|k
+242|cinq|m
+243|langue (~go)|k,e
+244|parc|l
+245|carrefour|l,r
+246|thé noir|b
+247|poste de police|l
+248|voix|c
+249|manteau;court (de tennis)|h
+250|café (boisson)|b
+251|ici|l
+252|après-midi|t
+253|le neuf (du mois);neuf jours|t
+254|neuf (objets)|m
+255|matin (avant midi)|t
+256|répondre|v
+257|par ici (poli);cette personne (poli)|l
+258|par ici (familier)|l
+259|verre (à boire)|o
+260|cette année|t
+261|mot;langue;expression|e
+262|enfant|p
+263|ce;cette (devant un nom)|x
+264|riz cuit;repas|n
+265|copier;photocopier|v
+266|être embêté;avoir des ennuis|v
+267|ceci|x
+268|vers (une heure)|t
+269|ce mois-ci|t
+270|cette semaine|t
+271|tel;comme ça|x
+272|ce soir|t
+273|allez !;eh bien|x
+274|~ ans (âge)|k
+275|portefeuille|o
+276|poisson|n,i
+277|devant;avant;bout|l
+278|fleurir|v,z
+279|rédaction|e
+280|ouvrir (un parapluie)|v
+281|~ livres (compteur)|k
+282|magazine;revue|j
+283|sucre|n
+284|froid (temps qu'il fait)|a,w
+285|dans deux ans|t
+286|monsieur ~;madame ~|p
+287|trois|m
+288|promenade|j
+289|quatre (shi)|m
+290|~ heures (à l'horloge)|k,t
+291|sel|n
+292|cependant;mais|g
+293|temps;heure|t
+294|~ heures (durée)|k,t
+295|travail;métier|%
+296|dictionnaire|o,e
+297|calme;silencieux|a
+298|dessous;en bas|l
+299|sept (shichi)|m
+300|question|e
+301|vélo|r
+302|automobile|r
+303|mourir|v
+304|dictionnaire (jibiki)|o,e
+305|soi-même|p
+306|se fermer;être fermé|v
+307|fermer|v
+308|serrer;attacher;nouer|v
+309|bon, alors;eh bien|x
+310|photo|o
+311|chemise|h
+312|douche|l
+313|dix|m
+314|pendant tout ~ (~juu)|g
+315|~ semaines|k,t
+316|cours (leçon)|e
+317|devoirs|e
+318|doué;habile|a
+319|solide;robuste;en bonne santé|a
+320|sauce soja|n
+321|cantine;réfectoire|l
+322|savoir;connaître|v
+323|blanc (le blanc)|u
+324|blanc|u,a
+325|(suffixe de nationalité) ~jin|k,p
+326|journal (quotidien)|j
+327|mercredi|t
+328|aspirer;fumer|v
+329|jupe|h
+330|aimé;aimer|a
+331|après (l'heure);trop ~|g
+332|peu nombreux|a
+333|tout de suite|d
+334|un peu|d
+335|frais (temps qu'il fait)|a,w
+336|~ à la fois;chacun|g
+337|poêle;radiateur|o
+338|cuillère|o
+339|sport|y
+340|pantalon|h
+341|habiter|v
+342|faire|v
+343|s'asseoir|v
+344|taille (hauteur);stature|c
+345|élève|p,e
+346|pull|h
+347|savon|o
+348|costume (homme)|h
+349|étroit;exigu|a
+350|zéro|m
+351|mille|m
+352|le mois dernier|t
+353|la semaine dernière|t
+354|professeur|p,e
+355|lessive|j
+356|tout;en entier|d
+357|oui, c'est ça;ainsi|x
+358|ménage;nettoyage|j
+359|et;et puis|g

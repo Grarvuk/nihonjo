@@ -1,0 +1,358 @@
+360|là;à cet endroit|l
+361|par là;là-bas (poli)|l
+362|par là (familier)|l
+363|dehors;extérieur|l
+364|ce;cette (près de l'interlocuteur)|x
+365|à côté;près de;soba (nouilles)|l
+366|ciel|z
+367|cela|x
+368|et ensuite;après cela|g
+369|eh bien, alors;dans ce cas|g
+370|~ véhicules, ~ machines (compteur)|k
+371|université|l,e
+372|ambassade|l
+373|ça va;pas de souci|x
+374|adorer;aimer beaucoup|a
+375|important;précieux|a
+376|cuisine (pièce)|l
+377|très;dur;difficile|a
+378|haut;grand;cher|a
+379|seulement ~|g
+380|beaucoup|d
+381|taxi|r
+382|sortir (quelque chose);rendre (un devoir);envoyer|v
+383|(suffixe du pluriel) ~tachi|g
+384|se lever;être debout|v
+385|longueur;hauteur;vertical|l
+386|bâtiment|l
+387|agréable;amusant|a
+388|demander (un service);commander|v
+389|tabac;cigarette|o
+390|peut-être;probablement|d
+391|nourriture|n
+392|manger|v,n
+393|œuf|n
+394|qui|q
+395|quelqu'un|p
+396|anniversaire|t
+397|peu à peu;progressivement|d
+398|petit|a
+399|petit (devant un nom)|a
+400|proche|a,l
+401|être différent;se tromper|v
+402|près;les environs|l
+403|métro|r
+404|carte (géographique);plan|o
+405|père (le mien)|f
+406|marron (couleur)|u
+407|bol (à riz)|o
+408|en cours de ~;pendant ~ (~chuu)|g
+409|juste;exactement|d
+410|un peu;un instant|d
+411|le premier (du mois)|t
+412|utiliser|v
+413|se fatiguer;être fatigué|v
+414|suivant;prochain|t
+415|arriver|v
+416|bureau (meuble)|o
+417|fabriquer;faire;préparer|v
+418|allumer;fixer|v
+419|travailler (pour une entreprise)|v,%
+420|ennuyeux;sans intérêt|a
+421|froid (objet);froid (personne)|a
+422|fort;puissant|a
+423|main|c
+424|bande;ruban adhésif|o
+425|magnétophone|o
+426|table|o
+427|sortir;partir|v
+428|lettre (courrier)|~
+429|pouvoir;savoir faire;être prêt|v
+430|sortie|l
+431|test;examen|e
+432|alors;eh bien|g
+433|grand magasin|l
+434|mais;pourtant|g
+435|sortir;apparaître;partir|v
+436|télévision|o
+437|temps (météo)|w
+438|électricité;lumière (électrique)|o
+439|train (électrique)|r
+440|téléphone|o
+441|porte (japonaise)|l
+442|~ fois;~ degrés|k
+443|porte|l
+444|toilettes|l
+445|comment|q
+446|pourquoi|q
+447|je vous en prie;allez-y|x
+448|animal|i
+449|merci;vraiment|x
+450|dix (tō)|m
+451|loin;lointain|a
+452|le dix (du mois);dix jours|t
+453|quand ~;au moment de ~|g
+454|parfois|d
+455|montre;horloge|o
+456|où|q
+457|endroit;lieu|l
+458|année;âge|t
+459|bibliothèque|l
+460|lequel (poli);où (poli)|q
+461|lequel (des deux)|q
+462|très|d
+463|qui (poli)|q
+464|à côté;voisin|l
+465|quel (devant un nom)|q
+466|voler (dans les airs);sauter|v
+467|s'arrêter|v
+468|ami|p
+469|samedi|t
+470|oiseau;poulet|i
+471|viande de poulet|n
+472|prendre|v
+473|prendre (une photo);filmer|v
+474|lequel|q
+475|quel genre de|q
+476|ne pas y avoir;ne pas avoir|v
+477|couteau|o
+478|dedans;intérieur;milieu|l
+479|long|a
+480|crier;chanter (animal)|v,i
+481|perdre (quelque chose)|v
+482|pourquoi (naze)|q
+483|été|t
+484|vacances d'été|t
+485|etc.;et ainsi de suite|g
+486|sept (objets)|m
+487|quoi|q
+488|le sept (du mois);sept jours|t
+489|nom|p
+490|apprendre (auprès de quelqu'un)|v,e
+491|faire la queue;être aligné|v
+492|aligner;ranger côte à côte|v
+493|devenir|v
+494|combien de ~;quel ~|q
+495|deux|m
+496|animé;vivant (lieu)|a
+497|viande|n
+498|ouest|l
+499|~e jour du mois;~ jours|k,t
+500|dimanche|t
+501|bagages|o
+502|informations;actualités|j
+503|jardin|l
+504|~ personnes (compteur)|k
+505|enlever (un vêtement)|v,h
+506|tiède|a
+507|cravate|h
+508|chat|i
+509|dormir;se coucher|v
+510|~ ans;année ~|k,t
+511|cahier|o
+512|grimper;monter|v
+513|boisson|b
+514|boire|v,b
+515|monter (dans un véhicule);prendre (un transport)|v,r
+516|dent|c
+517|fête;soirée|j
+518|oui|x
+519|~ verres, ~ bols (compteur)|k
+520|cendrier|o
+521|entrer|v
+522|carte postale|~
+523|mettre (pantalon, chaussures)|v,h
+524|boîte|o
+525|pont|l
+526|baguettes|o
+527|commencer (quelque chose commence)|v
+528|début;commencement|t
+529|pour la première fois|d
+530|courir|v
+531|bus|r
+532|beurre|n
+533|vingt ans (âge)|t
+534|travailler|v,%
+535|huit|m
+536|le vingt (du mois);vingt jours|t
+537|fleur|z
+538|nez|c
+539|histoire;conversation|~
+540|parler|v,~
+541|mère (la mienne)|f
+542|tôt;en avance|a
+543|rapide|a
+544|printemps|t
+545|coller|v
+546|beau temps|w
+547|faire beau;s'éclaircir|v,w
+548|et demie;moitié|t
+549|soir|t
+550|numéro ~ (rang)|k
+551|pain|n
+552|mouchoir|o
+553|numéro|m
+554|dîner (repas du soir)|n
+555|moitié|m
+556|est|l
+557|~ animaux (compteur)|k,i
+558|tirer;soustraire|v
+559|jouer (d'un instrument)|v,j
+560|bas;petit (taille)|a
+561|avion|r
+562|gauche|l
+563|personne|p
+564|un (objet)|m
+565|un mois (durée)|t
+566|une personne;seul|p
+567|temps libre;libre|t
+568|cent|m
+569|hôpital|l,s
+570|maladie|s
+571|hiragana|e
+572|midi;journée|t
+573|déjeuner (repas de midi)|n
+574|large;spacieux|a
+575|pellicule (photo)|o
+576|enveloppe|o
+577|piscine|l,y
+578|fourchette|o
+579|souffler|v,w
+580|vêtements|h
+581|deux (objets)|m
+582|porc (viande)|n
+583|deux personnes|p
+584|le deux (du mois);deux jours|t
+585|gros;épais|a
+586|hiver|t
+587|tomber (pluie, neige)|v,w
+588|vieux;ancien (objet)|a
+589|~ minutes|k,t
+590|texte;phrase|e
+591|page|e
+592|maladroit;pas doué|a
+593|lit|o
+594|animal de compagnie|i
+595|chambre;pièce|l
+596|environs;alentours|l
+597|stylo|o
+598|études;étudier|e
+599|pratique;commode|a
+600|chapeau;casquette|h
+601|stylo à bille|o
+602|autre;le reste|g
+603|poche|h
+604|vouloir;avoir envie de|a
+605|boîte aux lettres|~
+606|fin;mince|a
+607|bouton|o
+608|hôtel|l
+609|livre|o
+610|~ objets longs (compteur)|k
+611|étagère à livres|o
+612|vrai;réel|a
+613|~ objets plats (compteur)|k
+614|tous les matins|t
+615|tous les mois|t
+616|toutes les semaines|t
+617|tous les jours|t
+618|tous les ans|t
+619|tous les soirs|t
+620|devant;avant|l
+621|avant ~;il y a ~|t
+622|tourner;se courber|v
+623|mauvais (goût);pas bon|a
+624|de nouveau;encore|d
+625|encore;pas encore (avec négation)|d
+626|ville;quartier|l
+627|attendre|v
+628|tout droit|l
+629|allumette|o
+630|fenêtre|l
+631|rond|a
+632|dix mille|m
+633|stylo-plume|o
+634|brosser (les dents);polir|v
+635|droite|l
+636|court|a
+637|eau|b
+638|magasin;boutique|l
+639|montrer|v
+640|chemin;rue|l
+641|le trois (du mois);trois jours|t
+642|trois (objets)|m
+643|vert|u
+644|tout le monde (poli);vous tous|p
+645|sud|l
+646|oreille|c
+647|voir;regarder|v
+648|tout le monde;tous|p
+649|le six (du mois);six jours|t
+650|de l'autre côté;là-bas|l
+651|difficile|a
+652|six (objets)|m
+653|village|l
+654|œil|c
+655|mètre|k
+656|lunettes|o
+657|déjà;encore (un peu)|d
+658|jeudi|t
+659|allô|x
+660|tenir;porter;avoir|v
+661|plus;davantage|d
+662|chose;objet|o
+663|portail|l
+664|problème;question (d'exercice)|e
+665|magasin de ~ (~ya)|l
+666|marchand de fruits et légumes|l
+667|légume|n
+668|facile;simple|a
+669|bon marché;pas cher|a
+670|congé;repos;vacances|t
+671|se reposer;prendre congé|v
+672|huit (objets)|m
+673|montagne|z
+674|faire;donner (à un inférieur)|v
+675|fin d'après-midi;début de soirée|t
+676|dîner (yuuhan)|n
+677|bureau de poste|l
+678|hier soir|t
+679|célèbre|a
+680|neige|w
+681|lentement;tranquillement|d
+682|le huit (du mois);huit jours|t
+683|vêtements occidentaux|h
+684|souvent;bien|d
+685|côté;à côté;largeur|l
+686|le quatre (du mois);quatre jours|t
+687|quatre (objets)|m
+688|appeler;inviter|v
+689|lire|v
+690|nuit;soir|t
+691|faible|a
+692|le mois prochain|t
+693|la semaine prochaine|t
+694|l'année prochaine|t
+695|radio|o
+696|radiocassette|o
+697|magnifique;splendide|a
+698|étudiant étranger|p,e
+699|parents|f
+700|cuisine (plat);cuisiner|n
+701|voyage|j
+702|zéro (rei)|m
+703|réfrigérateur|o
+704|disque|j
+705|restaurant|l
+706|entraînement;s'exercer|e
+707|couloir|l
+708|six|m
+709|chemise (de costume)|h
+710|jeune|a
+711|comprendre|v
+712|oublier|v
+713|je;moi|p
+714|je;moi (très poli)|p
+715|remettre;donner (en main)|v
+716|traverser|v
+717|mauvais|a

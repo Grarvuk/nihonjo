@@ -1,0 +1,335 @@
+0|marcher sur;piétiner|v
+1|arrondissement (~ku)|k,l
+2|d'un coup;directement|d
+3|voler (dérober)|v
+4|en général;la plupart du temps|d
+5|finalement;enfin|d
+6|essence|r
+7|sonner;retentir|v
+8|fermement;solidement|d
+9|vivre|v
+10|amer|a,n
+11|bouillir|v
+12|opinion;avis|~
+13|comme je le pensais;finalement|d
+14|manga;bande dessinée|j
+15|chaîne stéréo|o
+16|médecine (science)|s,e
+17|manuel;texte|e
+18|mois (~tsuki)|k,t
+19|casser;plier|v
+20|réunion (~kai)|k
+21|demander (humble);rendre visite (humble)|v
+22|être entendu;s'entendre|v
+23|je;moi (garçon, homme)|p
+24|sans faute;à coup sûr|d
+25|casser;détruire|v
+26|se fâcher;gronder|v
+27|coiffeur (pour hommes)|l
+28|moto|r
+29|exercice physique;sport|y
+30|cesser;s'arrêter (pluie)|v,w
+31|si|g
+32|devant;surface;dehors|l
+33|étudiant (à l'université)|p,e
+34|chauffeur|p,%
+35|préparation des leçons|e
+36|inquiétude;s'inquiéter|*
+37|autre;différent|a
+38|extrêmement|d
+39|maison (de quelqu'un, poli)|l
+40|mou;tendre|a
+41|ramasser|v
+42|être;se trouver (très poli)|v
+43|esprit;humeur|*
+44|comparer|v
+45|presque;la plupart|d
+46|intention|g
+47|banlieue|l
+48|inutile;pas bien;interdit|a
+49|rayon (de magasin)|l
+50|Nouvel An|t
+51|règle;règlement|e
+52|ouais;d'accord|x
+53|prononciation|e
+54|griller;cuire au four|v,n
+55|toit (en terrasse)|l
+56|impolitesse;excusez-moi|x
+57|ordures;déchets|o
+58|Afrique|l
+59|point;note|e
+60|de toutes ses forces|d
+61|cette fois;la prochaine fois|t
+62|occasion;chance|t
+63|construire|v
+64|compliqué;complexe|a
+65|il;petit ami|p
+66|aller, venir, être (honorifique)|v
+67|futon|o
+68|important;précieux|a
+69|cadeau|o
+70|voleur;cambrioleur|p
+71|fabriqué en ~ (~sei)|k
+72|attention;prudence|x
+73|typhon|w
+74|soleil;jour|z,t
+75|~ maisons (compteur)|k
+76|ah bon ?;c'est ça|x
+77|passer (par);traverser|v
+78|dépasser;passer (temps)|v
+79|rapport;exposé|e
+80|feuille (d'arbre)|z
+81|nécessaire|a
+82|chef de service|p,%
+83|tremblement de terre|w
+84|alors;sur ce|g
+85|arrêter (une habitude);abandonner|v
+86|verre (matière);vitre|o
+87|faculté (université) (~gakubu)|k,e
+88|sévère;strict;dur|a
+89|escalier mécanique;escalator|o
+90|population|l
+91|lune|z
+92|soie|h
+93|pas du tout (avec négation)|d
+94|profond|a
+95|se casser;tomber en panne|v
+96|trembler;se balancer|v
+97|tomber|v
+98|autant que possible|d
+99|triste|a,*
+100|collège (école)|l,e
+101|gaz|o
+102|prier;souhaiter|v
+103|prospère;florissant|a
+104|petit boulot|%
+105|réveiller (quelqu'un);provoquer|v
+106|faire (très humble)|v
+107|mordre;mâcher|v
+108|bébé|p
+109|peu profond;superficiel|a
+110|mensonge|~
+111|roman|j
+112|parent|f
+113|en plus;de plus|g
+114|Occident|l
+115|penser;croire|v
+116|temps partiel (travail)|%|-|パート;パートタイム
+117|époque;ère|t
+118|dire (très humble)|v
+119|cérémonie de ~;style ~ (~shiki)|k
+120|présence;assister|e
+121|spécialiste de ~ (~ka)|k,p
+122|accueillir;aller chercher|v
+123|toucher|v
+124|à ~ étages;maison individuelle (~date)|k,l|~建て|~だて
+125|PDG;président (d'entreprise)|p,%
+126|zoo|l,i
+127|attraper;arrêter (quelqu'un)|v
+128|saison|t
+129|passer (chez quelqu'un);s'approcher|v
+130|être décidé;être fixé|v
+131|ouvrir;organiser (un événement)|v
+132|s'enfuir;fuir|v
+133|c'est pourquoi;donc|g
+134|dommage;regrettable|a,*
+135|tatami|o
+136|poli;soigneux|a
+137|géographie|e
+138|tout à l'heure (passé)|t
+139|effrayant;avoir peur|a,*
+140|envelopper;emballer|v
+141|si possible;autant que possible|d
+142|impossible;déraisonnable|a
+143|sandwich|n
+144|salle de réunion|l,%
+145|marchandise;article|o
+146|poupée|o
+147|utilisation;utiliser|%
+148|décorer|v
+149|arrêter (quelque chose);garer|v
+150|honteux;gêné|a,*
+151|avoir beau ~|g
+152|affaire à régler;course|%
+153|immeuble (de bureaux)|l
+154|dispute;se disputer|*
+155|faire de son mieux;tenir bon|v
+156|lancer;jeter|v
+157|panne;tomber en panne|o
+158|force|c
+159|recevoir;passer (un examen)|v
+160|humeur;état (de santé)|*
+161|se tromper;faire une erreur|v
+162|tel;comme ça (là)|x
+163|étoile|z
+164|cas;situation|g
+165|enfin;finalement|d
+166|suffire;être suffisant|v
+167|effectuer;organiser|v
+168|raisin|n
+169|disparaître;être perdu|v
+170|préparatifs;préparer|%
+171|monde|l
+172|adresse (domicile)|l
+173|dans deux mois|t
+174|bois (petite forêt);bosquet|z
+175|double;~ fois plus|m
+176|maigrir|v,s
+177|ligne;fil|o
+178|guerre|l
+179|décider|v
+180|chercher (une information);vérifier;examiner|v
+181|grasse matinée;se lever en retard|j
+182|papa|f
+183|briller|v
+184|mari (le mien)|f
+185|nuage|w
+186|pente;côte|l
+187|finir par ~;avoir fini de ~|g|-|~てしまう
+188|aéroport (hikoujou)|l,r
+189|judo|y
+190|jamais (avec négation)|d
+191|bureau (lieu de travail)|l,%
+192|contact;prévenir|~
+193|école primaire|l,e
+194|client;invité|p
+195|autrefois;jadis|t
+196|beau;magnifique|a
+197|jeter|v
+198|faire (honorifique)|v
+199|chose;fait|g
+200|rapidement;de plus en plus|d
+201|match;compétition|y
+202|approprié;convenable|a
+203|merveilleux;formidable|a
+204|musée d'art|l,j
+205|grammaire|e
+206|fin|t
+207|mur|l
+208|une fois|t
+209|remerciements;cadeau de remerciement|x
+210|gentil;gentillesse|a
+211|informer;faire savoir|v
+212|dentiste|p,s
+213|zélé;enthousiaste|a
+214|commencer (quelque chose)|v
+215|recevoir|v
+216|pleurer|v
+217|guérir|v,s
+218|fièvre|s
+219|fête traditionnelle;festival|j
+220|eau courante;canalisation|l
+221|odeur|z
+222|sonnette;cloche|o
+223|bébé (akanbou)|p
+224|bizarre;drôle|a
+225|accident|r
+226|étrange;bizarre|a
+227|dictionnaire;encyclopédie|o,e
+228|rester|v
+229|dresser;mettre debout|v
+230|donner (à moi);faire pour moi|v
+231|membre de ~ (~in)|k,p
+232|cause;origine|g
+233|être surpris|v,*
+234|recevoir;manger, boire (humble)|v|頂く|いただく
+235|grand-mère (la mienne)|f
+236|lieu;endroit|l
+237|réponse|e
+238|bien sûr|x
+239|tremper;mariner|v,n
+240|accueil;réception|l
+241|à l'intérieur;pendant|l
+242|écran|o
+243|augmenter|v
+244|ou;ou bien|g
+245|blessure;se blesser|s
+246|moins de;au-dessous|m
+247|choisir|v
+248|seulement;venir de ~|g
+249|cœur;esprit|*
+250|se mettre à ~|g
+251|salade|n
+252|livrer;faire parvenir|v
+253|salutation;saluer|x
+254|paysage|z
+255|il me semble que;certain|d
+256|steak|n
+257|denrées alimentaires;épicerie|n
+258|forêt|z
+259|dans un délai de;pas plus de|m
+260|programme;projet|t
+261|pardessus;exagéré|h
+262|sécher|v
+263|pierre|z
+264|se souvenir|v
+265|danser|v,j
+266|détaillé;fin;menu|a
+267|peindre;étaler|v
+268|mari (de quelqu'un)|f
+269|rare;inhabituel|a
+270|affaire;course à faire|%
+271|fonctionnaire|p,%
+272|demoiselle;fille (de quelqu'un)|f
+273|préparation|%
+274|chercher|v
+275|forme|o
+276|conduite;conduire|r
+277|complètement|d
+278|présentateur|p,%
+279|souvenir (objet)|o
+280|gomme|o
+281|auberge japonaise|l
+282|côte;bord de mer|z
+283|seul;triste (solitude)|a,*
+284|feu|z
+285|élever (un enfant)|v
+286|miso|n
+287|félicitations;fête|x
+288|véhicule|r
+289|guide;guider|~
+290|faire la navette;fréquenter|v
+291|emmener (quelqu'un)|v
+292|technique;technologie|%
+293|petit oiseau|i
+294|chambre chez l'habitant;pension|l
+295|confiture|n
+296|invitation;inviter|~
+297|miroir|o
+298|devoir (en principe);normalement|g
+299|loi|l
+300|avancer;progresser|v
+301|s'amuser;apprécier|v
+302|commerce (international)|%
+303|opposition;contraire|g
+304|être (très humble)|v
+305|dire;s'appeler (très humble)|v
+306|examen|e
+307|sérieux;appliqué|a
+308|regarder (honorifique)|v|-|ごらんになる
+309|vendeur;employé de magasin|p
+310|loger;passer la nuit|v
+311|bien;d'accord (poli)|x
+312|ce soir (konya)|t
+313|monnaie (rendue)|$
+314|vérifier;cocher|v
+315|conversation|~
+316|air|z
+317|circulation;transports|r
+318|traitement de texte|o
+319|se réjouir;être content|v,*
+320|express (train, bus)|r
+321|tout le monde (mina)|p
+322|goût;saveur|n
+323|aéroport|l,r
+324|gants|h
+325|directeur d'école|p,e
+326|festin;régaler|n
+327|danse|j
+328|intérêt|*
+329|déménager|v
+330|climatisation|o
+331|disponibilité;convenance|t
+332|réserve;se retenir|x
+333|décéder|v
+334|science|e

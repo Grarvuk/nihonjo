@@ -1,0 +1,8 @@
+# Nihonjo — pour les moteurs de recherche (BL-067). Écrit à la main ;
+# sitemap.xml est fabriqué par outils/jlpt/generer_pages_publiques.py.
+User-agent: *
+Disallow: /api/
+Disallow: /data/
+Allow: /
+
+Sitemap: https://nihonjo.odyvresse.com/sitemap.xml

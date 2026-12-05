@@ -1,0 +1,333 @@
+335|clairement;nettement|d
+336|donner (très humble)|v
+337|sentiment;sensation|*
+338|grand-père (le mien)|f
+339|port|l
+340|réservation|j
+341|incroyable;génial|a
+342|entrée à l'école;s'inscrire (école)|e
+343|ranger|v
+344|recopier;photographier|v
+345|ordinateur (personnel)|o
+346|directeur de département|p,%
+347|incendie|w
+348|additionner;ajouter|v
+349|église|l
+350|ils|p
+351|plein;un verre (de)|d
+352|Amérique;États-Unis|l
+353|homme (sexe masculin)|p
+354|raison;motif|g
+355|production;produire|%
+356|kimono|h
+357|jouet|o
+358|tomber (la nuit);s'achever|v,t
+359|pêcher|v,j
+360|(suffixe affectueux) ~chan|p
+361|frapper;taper|v
+362|tel;comme ça (là-bas)|x
+363|s'excuser|v
+364|journée;pendant le jour|t
+365|éducation|e
+366|femme (sexe féminin)|p
+367|riz (cru)|n
+368|gêne;déranger|x
+369|international|l
+370|coin (intérieur)|l
+371|rendre visite;demander (humble)|v
+372|dans deux semaines|t
+373|rêve|*
+374|gorge|c
+375|récemment;ces derniers temps|t
+376|alentours;entourage|l
+377|histoire (discipline)|e
+378|peu pratique;incommode|a
+379|sang|c
+380|continuer à ~|g
+381|poil;cheveu|c
+382|terrible;cruel|a
+383|par exemple|g
+384|assez;plutôt;pas facilement (avec négation)|d
+385|considérablement;très|d
+386|facile à ~|g
+387|placard (japonais)|l
+388|lampe électrique|o
+389|gronder|v
+390|sandale|h
+391|être surpris|v,*
+392|bon (goût);habile|a
+393|changer (quelque chose)|v
+394|auditorium;amphithéâtre|l,e
+395|enfant (ko)|p
+396|faire bouillir|v,n
+397|caisse (de magasin)|l,$
+398|un moment;un certain temps|t
+399|particulièrement|d
+400|se libérer;être vide (place)|v
+401|projet;planifier|%
+402|rue;avenue|l
+403|sous-vêtements|h
+404|économie|%
+405|ainsi;comme ceci|x
+406|absolument;à tout prix|d
+407|envers;dos;arrière|l
+408|pour;dans le but de|g
+409|être, venir, aller (honorifique)|v
+410|changer;se transformer|v
+411|à part;sauf|g
+412|se terminer;être réglé|v
+413|steak haché|n
+414|ville (shi)|l
+415|tiroir|o
+416|jeu;amusement|j
+417|préparatifs;se préparer|%
+418|commencer à ~|g
+419|être visible;se voir|v
+420|suffisant;assez|a
+421|son;bruit|j
+422|sûrement;certainement|d
+423|d'abord;tout d'abord|d
+424|au loin|l
+425|à peu près;en général|d
+426|se casser;se plier|v
+427|correct;juste|a
+428|importation|%
+429|réponse|~
+430|capitale (Tokyo-to)|l
+431|industrie|%
+432|transmettre;faire savoir|v
+433|personne riche|p|お金持ち;金持ち|おかねもち;かねもち
+434|explication;expliquer|e
+435|île|z
+436|outil|o
+437|glisser|v
+438|pas tant que ça (avec négation)|d
+439|plus de;au-dessus de;voilà tout|m
+440|tel quel;en l'état|g
+441|express limité (train rapide)|r
+442|cadeau|o
+443|selon ~;d'après ~|g|-|~によると
+444|épouse (la mienne)|f
+445|retour|r
+446|état;santé|s
+447|dur;solide|a|固い;硬い;堅い|かたい
+448|parking|l,r
+449|costume (tailleur)|h
+450|danger|s
+451|cheveux|c
+452|météo (bulletin);prévisions météo|w
+453|elle;petite amie|p
+454|intervalle;entre;pendant|t
+455|remise des diplômes;finir ses études|e
+456|et alors;c'est pourquoi|g
+457|branche|z
+458|spécialité|e
+459|bientôt;il est temps|t
+460|envoyer;raccompagner|v
+461|donner|v
+462|faire du bruit;s'agiter|v
+463|demander (une question)|v
+464|émission;diffusion|j
+465|politique|l
+466|citoyen|p
+467|fax|o
+468|perdre (un match);être battu|v
+469|bague|h
+470|campagne|l
+471|trouver|v
+472|lycéen|p,e
+473|cours magistral|e
+474|tant que ça;à ce point|d
+475|pause de midi|t
+476|objet oublié|o
+477|descendre|v
+478|bras|c
+479|raison;explication|g
+480|d'accord;consentir|x
+481|journal intime|o
+482|lycée|l,e|高校;高等学校|こうこう;こうとうがっこう
+483|ressembler|v
+484|finir de ~|g
+485|chauffage|o
+486|absence (de chez soi)|l
+487|proportion;relativement|m
+488|temple bouddhiste|l
+489|s'habituer|v
+490|ordinaire;normal|a
+491|aider|v
+492|je vois;en effet|x
+493|donner (honorifique)|v
+494|fils (le mien)|f
+495|enfant (de quelqu'un, poli)|f
+496|salle (d'un événement);lieu de réunion|l
+497|rire;sourire|v
+498|transporter;porter|v
+499|littérature|e
+500|lumière|z
+501|visite à un malade|s
+502|place;siège|l
+503|monsieur ~, madame ~ (très poli)|p
+504|savoir (honorifique)|x
+505|baisser;descendre|v
+506|caractère;écriture|e
+507|Asie|l
+508|féliciter;faire des compliments|v
+509|être peu rempli;se vider|v
+510|ah|x
+511|le plus|d
+512|aller (bien);correspondre|v
+513|époque ~;génération ~;les années ~|k,t
+514|dernier;fin|t
+515|prix|$
+516|sortie de l'hôpital|s
+517|exposition|j
+518|ça fait longtemps|x
+519|rideau|o
+520|train (à vapeur)|r
+521|être en retard|v
+522|être trouvé|v
+523|manger, boire (honorifique)|v
+524|grossir|v,s
+525|piqûre;injection|s
+526|façon;manière|g
+527|tous les ~ (intervalle)|g
+528|début;premier|t
+529|préfixe de politesse (go~)|g
+530|soulagement;être rassuré|*
+531|être réparé;se remettre|v
+532|rassembler;collectionner|v
+533|réparer;corriger|v
+534|continuer (quelque chose continue)|v
+535|aîné (à l'école, au travail)|p
+536|promesse;rendez-vous|~
+537|soin;s'occuper de|f
+538|voisinage|l
+539|avenir|t
+540|cent millions|m
+541|mathématiques|e
+542|culture|j
+543|payer|v,$
+544|habitude;coutume|g
+545|brûler;griller (être grillé)|v
+546|tu;toi (familier)|p
+547|refroidir;se refroidir|v
+548|s'allumer|v
+549|l'autre jour;récemment|t
+550|apparence;allure|h
+551|se soucier de;faire attention à|v|-|かまう
+552|continuer (quelque chose)|v
+553|faire tomber;perdre|v
+554|demain (asu)|t
+555|départ;partir|r
+556|voir (humble)|v
+557|se casser;se briser|v
+558|dos|c
+559|maison de presse (journal)|%
+560|harceler;maltraiter|v
+561|tourner;faire tourner|v|回る;回す|まわる;まわす
+562|(suffixe familier pour garçons) ~kun|p
+563|dire (honorifique)|v
+564|avoir sommeil|a
+565|se mouiller|v
+566|tomber;s'effondrer|v
+567|supermarché|l|-|スーパー;スーパーマーケット
+568|accessoire|h
+569|réfléchir;penser|v
+570|se diriger vers;faire face|v
+571|liberté|g
+572|manière de faire;moyen|g
+573|cou|c
+574|degré;mesure|g
+575|remplacement;à la place|g
+576|échec;erreur|%
+577|industrie (manufacturière)|%
+578|se déplacer;déménager|v
+579|valise|o
+580|barbe|c
+581|bureau de recherche;laboratoire|l,e
+582|usine|l,%
+583|présentation;présenter|~
+584|mais;bien que|g
+585|bateau|r
+586|bouger|v
+587|à propos de ~|g|-|~について
+588|concert|j
+589|insecte|i
+590|gentil;doux|a
+591|ordinateur|o
+592|planter|v,z
+593|les deux|m
+594|se salir|v
+595|natation|y
+596|expérience|%
+597|gagner (un match)|v
+598|sable|z
+599|police|l
+600|échanger;remplacer|v
+601|se dépêcher|v
+602|simple;facile|a
+603|aller, venir (humble)|v
+604|pas du tout (avec négation)|d
+605|spécial|a
+606|révision (des leçons)|e
+607|être à temps|v
+608|être utile|v
+609|bientôt;très bientôt|t
+610|milieu;centre|l
+611|revenir;retourner|v
+612|recherche;étude|e
+613|gâteau|n
+614|herbe|z
+615|être bondé|v
+616|ces temps-ci|t
+617|rendre visite|v
+618|baisser;accrocher|v
+619|contemplation des cerisiers en fleurs|j
+620|en chemin;à mi-chemin|l
+621|hospitalisation|s
+622|changer (de train, de bus)|v,r
+623|se séparer;quitter|v
+624|ville de ~;quartier ~ (~chou)|k,l
+625|sécurité|s
+626|infirmière|p,s
+627|visite touristique|j
+628|consultation;demander conseil|~
+629|station-service|l,r
+630|tennis|y
+631|dormir (nemuru)|v
+632|monter;s'élever|v
+633|traduction|e
+634|repas;prendre un repas|n
+635|grâce à|x
+636|fille (la mienne)|f
+637|eau chaude|b
+638|concurrence;compétition|y
+639|réunion;conférence|%
+640|lac|z
+641|se rassembler|v
+642|difficile à ~|g
+643|vie (quotidienne);vivre|j
+644|fil (à coudre)|o
+645|relation;rapport|g
+646|piano|j
+647|~e (ordinal) (~me)|k
+648|programme (télé, radio)|j
+649|soudain;urgent;raide|a
+650|étagère|o
+651|coton|h
+652|exportation|%
+653|type;genre|g
+654|pickpocket|p
+655|content;heureux|a,*
+656|alcool|b
+657|doux;logiciel|o
+658|sanctuaire shinto|l
+659|beaucoup;considérablement|d
+660|plaisir;avoir hâte|*
+661|loisir;passe-temps|j
+662|télégramme|~
+663|épouse (la mienne, kanai)|f
+664|doigt|c
+665|à partir de maintenant|t
+666|de temps en temps|d
+667|société (collectivité)|l
