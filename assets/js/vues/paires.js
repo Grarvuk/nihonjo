@@ -217,7 +217,7 @@ export function afficher(racine) {
       majScore();
       const reussite = !partie.fautifs.has(ta.motId);
       appeler('progression.resultat', { mot_id: ta.motId, reussite })
-        .then((p) => majProgression(mot.id, p))
+        .then((p) => majProgression(mot.id, p, { reponse: true }))
         .catch((e) => toast(`Progression non enregistrée : ${e.message}`, 'erreur'));
       finiSiTout();
       return;
@@ -250,7 +250,7 @@ export function afficher(racine) {
     void corbeille.offsetWidth;
     corbeille.classList.add('corbeille-pleine');
     appeler('progression.resultat', { mot_id: t.motId, reussite: false })
-      .then((p) => majProgression(t.motId, p))
+      .then((p) => majProgression(t.motId, p, { reponse: true }))
       .catch((e) => toast(`Progression non enregistrée : ${e.message}`, 'erreur'));
     majScore();
     finiSiTout();

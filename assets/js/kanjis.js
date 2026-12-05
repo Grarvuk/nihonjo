@@ -40,14 +40,19 @@ export function kanjisDuGroupe(id) {
   return KANJIS.filter((k) => String(k.n) === id);
 }
 
-/** L'état d'un kanji pour le compte : non acquis, en cours, a revoir, acquis. */
+/**
+ * L'état d'un kanji pour le compte : non acquis, en cours, a revoir, acquis,
+ * ou « a rafraichir » (BL-058) — calculé par le SERVEUR, rendu tel quel.
+ */
 export function etatKanji(k) {
   return donnees().kanji?.[k]?.statut || 'non acquis';
 }
 
 export function compterKanjis(liste) {
-  const c = { acquis: 0, 'en cours': 0, 'a revoir': 0, 'non acquis': 0 };
+  const c = { acquis: 0, 'a rafraichir': 0, 'en cours': 0, 'a revoir': 0, 'non acquis': 0 };
   liste.forEach((k) => { c[etatKanji(k.k)]++; });
+  // « appris » : acquis, à rafraîchir compris (il est su, à revoir pour qu'il tienne).
+  c.appris = c.acquis + c['a rafraichir'];
   return c;
 }
 

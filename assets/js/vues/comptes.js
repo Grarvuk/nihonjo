@@ -6,6 +6,11 @@
 // supprimerUnCompte → 403 pour un membre ; 409 s'il ne restait plus
 // d'administrateur). Sa propre ligne n'a pas d'action : on se gère dans
 // « Mon compte ».
+//
+// En tête, quatre chiffres (BL-041) : comptes, actifs à 7 et à 30 jours,
+// nouveaux de la semaine. Calculés par le serveur (Depot::statistiquesComptes,
+// action `comptes.chiffres`) d'après les dates de réponse déjà en base :
+// aucun traceur, rien dans le navigateur.
 
 import { appeler } from '../api.js';
 import { estAdmin } from '../etat.js';
@@ -32,6 +37,7 @@ export function afficher(racine) {
         <p class="sous-titre">Qui utilise Nihonjo. Chaque compte a ses mots, ses chapitres et sa progression ; le cours est commun. Un administrateur modifie le cours, gère les comptes et la sauvegarde complète.</p>
       </header>
       <p class="discret" data-resume></p>
+      <dl class="profil-chiffres comptes-chiffres" data-chiffres hidden></dl>
       <ul class="liste-comptes" data-liste><li class="chargement">Chargement des comptes…</li></ul>
     </div>`;
   const liste = racine.querySelector('[data-liste]');
@@ -45,6 +51,23 @@ export function afficher(racine) {
     comptes = r.comptes;
     moi = r.moi;
     rendreListe();
+    // Après la liste : un échec ici ne la cache pas.
+    const ch = await appeler('comptes.chiffres');
+    if (!vivant) return;
+    rendreChiffres(ch);
+  };
+
+  const rendreChiffres = (ch) => {
+    const zone = racine.querySelector('[data-chiffres]');
+    const chiffres = [
+      [ch.comptes, 'compte', 'comptes'],
+      [ch.actifs_7, 'actif ces 7 jours', 'actifs ces 7 jours'],
+      [ch.actifs_30, 'actif ces 30 jours', 'actifs ces 30 jours'],
+      [ch.nouveaux_7, 'nouveau cette semaine', 'nouveaux cette semaine'],
+    ];
+    zone.innerHTML = chiffres.map(([n, un, plusieurs]) => `<div><dt>${echapper(n > 1 ? plusieurs : un)}</dt><dd>${Number(n).toLocaleString('fr-FR')}</dd></div>`).join('');
+    zone.title = 'Actif : au moins une réponse (mots, kana ou kanjis) dans la période.';
+    zone.hidden = false;
   };
 
   const rendreListe = () => {

@@ -336,7 +336,7 @@ code, kbd { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; fon
 .champ-libelle { font-size: 0.8rem; font-weight: 500; color: var(--encre-2); }
 .champ-libelle abbr { text-decoration: none; color: var(--erreur); }
 
-input[type="text"], input[type="search"], input[type="number"], select {
+input[type="text"], input[type="search"], input[type="number"], input[type="time"], select {
   width: 100%; height: 2.75rem; padding: 0 0.85rem;
   border: 1px solid var(--trait-fort); border-radius: var(--rayon);
   background-color: var(--feuille); color: var(--encre);
@@ -551,6 +551,7 @@ button.badge:hover { box-shadow: 0 0 0 1px currentColor; }
 }
 .accueil-bienvenue h1 em { font-style: normal; color: var(--ai); }
 .accueil-etat { color: var(--encre-2); max-width: 58ch; font-size: 1rem; }
+.accueil-jlpt { color: var(--encre-2); font-size: 0.95rem; margin-top: 0.25rem; }
 .accueil-bienvenue .surtitre [lang="ja"] { letter-spacing: 0.05em; }
 
 /* La carte « Votre priorité » : le bleu nuit, un grand caractère, le bouton. */
@@ -649,7 +650,32 @@ button.badge:hover { box-shadow: 0 0 0 1px currentColor; }
   background: var(--feuille); box-shadow: var(--ombre-douce);
 }
 @media (min-width: 900px) { .bande-progres { grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr); } }
-.bande-intro strong { display: block; margin-top: 0.45rem; font-family: var(--police-titre); font-size: 0.92rem; line-height: 1.35; letter-spacing: -0.02em; }
+/* La série de jours et l'objectif du jour (BL-011) : la pastille 火 de la
+   maquette (streak-pill), puis une barre « 7 / 10 mots aujourd'hui ». */
+.serie-jours { display: grid; gap: 0.7rem; margin-top: 0.6rem; }
+.serie-jours[hidden] { display: none; }
+.pastille-serie {
+  display: flex; align-items: center; gap: 0.7rem; width: fit-content; max-width: 100%;
+  padding: 0.6rem 0.85rem; border: 1px solid var(--trait); border-radius: 15px;
+  background: var(--papier);
+}
+.serie-flamme {
+  flex: none; width: 2.1rem; height: 2.1rem; border-radius: 11px; display: grid; place-items: center;
+  background: var(--teinte-corail-pale); color: var(--teinte-corail);
+  font-family: var(--police-main); font-weight: 700;
+}
+.serie-texte strong, .serie-texte small { display: block; }
+.serie-texte strong { font-family: var(--police-titre); font-size: 0.9rem; letter-spacing: -0.02em; }
+.serie-texte small { margin-top: 0.1rem; font-size: 0.72rem; color: var(--encre-3); }
+.objectif-tete { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; margin: 0 0 0.3rem; font-size: 0.78rem; color: var(--encre-2); font-variant-numeric: tabular-nums; }
+.objectif-tete .bouton-texte { padding: 0; font-size: 0.75rem; }
+.objectif-nouveaux { margin: 0.4rem 0 0; } /* le plafond de mots nouveaux, sous la barre (BL-070) */
+.barre-objectif { display: block; height: 0.45rem; border-radius: 999px; background: var(--trait); overflow: hidden; }
+.barre-objectif i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--teinte-corail); transition: width 0.4s ease; }
+.objectif-atteint .barre-objectif i { background: var(--acquis); }
+.objectif-atteint .serie-texte small { color: var(--acquis-texte); }
+.objectif-note { margin-top: 0.6rem; font-size: 0.82rem; color: var(--encre-2); }
+@media (prefers-reduced-motion: reduce) { .barre-objectif i { transition: none; } }
 .accueil-progres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0; }
 .progres-ligne {
   display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto;
@@ -692,6 +718,20 @@ button.badge:hover { box-shadow: 0 0 0 1px currentColor; }
   .progres-texte { grid-column: 1; grid-row: 3; font-size: 0.68rem; }
   .progres-texte b { font-size: 0.78rem; }
 }
+/* La prévision des révisions (BL-016) : sous les anneaux, sur toute la
+   largeur de la bande, une barre par jour pour les sept prochains jours.
+   Seulement des jetons du thème : rien à doubler pour le sombre. */
+.prevision { grid-column: 1 / -1; padding-top: 1rem; border-top: 1px solid var(--trait); }
+.prevision-tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.7rem; margin: 0 0 0.6rem; font-size: 0.85rem; color: var(--encre-2); font-variant-numeric: tabular-nums; }
+.prevision-frise { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.prevision-jour { display: grid; grid-template-rows: auto 3.2rem auto; justify-items: center; row-gap: 0.25rem; }
+.prevision-nombre { min-height: 1em; font-size: 0.75rem; font-weight: 700; color: var(--encre); font-variant-numeric: tabular-nums; }
+.prevision-barre { display: flex; align-items: flex-end; width: min(100%, 2.2rem); height: 100%; border-radius: 6px; background: var(--papier); overflow: hidden; }
+.prevision-barre i { display: block; width: 100%; min-height: 3px; border-radius: 6px 6px 0 0; background: var(--rafraichir); }
+.prevision-aujourdhui .prevision-barre i { background: var(--ai); }
+.prevision-vide .prevision-barre i { background: var(--trait); }
+.prevision-nom { font-size: 0.7rem; color: var(--encre-3); }
+.prevision-aujourdhui .prevision-nom { color: var(--ai); font-weight: 700; }
 @media (max-width: 560px) { .bouton-hero-texte small { display: none; } }
 
 /* Titres de section : un surtitre, un titre fort. */
@@ -765,6 +805,12 @@ button.badge:hover { box-shadow: 0 0 0 1px currentColor; }
   .choix-grille .panneau-selection { position: sticky; top: calc(var(--haut-entete) + 1.25rem); }
 }
 .panneau-selection .bouton-large { margin-top: 1.25rem; }
+/* L'interro du chapitre (BL-071), sous la liste des mots. */
+.interro-chapitre { display: grid; gap: 0.6rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--trait); }
+.interro-explication, .interro-derniere { margin: 0; font-size: 0.85rem; line-height: 1.45; color: var(--encre-2); }
+.interro-chapitre .bouton-large { margin-top: 0.25rem; }
+.puce-interro { display: block; padding: 0 0.7rem; font-size: 0.75rem; font-weight: 600; color: var(--ai); font-variant-numeric: tabular-nums; }
+.bilan-notes { display: block; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
 
 .categorie + .categorie { margin-top: 1.5rem; }
 .categorie-tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.75rem; margin-bottom: 0.6rem; }
@@ -1141,6 +1187,24 @@ button.badge:hover { box-shadow: 0 0 0 1px currentColor; }
 .ajout-deja { opacity: 0.6; }
 .ajout-deja label { cursor: default; }
 
+/* La bibliothèque de chapitres partagés (BL-013) : que des jetons, rien à doubler pour le thème sombre. */
+.item-bibliotheque { border-style: dashed; border-color: var(--trait-fort); }
+.item-aide { font-size: 0.78rem; color: var(--encre-3); }
+.detail-publie { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.2rem; font-size: 0.85rem; color: var(--ai); }
+.detail-publie .icone { width: 0.95rem; height: 0.95rem; }
+.bouton-icone-actif { color: var(--ai); }
+.bibliotheque { display: grid; gap: 0.75rem; }
+.liste-publications {
+  margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem;
+  max-height: min(28rem, 55vh); overflow-y: auto;
+}
+.publication { display: grid; gap: 0.4rem; padding: 0.75rem 0.9rem; border: 1px solid var(--trait); border-radius: var(--rayon); background: var(--feuille); }
+.publication-tete h3 { margin: 0; font-size: 1.05rem; }
+.publication-infos { margin: 0.1rem 0 0; font-size: 0.82rem; color: var(--encre-3); }
+.publication-apercu { margin: 0; font-size: 0.88rem; color: var(--encre-2); overflow-wrap: anywhere; }
+.publication-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.5rem; }
+.publication-note { font-size: 0.8rem; color: var(--encre-3); }
+
 .titre-peupler { margin-top: 1.5rem; font-size: 1rem; }
 .groupe-peupler h4 { margin: 0.9rem 0 0.45rem; font-size: 0.8rem; font-weight: 500; color: var(--encre-3); }
 .compte-peupler { margin-top: 1rem; padding: 0.6rem 0.8rem; border-radius: var(--rayon); background: var(--papier); font-size: 0.9rem; font-weight: 500; }
@@ -1180,6 +1244,27 @@ button.badge:hover { box-shadow: 0 0 0 1px currentColor; }
 }
 .prompt-texte mark { background: var(--ai-pale); color: var(--ai-fonce); border-radius: 3px; padding: 0 0.15rem; font-weight: 600; }
 .prompt-texte mark.a-remplir { background: var(--revoir-pale); color: var(--revoir-texte); }
+/* La photo d'une page de manuel (BL-048) : un exemple en trois temps.
+   Seulement des jetons existants : le thème sombre suit sans rien ajouter. */
+.exemple-photo { margin-top: 1.1rem; font-size: 0.92rem; }
+.exemple-photo summary { cursor: pointer; font-weight: 500; color: var(--ai); }
+.exemple-photo-etapes { display: grid; grid-template-columns: minmax(10rem, 14rem) 1fr; gap: 0.9rem 1.1rem; margin: 0.8rem 0 0; padding: 0; list-style: none; align-items: start; }
+.exemple-photo-etapes > li { display: grid; gap: 0.4rem; min-width: 0; }
+.exemple-photo-etapes > li:last-child { grid-column: 1 / -1; }
+.exemple-photo-legende { font-size: 0.8rem; font-weight: 500; color: var(--encre-3); }
+.exemple-photo-etapes .prompt-texte { max-height: none; font-size: 0.74rem; }
+.page-manuel {
+  padding: 0.8rem 0.9rem 0.5rem; border: 1px solid var(--trait-fort); border-radius: 2px;
+  background: var(--feuille); color: var(--encre); box-shadow: 3px 3px 0 var(--trait);
+  font-size: 0.85rem;
+}
+.page-manuel-titre { margin: 0 0 0.5rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--trait); font-weight: 600; font-size: 0.8rem; }
+.page-manuel ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.3rem; }
+.page-manuel li { display: flex; justify-content: space-between; gap: 0.8rem; }
+.page-manuel li span:last-child { color: var(--encre-2); font-style: italic; }
+.page-manuel-pied { margin: 0.5rem 0 0; text-align: center; font-size: 0.7rem; color: var(--encre-3); }
+.exemple-photo-chapitre { display: flex; align-items: center; gap: 0.45rem; margin: 0; font-weight: 500; color: var(--ai-fonce); }
+@media (max-width: 560px) { .exemple-photo-etapes { grid-template-columns: 1fr; } }
 .format-import { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px dashed var(--trait-fort); font-size: 0.92rem; }
 .format-import summary { cursor: pointer; font-weight: 500; color: var(--ai); }
 .format-import > p { margin: 0.7rem 0; color: var(--encre-2); }
@@ -1215,6 +1300,16 @@ button.badge:hover { box-shadow: 0 0 0 1px currentColor; }
   .tableau-apercu th:nth-child(3), .tableau-apercu td:nth-child(3),
   .tableau-apercu th:nth-child(4), .tableau-apercu td:nth-child(4) { display: none; }
 }
+/* Un tableau collé (BL-031) : quelle colonne contient quoi. */
+.colonnes-import { display: grid; gap: 0.5rem; margin-top: 0.9rem; }
+.colonnes-import[hidden] { display: none; }
+.colonnes-defiler { overflow-x: auto; }
+.tableau-colonnes { border-collapse: collapse; font-size: 0.88rem; }
+.tableau-colonnes th { padding: 0 0.4rem 0.4rem 0; text-align: left; }
+.tableau-colonnes select { min-width: 9rem; height: 2.1rem; font-size: 0.86rem; }
+.tableau-colonnes td { padding: 0.35rem 0.6rem 0.35rem 0; border-bottom: 1px solid var(--trait); max-width: 14rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tableau-colonnes .ligne-entete td { color: var(--encre-3); text-decoration: line-through; }
+.colonnes-entete { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
 .champ-nouveau-import { max-width: 24rem; margin-top: 1rem; }
 .etape .segments { margin-bottom: 0.9rem; max-width: 30rem; }
 .resultat-import { margin-top: 1.1rem; padding: 0.9rem 1rem; border-radius: var(--rayon); background: var(--acquis-pale); }
@@ -1265,7 +1360,7 @@ button.badge:hover { box-shadow: 0 0 0 1px currentColor; }
 /* ---------- Messages ---------------------------------------------------- */
 
 #toasts {
-  position: fixed; left: 50%; bottom: 1.25rem; z-index: 50;
+  position: fixed; left: 50%; bottom: calc(1.25rem + var(--hauteur-pub)); z-index: 50;
   display: grid; gap: 0.5rem; justify-items: center;
   transform: translateX(-50%); width: min(32rem, calc(100vw - 2rem));
   pointer-events: none;
@@ -1324,7 +1419,39 @@ body[data-vue="connexion"] .bascule-theme { margin-left: auto; }
   display: grid; justify-items: center; gap: 0.9rem; text-align: center;
   box-shadow: 5px 5px 0 -1px var(--feuille), 5px 5px 0 0 var(--trait);
 }
-.feuille-connexion h1 { font-size: 1.75rem; }
+.feuille-connexion h1, .connexion-titre { font-family: var(--police-titre); font-size: 1.75rem; font-weight: 800; color: var(--encre); line-height: 1.15; }
+/* La promesse (BL-014) : au téléphone, le texte, la feuille de connexion,
+   puis les captures en bande qui défile ; au bureau, le texte et les
+   captures à gauche, la feuille à droite. Que des jetons (thème sombre). */
+.connexion-publique { gap: 1.5rem; align-items: start; padding-block: 0.5rem 1.5rem; }
+.promesse { display: grid; gap: 0.75rem; max-width: 34rem; width: 100%; }
+.promesse h1 { font-size: clamp(1.6rem, 6vw, 2.4rem); line-height: 1.1; letter-spacing: -0.02em; }
+.promesse-points { display: grid; gap: 0.45rem; margin: 0; padding: 0; list-style: none; color: var(--encre-2); }
+.promesse-points li { position: relative; padding-left: 1.4rem; }
+.promesse-points li::before { content: "○"; position: absolute; left: 0; color: var(--ai-fonce); font-weight: 700; }
+.promesse-lien { margin: 0; color: var(--encre-2); }
+.promesse-lien a { color: var(--ai-fonce); font-weight: 600; }
+.promesse-captures {
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(62%, 14rem); gap: 0.9rem;
+  width: 100%; max-width: 34rem; margin: 0; padding: 0 0 0.5rem; list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+}
+.promesse-captures li { scroll-snap-align: start; }
+.promesse-captures figure { display: grid; gap: 0.4rem; margin: 0; }
+.promesse-captures img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--trait); border-radius: var(--rayon-grand); box-shadow: var(--ombre);
+}
+.promesse-captures figcaption { font-size: 0.85rem; color: var(--encre-3); text-align: center; }
+@media (min-width: 960px) {
+  .connexion-publique {
+    grid-template-columns: minmax(0, 1fr) 28rem; grid-template-areas: "promesse feuille" "captures feuille";
+    column-gap: 3rem; max-width: 66rem; margin-inline: auto; place-items: start stretch;
+  }
+  .connexion-publique .promesse { grid-area: promesse; align-self: end; }
+  .connexion-publique .feuille-connexion { grid-area: feuille; align-self: center; }
+  .connexion-publique .promesse-captures { grid-area: captures; grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
+}
 .connexion-cases .masu { --t: 4rem; }
 .connexion-message { padding: 0.55rem 0.8rem; border-radius: var(--rayon); background: var(--revoir-pale); color: var(--revoir-texte); font-size: 0.9rem; }
 .connexion-note { font-size: 0.85rem; color: var(--encre-3); }
@@ -1341,6 +1468,13 @@ body[data-vue="connexion"] .bascule-theme { margin-left: auto; }
   color: var(--encre-3); font-size: 0.8rem;
 }
 .connexion-ou::before, .connexion-ou::after { content: ""; flex: 1; border-top: 1px dashed var(--trait-fort); }
+/* « Essayer sans compte » (BL-046) : sous les groupes, puis l'essai
+   lui-même (vues/essai.js), en vue « connexion » (pas de navigation). */
+.connexion-essai { display: grid; gap: 0.35rem; width: 100%; padding-top: 0.6rem; border-top: 1px dashed var(--trait-fort); }
+.essai { display: grid; gap: 0.75rem; max-width: 36rem; margin: 0 auto; }
+.essai-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.tuiles-larges .tuile-sens { font-family: inherit; font-size: 1.05rem; line-height: 1.25; white-space: normal; }
+.essai-invitation { max-width: 28rem; margin-top: 1.25rem; padding: 0.75rem 1rem; border-radius: var(--rayon); background: var(--ai-pale); color: var(--encre); text-align: center; }
 .badge-admin { background: var(--ai-pale); color: var(--ai-fonce); }
 .badge-fournisseur { background: var(--papier-2); color: var(--encre-2); }
 .avatar-grand { flex: none; width: 4.5rem; height: 4.5rem; font-size: 1.8rem; }
@@ -1375,12 +1509,86 @@ body[data-vue="connexion"] .bascule-theme { margin-left: auto; }
 .section-compte h2 { font-size: 1.1rem; }
 .form-pseudo { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem; }
 .form-pseudo .champ { flex: 1 1 16rem; }
+/* Le rappel quotidien de l'application (BL-012, vues/compte.js) */
+.reglage-rappel { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem 1.5rem; }
+.reglage-rappel .interrupteur { height: 2.75rem; }
+.reglage-rappel .champ { flex: 0 1 9rem; }
+input[type="time"]:disabled { opacity: 0.55; cursor: not-allowed; }
 .profil-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* ---------- Calendrier d'activité et « Mon année » (BL-072) -------------
+   composants.js (calendrierActivite), vues/annee.js, vues/compte.js.
+   Une seule teinte (--acquis) plus ou moins opaque : aucun jeton nouveau,
+   donc rien à doubler dans les thèmes sombres. */
+/* min-width: 0 : sans lui, un élément de grille prend la largeur de son
+   contenu, et le calendrier élargissait toute la page du téléphone. */
+.page-compte > .section-compte, .section-compte > * { min-width: 0; }
+.calendrier { overflow-x: auto; padding-bottom: 0.25rem; min-width: 0; }
+.cal-grille { --case: 0.6rem; --ecart: 3px; display: grid; gap: 0.3rem; width: max-content; }
+.cal-mois, .cal-jours {
+  display: grid; gap: var(--ecart);
+  grid-template-columns: repeat(var(--colonnes), var(--case));
+}
+.cal-mois { font-size: 0.68rem; color: var(--encre-3); line-height: 1; }
+.cal-mois span { white-space: nowrap; }
+.cal-jours { grid-template-rows: repeat(7, var(--case)); grid-auto-flow: column; }
+.cal-case { display: inline-block; width: var(--case, 0.6rem); height: var(--case, 0.6rem); border-radius: 3px; background: var(--acquis); }
+.cal-n0 { background: var(--nouveau-pale); }
+.cal-n1 { opacity: 0.35; }
+.cal-n2 { opacity: 0.55; }
+.cal-n3 { opacity: 0.78; }
+.cal-nf { background: var(--nouveau-pale); opacity: 0.45; }
+.cal-hors { visibility: hidden; }
+.cal-legende { display: flex; align-items: center; gap: 3px; margin: 0; font-size: 0.75rem; color: var(--encre-3); }
+.cal-legende .cal-case { --case: 0.6rem; }
+.cal-legende .cal-case:first-child { margin-left: 0.3rem; }
+.cal-legende .cal-case:last-child { margin-right: 0.3rem; }
+.annee-chiffres { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.annee-faits { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
+.annee-faits li { display: flex; align-items: center; gap: 0.6rem; }
+.annee-faits .icone { flex: none; color: var(--ai); }
+.annee-kanji { font-family: var(--police-main); font-size: 1.5rem; color: var(--ai); }
+.annee-carte {
+  width: 100%; max-width: 22rem; height: auto; justify-self: center;
+  border-radius: var(--rayon-carte); border: 1px solid var(--trait); box-shadow: var(--ombre-douce);
+}
+@media (max-width: 560px) {
+  .annee-chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Mes groupes (BL-017, vues/groupes.js) ---------------------- */
+.liste-groupes { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.75rem; }
+.groupe { display: grid; gap: 0.7rem; padding: 0.85rem 1rem; border: 1px solid var(--trait); border-radius: var(--rayon); background: var(--papier); min-width: 0; }
+.groupe-tete { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+.groupe-tete h3 { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+.groupe-infos { margin: 0.15rem 0 0; font-size: 0.82rem; color: var(--encre-3); }
+.groupe-code { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; }
+.groupe-code .discret { flex-basis: 100%; font-size: 0.8rem; }
+.code-groupe { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 1.35rem; letter-spacing: 0.12em; color: var(--encre); }
+.champ-code { text-transform: uppercase; letter-spacing: 0.08em; }
+.groupe-chapitres-suivis { margin: 0; padding-left: 1.2rem; font-size: 0.9rem; color: var(--encre-2); }
+.bilan-groupe { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.bilan-groupe th, .bilan-groupe td { padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--trait); text-align: left; vertical-align: middle; }
+.bilan-groupe thead th { font-size: 0.78rem; font-weight: 500; color: var(--encre-3); }
+.bilan-groupe tbody th { font-weight: 500; overflow-wrap: anywhere; }
+.bilan-groupe td:last-child { min-width: 8rem; }
+.bilan-groupe .barre-objectif { margin: 0.2rem 0; }
+.bilan-taux { font-weight: 700; font-variant-numeric: tabular-nums; }
+.choix-chapitres-groupe { display: grid; gap: 0.35rem; max-height: min(26rem, 55vh); overflow-y: auto; }
+.choix-chapitres-groupe h3 { margin: 0.6rem 0 0.2rem; font-size: 0.8rem; font-weight: 500; color: var(--encre-3); }
+.choix-chapitres-groupe label { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+@media (max-width: 560px) {
+  .bilan-groupe thead th:nth-child(2), .bilan-groupe td:nth-child(2) { display: none; } /* « reçu par » : la place manque */
+}
+
 .profil-actions .bouton { white-space: normal; }
 .zone-danger { border-color: var(--erreur-pale); }
 
 .page-comptes { max-width: 60rem; }
 .page-comptes [data-resume] { margin: -0.75rem 0 1rem; font-size: 0.9rem; }
+/* Les chiffres de « Gérer les comptes » (BL-041) : la forme de ceux de « Mon compte », sur 4 colonnes. */
+.comptes-chiffres { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 1rem; }
+@media (max-width: 560px) { .comptes-chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .liste-comptes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
 .ligne-compte {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 1rem;
@@ -1483,6 +1691,7 @@ body[data-vue="connexion"] .bascule-theme { margin-left: auto; }
 .case-kanji.etat-acquis { border-bottom-color: var(--acquis); background: var(--acquis-pale); }
 .case-kanji.etat-en-cours { border-bottom-color: var(--encours); }
 .case-kanji.etat-a-revoir { border-bottom-color: var(--revoir); }
+.case-kanji.etat-a-rafraichir { border-bottom-color: var(--rafraichir); background: var(--rafraichir-pale); }
 .source-kanji { margin: 1rem 0 0; font-size: 0.75rem; color: var(--encre-3); }
 .okurigana { color: var(--encre-3); font-weight: 400; }
 .okurigana::before { content: "·"; margin: 0 0.05em; }
@@ -1528,7 +1737,7 @@ body[data-vue="connexion"] .bascule-theme { margin-left: auto; }
   .puce-chapitre { flex: 1 1 6.5rem; max-width: 11rem; min-width: 0; }
   .puces-chapitres .puce-chapitre { max-width: none; }
   .navigation {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    position: fixed; left: 0; right: 0; bottom: var(--hauteur-pub); z-index: 30;
     display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin: 0;
     padding: 0.35rem 0.35rem calc(0.35rem + env(safe-area-inset-bottom));
     background: var(--feuille); border-top: 1px solid var(--trait);
@@ -1536,7 +1745,7 @@ body[data-vue="connexion"] .bascule-theme { margin-left: auto; }
   .navigation a { flex-direction: column; gap: 0.15rem; padding: 0.4rem 0.1rem; font-size: 0.7rem; }
   .navigation .icone { width: 1.35rem; height: 1.35rem; }
   .vue { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
-  #toasts { bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  #toasts { bottom: calc(5rem + env(safe-area-inset-bottom) + var(--hauteur-pub)); }
   /* Pendant un exercice, la place va à la question et au clavier. */
   body[data-vue="exercice"] .navigation, body[data-vue="ecriture"] .navigation, body[data-jeu="en-cours"] .navigation { display: none; }
   body[data-vue="exercice"] .vue, body[data-vue="ecriture"] .vue, body[data-jeu="en-cours"] .vue { padding-bottom: 2rem; }
@@ -1579,7 +1788,7 @@ h1, h2, h3, .marque-nom, .entete-vue h1 { font-family: var(--police-titre); lett
 .bouton-texte:hover { color: var(--ai); }
 .bouton-texte .icone { width: 0.95rem; height: 0.95rem; }
 
-input[type="text"], input[type="search"], input[type="number"], select, textarea { border-radius: var(--rayon); }
+input[type="text"], input[type="search"], input[type="number"], input[type="time"], select, textarea { border-radius: var(--rayon); }
 
 .entete { border-bottom-color: var(--trait); }
 .marque-cases span { border-color: var(--quadrillage); font-weight: 500; }
@@ -1625,6 +1834,8 @@ input[type="text"], input[type="search"], input[type="number"], select, textarea
 .pas-faux { background: var(--erreur-pale); color: var(--erreur); }
 .pas-courant { background: var(--ai); color: var(--sur-ai); box-shadow: 0 0 0 3px var(--ai-pale); }
 .pas-suite { width: auto; }
+/* Interro (BL-071) : un mot répondu, sans dire s'il était juste. */
+.pas-fait { background: var(--papier-2); color: var(--encre-2); }
 .session-rail .exercice-score { margin: 0; }
 
 .session-droite { display: grid; gap: 0.9rem; align-content: start; }
@@ -1718,6 +1929,12 @@ input[type="text"], input[type="search"], input[type="number"], select, textarea
 .correction-tete .bouton-ecouter { margin-left: auto; flex: none; }
 .bouton-ecouter:disabled { opacity: 0.45; cursor: not-allowed; }
 .correction-note { display: block; margin-top: 0.15rem; font-size: 0.86rem; color: var(--encre-2); }
+/* BL-049 : la phrase d'exemple sous la correction. */
+.correction-exemple { display: flex; align-items: center; gap: 0.75rem; margin: 0.75rem 0 0; padding: 0.6rem 0.8rem; border-radius: 10px; background: var(--papier-2); text-align: left; }
+.correction-exemple-texte { flex: 1; margin: 0; overflow-wrap: anywhere; }
+.correction-exemple-texte [lang="ja"] { display: block; font-size: 1.1rem; font-weight: 600; }
+.correction-exemple-fr { display: block; margin-top: 0.15rem; font-size: 0.88rem; color: var(--encre-2); }
+.correction-exemple .bouton-ecouter { flex: none; }
 /* « Le rōmaji ne compte pas ici » : sous le champ, avant correction. */
 .message-saisie { min-height: 0; margin: 0.4rem auto 0; max-width: 30rem; font-size: 0.88rem; color: var(--revoir-texte); }
 .message-saisie:empty { display: none; }
@@ -1729,3 +1946,73 @@ input[type="text"], input[type="search"], input[type="number"], select, textarea
 .panneau-selection .segments span { padding-inline: 0.4rem; border-top: 1px solid var(--trait); }
 .panneau-selection .segments label:nth-child(3n + 1) span { border-left: 0; }
 .panneau-selection .segments label:nth-child(-n + 3) span { border-top: 0; }
+
+/* --- Pages légales (legal/*.html, BL-024) ---------------------------------
+   Pages statiques publiques, sans script ni connexion : elles n'ont que ce
+   fichier. Que des jetons : le thème sombre suit par prefers-color-scheme
+   (pas de data-theme hors de l'application). Liens vers elles depuis
+   l'application : liensLegaux() (composants.js). */
+.page-legale { padding: 1.5rem 1rem 3rem; }
+.legale-entete, .legale-texte, .legale-pied { max-width: 46rem; margin-inline: auto; }
+.legale-entete { display: grid; gap: 0.6rem; margin-bottom: 1.25rem; }
+.legale-marque { font-family: var(--police-titre); font-size: 1.4rem; font-weight: 800; color: var(--encre); text-decoration: none; }
+.legale-navigation { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.92rem; }
+.legale-navigation a, .legale-pied a, .legale-texte a { color: var(--ai-fonce); }
+.legale-navigation a[aria-current="page"] { color: var(--encre); font-weight: 600; text-decoration: none; }
+.legale-texte h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+.legale-texte h2 { font-size: 1.15rem; margin: 1.6rem 0 0.5rem; }
+.legale-texte p, .legale-texte ul, .legale-texte ol { margin: 0 0 0.75rem; }
+.legale-texte li + li { margin-top: 0.3rem; }
+.legale-tableau { width: 100%; border-collapse: collapse; margin: 0 0 0.9rem; font-size: 0.92rem; }
+.legale-tableau th, .legale-tableau td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--trait); }
+.legale-tableau th { color: var(--encre-2); font-weight: 600; }
+@media (max-width: 600px) {
+  /* Au téléphone, chaque ligne du tableau devient un bloc. */
+  .legale-tableau thead { display: none; }
+  .legale-tableau tr { display: block; padding: 0.5rem 0; border-bottom: 1px solid var(--trait); }
+  .legale-tableau td { display: block; padding: 0.15rem 0; border: 0; }
+  .legale-tableau td:first-child { font-weight: 600; }
+}
+.legale-pied { margin-top: 1.25rem; font-size: 0.92rem; }
+/* Pages publiques de vocabulaire (vocabulaire/*.html, BL-067) : la mise en
+   page des pages légales, plus le bouton vers l'essai et la suite des parties.
+   Fabriquées par outils/jlpt/generer_pages_publiques.py. */
+.vocabulaire-action { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 1rem 0 1.25rem; }
+.vocabulaire-action .bouton { color: var(--sur-ai); }
+.vocabulaire-jp { font-family: var(--police-main); font-size: 1.05rem; }
+.vocabulaire-suite { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; margin-top: 1rem; }
+/* Page publique « Pour les professeurs » (professeurs/index.html, BL-074) :
+   la mise en page des pages légales, deux boutons et les trois étapes en
+   captures de téléphone (côte à côte au bureau, l'une sous l'autre au
+   téléphone). Écrite à la main ; captures : outils/captures_professeurs.py. */
+.professeurs-action { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; margin: 1rem 0 1.5rem; }
+.legale-texte .professeurs-action .bouton-principal { color: var(--sur-ai); text-decoration: none; }
+.legale-texte .professeurs-action .bouton-secondaire { color: var(--ai); text-decoration: none; }
+.etapes-professeurs { display: grid; gap: 1.5rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.etapes-professeurs li + li { margin-top: 0; }
+.etapes-professeurs figure { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; align-items: start; margin: 0; }
+.etapes-professeurs img {
+  width: 100%; height: auto; border: 1px solid var(--trait-fort);
+  border-radius: var(--rayon); box-shadow: var(--ombre-douce);
+}
+.legale-texte .etapes-professeurs h2 { margin: 0 0 0.4rem; }
+.etapes-professeurs figcaption p { margin: 0; color: var(--encre-2); }
+@media (min-width: 720px) {
+  .etapes-professeurs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .etapes-professeurs figure { grid-template-columns: 1fr; }
+}
+/* Les liens posés dans l'application (écran de connexion, « Mon compte »). */
+.liens-legaux { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 0.9rem; font-size: 0.8rem; }
+.liens-legaux a { color: var(--encre-3); }
+.liens-legaux a:hover { color: var(--encre-2); }
+
+/* ---------- Publicités (application Android, BL-033) --------------------- */
+
+/* La bannière AdMob est une vue native posée PAR-DESSUS la page, en bas :
+   publicites.js recopie sa hauteur dans --hauteur-pub (0 sans bannière, sur
+   le site et pendant les exercices). La navigation du téléphone et les
+   messages remontent d'autant (leurs règles plus haut), et la page garde
+   cette marge en bas pour que rien ne reste caché dessous. Pas un jeton de
+   thème : la même valeur en clair et en sombre. */
+:root { --hauteur-pub: 0px; }
+body { padding-bottom: var(--hauteur-pub); }

@@ -67,8 +67,18 @@ final class Depot
      * Un échec le fait retomber « à revoir » et tout recommence.
      */
     private const DELAIS_RAFRAICHIR = [7, 15, 30, 60, 120];
+    /**
+     * Les mots « difficiles » (BL-047, à la manière des « sangsues » d'Anki) :
+     * `progression.difficulte` gagne un à chaque échec et perd un à chaque
+     * rafraîchissement réussi. À SEUIL_DIFFICILE, le mot est difficile :
+     * `progression.difficile` le dit au navigateur (chapitre virtuel « Mots
+     * difficiles ») et, une fois acquis, il revient plus vite
+     * (DELAIS_DIFFICILE au lieu de DELAIS_RAFRAICHIR).
+     */
+    public const SEUIL_DIFFICILE = 3;
+    private const DELAIS_DIFFICILE = [2, 4, 7, 15, 30];
     /** Les colonnes de paliers que `ecrireProgression` sait écrire. */
-    private const CHAMPS_PALIERS = ['statut', 'serie', 'production', 'acquis_le', 'valide_le', 'rafraichissements', 'prochaine_revision'];
+    private const CHAMPS_PALIERS = ['statut', 'serie', 'production', 'acquis_le', 'valide_le', 'rafraichissements', 'prochaine_revision', 'difficulte'];
     /**
      * « Mes mots » : le chapitre que CHAQUE compte possède (clé mes_mots@<id>)
      * et qui contient TOUS ses mots, quoi qu'envoie le navigateur
@@ -98,7 +108,16 @@ final class Depot
         'jeu_kanji',        // réglages du jeu des kanjis
         'dernier_mode',
         'migration_v1',     // bilan de la reprise de l'ancienne version
+        'objectif_jour',    // réponses par jour pour tenir la série (BL-011) ; défaut OBJECTIF_JOUR_DEFAUT
+        'nouveaux_jour',    // mots nouveaux découverts au plus par jour (BL-070) ; défaut NOUVEAUX_JOUR_DEFAUT, 0 = aucun
+        'rappel',           // rappel quotidien de l'application Android (BL-012) : { actif, heure « HH:MM » } ; lu par rappels.js
     ];
+    /** L'objectif du jour : réponses sur des mots pour qu'un jour compte dans la série (BL-011). */
+    public const OBJECTIF_JOUR_DEFAUT = 10;
+    public const OBJECTIF_JOUR_MAX = 500;
+    /** Le plafond de mots nouveaux par jour (BL-070) : au-delà, le tirage ne prend plus que des mots déjà vus. */
+    public const NOUVEAUX_JOUR_DEFAUT = 10;
+    public const NOUVEAUX_JOUR_MAX = 500;
     public const TAILLE_MAX_PREFERENCE = 65536;
     public const THEMATIQUE_PAR_DEFAUT = 'indéterminé';
 
@@ -218,6 +237,8 @@ final class Depot
     public function toutesLesDonnees(): array
     {
         $this->assurerMesMots();
+        // Les chapitres ajoutés à ses groupes depuis la dernière fois (BL-017).
+        $this->synchroniserGroupes();
         $categories = $this->pdo->query('SELECT id, nom, ordre FROM categorie ORDER BY ordre, nom')->fetchAll();
         foreach ($categories as &$cat) {
             $cat['id'] = (int) $cat['id'];
@@ -228,14 +249,22 @@ final class Depot
         $req = $this->pdo->prepare(
             'SELECT c.id, c.nom, c.ordre, c.origine, c.proprietaire_id, cat.nom AS categorie,
                     (SELECT COUNT(*) FROM mot_chapitre mc JOIN mot m ON m.id = mc.mot_id
-                      WHERE mc.chapitre_id = c.id AND ' . self::VISIBLE_MOT . ') AS nb_mots
+                      WHERE mc.chapitre_id = c.id AND ' . self::VISIBLE_MOT . ') AS nb_mots,
+                    p.id AS pub_id, p.manuel AS pub_manuel, p.lecon AS pub_lecon, p.nb_copies AS pub_copies,
+                    i.nb_justes AS interro_justes, i.nb_mots AS interro_mots, i.fait_le AS interro_le
                FROM chapitre c JOIN categorie cat ON cat.id = c.categorie_id
+               LEFT JOIN publication p ON p.chapitre_id = c.id AND p.auteur_id = :u
+               LEFT JOIN interro i ON i.chapitre_id = c.id AND i.utilisateur_id = :u
               WHERE ' . self::VISIBLE_CHAPITRE . '
               ORDER BY cat.ordre, cat.nom, c.ordre, c.nom'
         );
         $req->execute([':u' => $this->u]);
         $chapitres = array_map(function ($c) {
-            return $this->formaterChapitre($c) + ['nb_mots' => (int) $c['nb_mots']];
+            // `publication` : ses chapitres publiés dans la bibliothèque (BL-013), null sinon.
+            return $this->formaterChapitre($c) + ['nb_mots' => (int) $c['nb_mots'], 'publication' => $c['pub_id'] === null ? null
+                : ['id' => (int) $c['pub_id'], 'manuel' => $c['pub_manuel'], 'lecon' => $c['pub_lecon'], 'nb_copies' => (int) $c['pub_copies']],
+                // `interro` : sa dernière interro de ce chapitre (BL-071), null sinon.
+                'interro' => $c['interro_mots'] === null ? null : self::formaterInterro($c['interro_justes'], $c['interro_mots'], $c['interro_le'])];
         }, $req->fetchAll());
 
         $req = $this->pdo->prepare('SELECT kana, nb_reussites, nb_echecs, derniere_revision FROM kana_progression WHERE utilisateur_id = ?');
@@ -248,7 +277,7 @@ final class Depot
         $req->execute([$this->u]);
         $kanji = [];
         foreach ($req as $l) {
-            $kanji[$l['kanji']] = self::formaterKanji($l);
+            $kanji[$l['kanji']] = $this->formaterKanji($l);
         }
 
         return [
@@ -258,6 +287,7 @@ final class Depot
             'mots'        => $this->lireMots(null),
             'kana'        => $kana,
             'kanji'       => (object) $kanji,
+            'serie'       => $this->serieDesJours(),
             // (object) : un tableau vide deviendrait « [] » en JSON, pas « {} ».
             'preferences' => (object) $this->lirePreferences(),
         ];
@@ -410,6 +440,36 @@ final class Depot
         return ['comptes' => Comptes::lister($this->pdo), 'moi' => $this->u];
     }
 
+    /**
+     * Combien de personnes utilisent Nihonjo (BL-041), pour « Gérer les
+     * comptes » : des AGRÉGATS sur tous les comptes, d'où l'administrateur
+     * seul — aucun détail par compte. Rien n'est stocké pour cela, aucun
+     * traceur : un compte est « actif » s'il a au moins une réponse dont la
+     * date (`derniere_revision`, UTC) tombe dans la période, sur les mots, les
+     * kana ou les kanjis ; « nouveau » d'après `utilisateur.cree_le` (UTC).
+     */
+    public function statistiquesComptes(): array
+    {
+        $this->exigerAdmin('voir les chiffres des comptes');
+        $actifs = function (int $jours): int {
+            $req = $this->pdo->prepare(
+                "SELECT COUNT(DISTINCT utilisateur_id) FROM (
+                    SELECT utilisateur_id, derniere_revision FROM progression
+                    UNION ALL SELECT utilisateur_id, derniere_revision FROM kana_progression
+                    UNION ALL SELECT utilisateur_id, derniere_revision FROM kanji_progression
+                 ) WHERE derniere_revision >= datetime('now', :p)"
+            );
+            $req->execute([':p' => "-$jours days"]);
+            return (int) $req->fetchColumn();
+        };
+        return [
+            'comptes'    => (int) $this->pdo->query('SELECT COUNT(*) FROM utilisateur')->fetchColumn(),
+            'actifs_7'   => $actifs(7),
+            'actifs_30'  => $actifs(30),
+            'nouveaux_7' => (int) $this->pdo->query("SELECT COUNT(*) FROM utilisateur WHERE cree_le >= datetime('now', '-7 days')")->fetchColumn(),
+        ];
+    }
+
     public function changerRoleCompte(int $id, string $role): array
     {
         $this->exigerAdmin('changer le rôle d\'un compte');
@@ -472,7 +532,7 @@ final class Depot
     {
         $filtre = $seulement === null ? '' : ' AND m.id = ' . (int) $seulement;
         $req = $this->pdo->prepare(
-            'SELECT m.*, p.statut, p.nb_reussites, p.nb_echecs, p.derniere_revision, p.serie, p.production, p.acquis_le, p.valide_le, p.rafraichissements, p.prochaine_revision
+            'SELECT m.*, p.statut, p.nb_reussites, p.nb_echecs, p.derniere_revision, p.serie, p.production, p.acquis_le, p.valide_le, p.rafraichissements, p.prochaine_revision, p.difficulte
                FROM mot m LEFT JOIN progression p ON p.mot_id = m.id AND p.utilisateur_id = :u
               WHERE ' . self::VISIBLE_MOT . $filtre . ' ORDER BY m.id'
         );
@@ -517,6 +577,8 @@ final class Depot
                 // « context » (et non « contexte ») : le nom du champ dans les
                 // exports v1, que l'import doit continuer à comprendre.
                 'context'     => $l['contexte'],
+                'exemple'     => (string) ($l['exemple'] ?? ''),
+                'exemple_fr'  => (string) ($l['exemple_fr'] ?? ''),
                 'thematiques' => $thematiques[$id] ?? [],
                 'chapitres'   => $chapitres[$id] ?? [],
                 'origine'     => $cours ? 'cours' : 'perso',
@@ -532,6 +594,9 @@ final class Depot
                     'valide_le'          => $l['valide_le'] ?? null,
                     'rafraichissements'  => (int) ($l['rafraichissements'] ?? 0),
                     'prochaine_revision' => $l['prochaine_revision'] ?? null,
+                    'difficulte'         => (int) ($l['difficulte'] ?? 0),
+                    // Le serveur décide ; le navigateur ne compare pas au seuil.
+                    'difficile'          => (int) ($l['difficulte'] ?? 0) >= self::SEUIL_DIFFICILE,
                 ],
             ];
         }
@@ -585,7 +650,7 @@ final class Depot
                 $ligne = $this->exigerMotModifiable($id);
                 $req = $this->pdo->prepare(
                     "UPDATE mot SET fr = :fr, jp_romaji = :romaji, jp_kanji = :kanji, jp_kana = :kana,
-                            contexte = :contexte, modifie_le = datetime('now')
+                            contexte = :contexte, exemple = :exemple, exemple_fr = :exemple_fr, modifie_le = datetime('now')
                       WHERE id = :id"
                 );
                 $req->execute($this->parametresMot($mot) + [':id' => $id]);
@@ -621,7 +686,7 @@ final class Depot
         $this->pdo->prepare('DELETE FROM mot WHERE id = ?')->execute([$id]);
     }
 
-    /** @return array{fr: string[], jp_romaji: string[], jp_kanji: string[], jp_kana: string[], context: string, thematiques: string[], chapitres: string[]} */
+    /** @return array{fr: string[], jp_romaji: string[], jp_kanji: string[], jp_kana: string[], context: string, exemple: string, exemple_fr: string, thematiques: string[], chapitres: string[]} */
     private function validerMot(array $e): array
     {
         $mot = [
@@ -630,6 +695,9 @@ final class Depot
             'jp_kanji'    => self::nettoyerListe($e['jp_kanji'] ?? null),
             'jp_kana'     => self::nettoyerListe($e['jp_kana'] ?? null),
             'context'     => trim((string) ($e['context'] ?? '')),
+            // BL-049 : la phrase d'exemple (japonais) et sa traduction, facultatives.
+            'exemple'     => self::texteCourt($e['exemple'] ?? ''),
+            'exemple_fr'  => self::texteCourt($e['exemple_fr'] ?? ''),
             'thematiques' => self::nettoyerListe($e['thematiques'] ?? null),
             'chapitres'   => self::nettoyerListe($e['chapitres'] ?? null),
         ];
@@ -667,15 +735,27 @@ final class Depot
             ':kanji'    => self::encoderListe($mot['jp_kanji']),
             ':kana'     => self::encoderListe($mot['jp_kana']),
             ':contexte' => $mot['context'],
+            ':exemple'  => $mot['exemple'] ?? '',
+            ':exemple_fr' => $mot['exemple_fr'] ?? '',
         ];
+    }
+
+    /** Un texte libre d'une ligne : chaîne (un tableau ou un objet donne ''), espaces resserrés, 500 caractères au plus. */
+    private static function texteCourt($v): string
+    {
+        if (!is_scalar($v)) {
+            return '';
+        }
+        $t = trim((string) preg_replace('/\s+/u', ' ', (string) $v));
+        return mb_substr($t, 0, 500);
     }
 
     /** @param int|null $proprietaire null = mot du cours */
     private function insererMot(array $mot, ?int $proprietaire): int
     {
         $req = $this->pdo->prepare(
-            'INSERT INTO mot (fr, jp_romaji, jp_kanji, jp_kana, contexte, origine, proprietaire_id)
-             VALUES (:fr, :romaji, :kanji, :kana, :contexte, :origine, :proprietaire)'
+            'INSERT INTO mot (fr, jp_romaji, jp_kanji, jp_kana, contexte, exemple, exemple_fr, origine, proprietaire_id)
+             VALUES (:fr, :romaji, :kanji, :kana, :contexte, :exemple, :exemple_fr, :origine, :proprietaire)'
         );
         $req->execute($this->parametresMot($mot) + [':origine' => $proprietaire === null ? 'cours' : 'perso', ':proprietaire' => $proprietaire]);
         return (int) $this->pdo->lastInsertId();
@@ -747,9 +827,11 @@ final class Depot
         }
         $this->ligneMot($motId);
         $p = $this->ligneProgression($motId);
+        $nouveau = $p['statut'] === 'non acquis'; // un mot découvert aujourd'hui (BL-070)
         $jour = $this->aujourdhui();
+        $difficulte = (int) ($p['difficulte'] ?? 0);
         if (!$reussite) {
-            $champs = self::champsRemisAZero('a revoir');
+            $champs = self::champsRemisAZero('a revoir') + ['difficulte' => $difficulte + 1];
         } elseif ($autreAlphabet) {
             $champs = $p['statut'] === 'acquis' ? [] : ['statut' => 'en cours', 'serie' => 0];
         } elseif ($niveau === 'reconnaissance') {
@@ -757,12 +839,15 @@ final class Depot
         } elseif ($p['statut'] === 'acquis') {
             $aRafraichir = $p['prochaine_revision'] !== null && $p['prochaine_revision'] <= $jour;
             $fois = (int) $p['rafraichissements'] + ($aRafraichir ? 1 : 0);
+            // Un mot qui a tenu jusqu'à son rafraîchissement perd un échec (BL-047).
+            $difficulte = $aRafraichir ? max(0, $difficulte - 1) : $difficulte;
             $champs = [
                 'serie' => (int) $p['serie'] + 1,
                 'production' => ((int) $p['production'] === 1 || $niveau === 'production') ? 1 : 0,
                 'valide_le' => $jour,
                 'rafraichissements' => $fois,
-                'prochaine_revision' => $this->jourPlus(self::delaiRafraichir($fois)),
+                'prochaine_revision' => $this->jourPlus(self::delaiRafraichir($fois, $difficulte)),
+                'difficulte' => $difficulte,
             ];
         } else {
             $serie = (int) $p['serie'] + 1;
@@ -773,11 +858,221 @@ final class Depot
                 'production' => ((int) $p['production'] === 1 || $niveau === 'production') ? 1 : 0,
             ];
             if ($acquis) {
-                $champs += ['acquis_le' => $jour, 'valide_le' => $jour, 'rafraichissements' => 0, 'prochaine_revision' => $this->jourPlus(self::delaiRafraichir(0))];
+                $champs += ['acquis_le' => $jour, 'valide_le' => $jour, 'rafraichissements' => 0, 'prochaine_revision' => $this->jourPlus(self::delaiRafraichir(0, $difficulte))];
             }
         }
         $this->ecrireProgression($motId, $champs, $reussite ? 1 : 0, $reussite ? 0 : 1);
+        $this->compterReponseDuJour($jour, $nouveau);
         return $this->lireMot($motId)['progression'];
+    }
+
+    // ------------------------------------------------------------------
+    // Série de jours et objectif du jour (BL-011)
+    // ------------------------------------------------------------------
+
+    /**
+     * Une réponse de plus aujourd'hui (Paris) pour le compte : créer la ligne
+     * à 0 si elle manque, puis ajouter un. « Mettre à jour, sinon insérer »
+     * échouait sur la clé primaire si deux premières réponses du jour
+     * arrivaient ensemble (relecture BL-011). `$nouveau` : la réponse porte
+     * sur un mot encore « non acquis », un mot de plus découvert (BL-070).
+     */
+    private function compterReponseDuJour(string $jour, bool $nouveau = false): void
+    {
+        $this->pdo->prepare('INSERT OR IGNORE INTO activite_jour (utilisateur_id, jour, nb_reponses) VALUES (?, ?, 0)')->execute([$this->u, $jour]);
+        $this->pdo->prepare('UPDATE activite_jour SET nb_reponses = nb_reponses + 1, nb_nouveaux = nb_nouveaux + ? WHERE utilisateur_id = ? AND jour = ?')
+            ->execute([$nouveau ? 1 : 0, $this->u, $jour]);
+    }
+
+    /** Le plafond de mots nouveaux par jour du compte (préférence `nouveaux_jour`), borné ; défaut 10, 0 permis. */
+    private function nouveauxParJour(): int
+    {
+        $req = $this->pdo->prepare("SELECT valeur FROM preference WHERE utilisateur_id = ? AND cle = 'nouveaux_jour'");
+        $req->execute([$this->u]);
+        $v = $req->fetchColumn();
+        $n = $v === false ? null : json_decode((string) $v, true);
+        if (!is_int($n) && !(is_string($n) && ctype_digit($n))) {
+            return self::NOUVEAUX_JOUR_DEFAUT;
+        }
+        return max(0, min((int) $n, self::NOUVEAUX_JOUR_MAX));
+    }
+
+    /** L'objectif du compte (préférence `objectif_jour`), borné ; défaut 10. */
+    private function objectifDuJour(): int
+    {
+        $req = $this->pdo->prepare("SELECT valeur FROM preference WHERE utilisateur_id = ? AND cle = 'objectif_jour'");
+        $req->execute([$this->u]);
+        $v = $req->fetchColumn();
+        $n = $v === false ? self::OBJECTIF_JOUR_DEFAUT : (int) json_decode((string) $v, true);
+        return $n >= 1 ? min($n, self::OBJECTIF_JOUR_MAX) : self::OBJECTIF_JOUR_DEFAUT;
+    }
+
+    /**
+     * La série de jours du compte, pour l'accueil.
+     *
+     * Un jour « tenu » = au moins `objectif` réponses ce jour-là (heure de
+     * Paris). On remonte le temps depuis hier : chaque jour tenu ajoute un à
+     * la série ; un jour manqué est pardonné s'il est le SEUL de sa semaine
+     * (lundi → dimanche) — le jour de repos —, sinon la série s'arrête là.
+     * Aujourd'hui compte s'il est tenu, et ne casse rien sinon (la journée
+     * n'est pas finie). L'objectif est celui du moment : le changer recalcule
+     * aussi les jours passés (rien d'autre n'est stocké que les compteurs).
+     *
+     * @return array{jours: int, aujourdhui: int, objectif: int, repos_pris: bool, nouveaux: int, nouveaux_max: int}
+     *   repos_pris : le jour de repos de la semaine en cours est déjà pris ;
+     *   nouveaux : mots découverts aujourd'hui ; nouveaux_max : le plafond
+     *   (préférence `nouveaux_jour`, BL-070) que le tirage respecte.
+     */
+    public function serieDesJours(): array
+    {
+        $objectif = $this->objectifDuJour();
+        $jour = $this->aujourdhui();
+        $req = $this->pdo->prepare('SELECT jour, nb_reponses FROM activite_jour WHERE utilisateur_id = ? AND nb_reponses >= ?');
+        $req->execute([$this->u, $objectif]);
+        $tenus = [];
+        foreach ($req as $l) {
+            $tenus[$l['jour']] = true;
+        }
+        $req = $this->pdo->prepare('SELECT nb_reponses, nb_nouveaux FROM activite_jour WHERE utilisateur_id = ? AND jour = ?');
+        $req->execute([$this->u, $jour]);
+        $ligne = $req->fetch() ?: ['nb_reponses' => 0, 'nb_nouveaux' => 0];
+        $aujourdhui = (int) $ligne['nb_reponses'];
+
+        $serie = isset($tenus[$jour]) ? 1 : 0;
+        $semaineEnCours = (new DateTimeImmutable($jour))->format('o-W');
+        $reposPris = false;
+        $reposParSemaine = [];
+        $reposEnAttente = null; // un repos n'est dans la série que si un jour tenu le précède
+        $plusAncien = $tenus ? min(array_keys($tenus)) : $jour;
+        $d = (new DateTimeImmutable($jour))->modify('-1 day');
+        while ($d->format('Y-m-d') >= $plusAncien) {
+            $cle = $d->format('Y-m-d');
+            if (isset($tenus[$cle])) {
+                $serie++;
+                if ($reposEnAttente === $semaineEnCours) {
+                    $reposPris = true;
+                }
+                $reposEnAttente = null;
+            } else {
+                $semaine = $d->format('o-W'); // semaine ISO : du lundi au dimanche
+                if (isset($reposParSemaine[$semaine])) {
+                    break;
+                }
+                $reposParSemaine[$semaine] = true;
+                $reposEnAttente = $semaine;
+            }
+            $d = $d->modify('-1 day');
+        }
+        return ['jours' => $serie, 'aujourdhui' => $aujourdhui, 'objectif' => $objectif, 'repos_pris' => $reposPris,
+            'nouveaux' => (int) $ligne['nb_nouveaux'], 'nouveaux_max' => $this->nouveauxParJour()];
+    }
+
+    /**
+     * « Mon année » (BL-072) : le bilan d'une année civile et le calendrier
+     * d'activité du compte, calculés ici à chaque appel (rien n'est stocké).
+     *
+     * L'année du bilan est l'année en cours (Paris), sauf en janvier : c'est
+     * alors celle qui vient de finir — le bilan se partage fin décembre et
+     * reste visible le mois suivant. Le calendrier (`jours`) couvre au moins
+     * les douze derniers mois ET toute l'année du bilan : du plus ancien de
+     * « 1er janvier du bilan » et « aujourd'hui − 370 jours » jusqu'à aujourd'hui.
+     *
+     * Ce que compte le bilan :
+     * - `jours_actifs`, `reponses`, `decouverts` : `activite_jour` de l'année
+     *   (réponses sur des mots ; ni kana ni kanjis, comme la série) ;
+     * - `mots_acquis` : mots dont `acquis_le` tombe dans l'année (un mot
+     *   oublié puis réacquis compte à sa dernière acquisition) ;
+     * - `plus_longue_serie` : le plus de jours DE SUITE avec au moins une
+     *   réponse dans l'année. Plus simple que la série de l'accueil (ni
+     *   objectif ni jour de repos) : un bilan se lit sans règle à expliquer ;
+     * - `chapitre` : le chapitre (hors « Mes mots », qui les contient tous)
+     *   dont les mots révisés dans l'année totalisent le plus de réponses.
+     *   Les compteurs de `progression` sont cumulés depuis toujours : c'est
+     *   « les mots travaillés cette année, et combien en tout » ;
+     * - `kanji` : le kanji revu dans l'année qui a le plus d'échecs (même
+     *   réserve : échecs cumulés).
+     * `derniere_revision` est en UTC : un mot révisé le 31/12 à 23 h 30 à
+     * Paris compte pour l'année suivante. Sans conséquence pour un bilan.
+     *
+     * @return array{annee: int, du: string, au: string, jours: array<string, int>, bilan: array}
+     */
+    public function monAnnee(): array
+    {
+        $aujourdhui = $this->aujourdhui();
+        $auj = new DateTimeImmutable($aujourdhui);
+        $annee = (int) $auj->format('Y') - ($auj->format('m') === '01' ? 1 : 0);
+        $debutAnnee = sprintf('%04d-01-01', $annee);
+        $finAnnee = sprintf('%04d-12-31', $annee);
+        $du = min($debutAnnee, $auj->modify('-370 days')->format('Y-m-d'));
+
+        $req = $this->pdo->prepare('SELECT jour, nb_reponses, nb_nouveaux FROM activite_jour
+                                     WHERE utilisateur_id = ? AND jour >= ? AND jour <= ? AND nb_reponses > 0 ORDER BY jour');
+        $req->execute([$this->u, $du, $aujourdhui]);
+        $jours = [];
+        $joursActifs = 0;
+        $reponses = 0;
+        $decouverts = 0;
+        $plusLongue = 0;
+        $courante = 0;
+        $precedent = null;
+        foreach ($req as $l) {
+            $jour = (string) $l['jour'];
+            $jours[$jour] = (int) $l['nb_reponses'];
+            if ($jour < $debutAnnee || $jour > $finAnnee) {
+                continue;
+            }
+            $joursActifs++;
+            $reponses += (int) $l['nb_reponses'];
+            $decouverts += (int) $l['nb_nouveaux'];
+            $veille = (new DateTimeImmutable($jour))->modify('-1 day')->format('Y-m-d');
+            $courante = $precedent === $veille ? $courante + 1 : 1;
+            $plusLongue = max($plusLongue, $courante);
+            $precedent = $jour;
+        }
+
+        $req = $this->pdo->prepare("SELECT COUNT(*) FROM progression WHERE utilisateur_id = ? AND statut = 'acquis' AND acquis_le >= ? AND acquis_le <= ?");
+        $req->execute([$this->u, $debutAnnee, $finAnnee]);
+        $acquis = (int) $req->fetchColumn();
+
+        $req = $this->pdo->prepare(
+            'SELECT c.id, SUM(p.nb_reussites + p.nb_echecs) AS n
+               FROM progression p
+               JOIN mot m ON m.id = p.mot_id
+               JOIN mot_chapitre mc ON mc.mot_id = m.id
+               JOIN chapitre c ON c.id = mc.chapitre_id
+              WHERE p.utilisateur_id = :u AND ' . self::VISIBLE_MOT . ' AND ' . self::VISIBLE_CHAPITRE . '
+                AND NOT (c.nom = :mes AND c.proprietaire_id IS NOT NULL)
+                AND substr(p.derniere_revision, 1, 4) = :a
+              GROUP BY c.id
+              ORDER BY n DESC, c.ordre, c.nom
+              LIMIT 1'
+        );
+        $req->execute([':u' => $this->u, ':mes' => self::CHAPITRE_PAR_DEFAUT, ':a' => (string) $annee]);
+        $c = $req->fetch();
+        $chapitre = $c && (int) $c['n'] > 0 ? ['id' => (string) $c['id'], 'reponses' => (int) $c['n']] : null;
+
+        $req = $this->pdo->prepare('SELECT kanji, nb_echecs FROM kanji_progression
+                                     WHERE utilisateur_id = ? AND nb_echecs > 0 AND substr(derniere_revision, 1, 4) = ?
+                                     ORDER BY nb_echecs DESC, kanji LIMIT 1');
+        $req->execute([$this->u, (string) $annee]);
+        $k = $req->fetch();
+        $kanji = $k ? ['kanji' => (string) $k['kanji'], 'echecs' => (int) $k['nb_echecs']] : null;
+
+        return [
+            'annee' => $annee,
+            'du'    => $du,
+            'au'    => $aujourdhui,
+            'jours' => $jours,
+            'bilan' => [
+                'jours_actifs'      => $joursActifs,
+                'reponses'          => $reponses,
+                'decouverts'        => $decouverts,
+                'mots_acquis'       => $acquis,
+                'plus_longue_serie' => $plusLongue,
+                'chapitre'          => $chapitre,
+                'kanji'             => $kanji,
+            ],
+        ];
     }
 
     /** Changement manuel de l'état (depuis la liste). Les compteurs ne bougent pas. */
@@ -810,7 +1105,7 @@ final class Depot
                 'serie' => max(self::SERIE_POUR_ACQUIS, (int) $p['serie']),
                 'acquis_le' => $p['statut'] === 'acquis' && $p['acquis_le'] ? $p['acquis_le'] : $jour,
                 'valide_le' => $jour,
-                'prochaine_revision' => $this->jourPlus(self::delaiRafraichir((int) $p['rafraichissements'])),
+                'prochaine_revision' => $this->jourPlus(self::delaiRafraichir((int) $p['rafraichissements'], (int) ($p['difficulte'] ?? 0))),
             ];
         }
         if ($statut === 'en cours') {
@@ -895,10 +1190,15 @@ final class Depot
         return (new DateTimeImmutable($this->aujourdhui()))->modify("+$jours days")->format('Y-m-d');
     }
 
-    /** Jours entre la validation d'un acquis et son passage « à rafraîchir », selon ses rafraîchissements réussis. */
-    private static function delaiRafraichir(int $fois): int
+    /**
+     * Jours entre la validation d'un acquis et son passage « à rafraîchir »,
+     * selon ses rafraîchissements réussis — plus courts pour un mot difficile
+     * (`$difficulte` ≥ SEUIL_DIFFICILE, BL-047).
+     */
+    private static function delaiRafraichir(int $fois, int $difficulte = 0): int
     {
-        return self::DELAIS_RAFRAICHIR[min(max($fois, 0), count(self::DELAIS_RAFRAICHIR) - 1)];
+        $delais = $difficulte >= self::SEUIL_DIFFICILE ? self::DELAIS_DIFFICILE : self::DELAIS_RAFRAICHIR;
+        return $delais[min(max($fois, 0), count($delais) - 1)];
     }
 
     /** La ligne de progression du compte pour ce mot, ou ses valeurs par défaut. */
@@ -907,7 +1207,7 @@ final class Depot
         $req = $this->pdo->prepare('SELECT ' . implode(', ', self::CHAMPS_PALIERS) . ' FROM progression WHERE utilisateur_id = ? AND mot_id = ?');
         $req->execute([$this->u, $motId]);
         $l = $req->fetch();
-        return $l ?: self::champsRemisAZero('non acquis');
+        return $l ?: self::champsRemisAZero('non acquis') + ['difficulte' => 0];
     }
 
     /**
@@ -949,7 +1249,8 @@ final class Depot
     }
 
     /**
-     * Les paliers d'une ligne de sauvegarde, dans l'ordre de CHAMPS_RESTAURES.
+     * Les paliers d'une ligne de sauvegarde, dans l'ordre des colonnes de
+     * l'INSERT de `restaurer`, la difficulté (v10) en dernier.
      * Une sauvegarde v6 les porte ; plus ancienne, on applique la règle des
      * migrations : un acquis le reste, acquis et validé à sa dernière
      * révision, « à rafraîchir » 7 jours après.
@@ -957,6 +1258,24 @@ final class Depot
      * @return array<int, mixed>
      */
     private static function paliersRestaures(array $p): array
+    {
+        return array_merge(self::paliersRestauresSansDifficulte($p), [self::difficulteRestauree($p)]);
+    }
+
+    /**
+     * La difficulté d'une ligne de sauvegarde (BL-047) : telle quelle depuis le
+     * schéma v10 ; avant, la règle de la migration 10 (les échecs, bornés au seuil).
+     */
+    private static function difficulteRestauree(array $p): int
+    {
+        if (array_key_exists('difficulte', $p)) {
+            return max(0, (int) $p['difficulte']);
+        }
+        return min(max(0, (int) ($p['nb_echecs'] ?? 0)), self::SEUIL_DIFFICILE);
+    }
+
+    /** @return array<int, mixed> */
+    private static function paliersRestauresSansDifficulte(array $p): array
     {
         if (array_key_exists('serie', $p)) {
             return [(int) $p['serie'], (int) !empty($p['production']), $p['acquis_le'] ?? null, $p['valide_le'] ?? null, (int) ($p['rafraichissements'] ?? 0), $p['prochaine_revision'] ?? null];
@@ -1005,7 +1324,12 @@ final class Depot
      *    cours », ne compte pas dans les séries ;
      *  - réussite en `sens` (taper le sens) ou `lecture` (taper une lecture
      *    en kana) → série de la facette + 1 ; « acquis » quand les DEUX
-     *    séries atteignent SERIE_POUR_ACQUIS.
+     *    séries atteignent SERIE_POUR_ACQUIS ;
+     *  - « à rafraîchir » (BL-058, schéma v12, comme les mots) : un acquis
+     *    revient à sa `prochaine_revision` (7 jours, puis 15, 30, 60, 120 :
+     *    DELAIS_RAFRAICHIR) ; un sens ou une lecture retrouvés l'éloignent
+     *    (un rafraîchissement de plus s'il était dû), un échec le fait
+     *    retomber « a revoir » et tout recommence. Le choix n'y touche pas.
      */
     public function enregistrerKanji(string $kanji, string $exercice, bool $reussite): array
     {
@@ -1018,44 +1342,87 @@ final class Depot
         }
         $req = $this->pdo->prepare('SELECT * FROM kanji_progression WHERE utilisateur_id = ? AND kanji = ?');
         $req->execute([$this->u, $kanji]);
-        $p = $req->fetch() ?: ['statut' => 'non acquis', 'serie_sens' => 0, 'serie_lecture' => 0, 'acquis_le' => null];
+        $p = $req->fetch() ?: ['statut' => 'non acquis', 'serie_sens' => 0, 'serie_lecture' => 0, 'acquis_le' => null, 'rafraichissements' => 0, 'prochaine_revision' => null];
         $sens = (int) $p['serie_sens'];
         $lecture = (int) $p['serie_lecture'];
         $statut = $p['statut'];
         $acquisLe = $p['acquis_le'];
+        $fois = (int) ($p['rafraichissements'] ?? 0);
+        $prochaine = $p['prochaine_revision'] ?? null;
+        $jour = $this->aujourdhui();
         if (!$reussite) {
             if ($exercice === 'sens') $sens = 0;
             if ($exercice === 'lecture') $lecture = 0;
             if ($exercice === 'choix') $sens = 0; // reconnaître le sens raté : le sens n'est pas su
             $statut = 'a revoir';
             $acquisLe = null;
+            $fois = 0;
+            $prochaine = null;
         } elseif ($exercice === 'choix') {
             if ($statut !== 'acquis') $statut = 'en cours';
         } else {
             if ($exercice === 'sens') $sens++;
             else $lecture++;
-            if ($sens >= self::SERIE_POUR_ACQUIS && $lecture >= self::SERIE_POUR_ACQUIS) {
-                if ($statut !== 'acquis') $acquisLe = $this->aujourdhui();
+            if ($statut === 'acquis') {
+                // Déjà acquis, retrouvé (sens ou lecture) : il s'éloigne ; s'il
+                // était « à rafraîchir », un rafraîchissement de plus (BL-058).
+                if ($prochaine !== null && $prochaine <= $jour) $fois++;
+                $prochaine = $this->jourPlus(self::delaiRafraichir($fois));
+            } elseif ($sens >= self::SERIE_POUR_ACQUIS && $lecture >= self::SERIE_POUR_ACQUIS) {
+                $acquisLe = $jour;
                 $statut = 'acquis';
-            } elseif ($statut !== 'acquis') {
+                $fois = 0;
+                $prochaine = $this->jourPlus(self::delaiRafraichir(0));
+            } else {
                 $statut = 'en cours';
             }
         }
         $this->pdo->prepare('DELETE FROM kanji_progression WHERE utilisateur_id = ? AND kanji = ?')->execute([$this->u, $kanji]);
-        $this->pdo->prepare("INSERT INTO kanji_progression (utilisateur_id, kanji, statut, serie_sens, serie_lecture, nb_reussites, nb_echecs, acquis_le, derniere_revision)
-                             VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))")
-            ->execute([$this->u, $kanji, $statut, $sens, $lecture, (int) ($p['nb_reussites'] ?? 0) + ($reussite ? 1 : 0), (int) ($p['nb_echecs'] ?? 0) + ($reussite ? 0 : 1), $acquisLe]);
+        $this->pdo->prepare("INSERT INTO kanji_progression (utilisateur_id, kanji, statut, serie_sens, serie_lecture, nb_reussites, nb_echecs, acquis_le, derniere_revision, rafraichissements, prochaine_revision)
+                             VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), ?, ?)")
+            ->execute([$this->u, $kanji, $statut, $sens, $lecture, (int) ($p['nb_reussites'] ?? 0) + ($reussite ? 1 : 0), (int) ($p['nb_echecs'] ?? 0) + ($reussite ? 0 : 1), $acquisLe, $fois, $prochaine]);
         $req->execute([$this->u, $kanji]);
-        return ['kanji' => $kanji] + self::formaterKanji($req->fetch());
+        return ['kanji' => $kanji] + $this->formaterKanji($req->fetch());
     }
 
-    private static function formaterKanji(array $l): array
+    /**
+     * Une ligne de kanji_progression pour le navigateur. « a rafraichir »
+     * (BL-058) est calculé comme pour les mots : un acquis dont
+     * `prochaine_revision` est arrivée ; jamais écrit dans `statut`.
+     */
+    private function formaterKanji(array $l): array
     {
+        $statut = $l['statut'];
+        $prochaine = $l['prochaine_revision'] ?? null;
+        if ($statut === 'acquis' && $prochaine !== null && $prochaine <= $this->aujourdhui()) {
+            $statut = self::ETAT_A_RAFRAICHIR;
+        }
         return [
-            'statut' => $l['statut'], 'serie_sens' => (int) $l['serie_sens'], 'serie_lecture' => (int) $l['serie_lecture'],
+            'statut' => $statut, 'serie_sens' => (int) $l['serie_sens'], 'serie_lecture' => (int) $l['serie_lecture'],
             'nb_reussites' => (int) $l['nb_reussites'], 'nb_echecs' => (int) $l['nb_echecs'],
             'acquis_le' => $l['acquis_le'], 'derniere_revision' => $l['derniere_revision'],
+            'rafraichissements' => (int) ($l['rafraichissements'] ?? 0), 'prochaine_revision' => $prochaine,
         ];
+    }
+
+    /**
+     * [rafraichissements, prochaine_revision] d'un kanji restauré. Une
+     * sauvegarde d'avant le schéma v12 ne les a pas : un acquis revient alors
+     * 7 jours après sa dernière révision (comme à la migration v12).
+     */
+    private function retourKanjiRestaure(array $k): array
+    {
+        if (($k['statut'] ?? '') !== 'acquis') {
+            return [0, null];
+        }
+        $prochaine = $k['prochaine_revision'] ?? null;
+        if (!is_string($prochaine) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $prochaine)) {
+            $depart = substr((string) ($k['derniere_revision'] ?? $k['acquis_le'] ?? ''), 0, 10);
+            $prochaine = preg_match('/^\d{4}-\d{2}-\d{2}$/', $depart)
+                ? (new DateTimeImmutable($depart))->modify('+' . self::delaiRafraichir(0) . ' days')->format('Y-m-d')
+                : $this->jourPlus(self::delaiRafraichir(0));
+        }
+        return [(int) ($k['rafraichissements'] ?? 0), $prochaine];
     }
 
     // ------------------------------------------------------------------
@@ -1091,19 +1458,38 @@ final class Depot
         return $l !== null && $l['proprietaire_id'] === null;
     }
 
-    /** Clé du chapitre visible portant ce nom (le sien d'abord, puis celui du cours), ou null. */
+    /**
+     * Clé du chapitre visible portant ce nom, SANS TENIR COMPTE DE LA CASSE
+     * (« Animaux » trouve « animaux », « Été » trouve « été » : BL-059), ou
+     * null. Le sien d'abord, puis celui du cours ; à rang égal, le nom exact
+     * d'abord (des doublons de casse d'avant BL-059 peuvent exister).
+     * ⚠️ La comparaison se fait en PHP (`mb_strtolower`) : `LOWER` de SQLite
+     * ne connaît que l'ASCII.
+     */
     private function cleParNom(string $nom, ?bool $duCours = null): ?string
     {
-        $sql = 'SELECT c.id, c.proprietaire_id FROM chapitre c WHERE c.nom = :nom AND ' . self::VISIBLE_CHAPITRE;
+        $sql = 'SELECT c.id, c.nom, c.proprietaire_id FROM chapitre c WHERE ' . self::VISIBLE_CHAPITRE;
         if ($duCours === true) {
             $sql .= ' AND c.proprietaire_id IS NULL';
         } elseif ($duCours === false) {
             $sql .= ' AND c.proprietaire_id IS NOT NULL';
         }
         $req = $this->pdo->prepare($sql . ' ORDER BY c.proprietaire_id IS NULL');
-        $req->execute([':nom' => $nom, ':u' => $this->u]);
-        $id = $req->fetchColumn();
-        return $id === false ? null : (string) $id;
+        $req->execute([':u' => $this->u]);
+        $cherche = mb_strtolower($nom, 'UTF-8');
+        $trouve = null;
+        $rangTrouve = null;
+        foreach ($req as $l) {
+            if (mb_strtolower((string) $l['nom'], 'UTF-8') !== $cherche) {
+                continue;
+            }
+            $rang = ($l['proprietaire_id'] === null ? 2 : 0) + ($l['nom'] === $nom ? 0 : 1);
+            if ($rangTrouve === null || $rang < $rangTrouve) {
+                $trouve = (string) $l['id'];
+                $rangTrouve = $rang;
+            }
+        }
+        return $trouve;
     }
 
     /**
@@ -1224,7 +1610,9 @@ final class Depot
                     if ($this->estMesMots($chap)) {
                         throw new ErreurApi('« Mes mots » contient tous vos mots : il ne se renomme pas.');
                     }
-                    if ($this->cleParNom($nom) !== null || self::estNomReserve($nom)) {
+                    $existant = $this->cleParNom($nom);
+                    // Lui-même trouvé : on ne change que la casse de son nom (BL-059).
+                    if (($existant !== null && $existant !== $cle) || self::estNomReserve($nom)) {
                         throw new ErreurApi('Le chapitre « ' . str_replace('_', ' ', $nom) . ' » existe déjà.', 409);
                     }
                     $cible = $chap['proprietaire_id'] === null ? $nom : $nom . '@' . $chap['proprietaire_id'];
@@ -1398,6 +1786,618 @@ final class Depot
     }
 
     // ------------------------------------------------------------------
+    // Bibliothèque de chapitres partagés (BL-013, schéma v9)
+    // ------------------------------------------------------------------
+    //
+    // ⚠️ La SEULE porte par laquelle un compte lit les mots d'un autre : un
+    // chapitre que son auteur a publié (table `publication`). Les requêtes
+    // ci-dessous ne filtrent donc pas par `:u` mais par l'AUTEUR de la
+    // publication (`m.proprietaire_id IS NULL OR m.proprietaire_id = auteur`),
+    // et ne renvoient que des mots — jamais une progression, ni l'adresse de
+    // l'auteur (seulement son pseudo). La copie crée des mots DU COMPTE :
+    // ensuite, chacun les siens (règle 9 de CLAUDE.md).
+
+    public const LONGUEUR_PUBLICATION = 60;
+    private const APERCU_PUBLICATION = 8;
+
+    /** Nom du manuel ou leçon : une ligne, sans balise, bornée. */
+    private static function texteDePublication($valeur, string $quoi): string
+    {
+        $texte = trim((string) preg_replace('/\s+/u', ' ', (string) $valeur));
+        if (preg_match('/[\x00-\x1F\x7F<>]/u', $texte)) {
+            throw new ErreurApi("Le champ « $quoi » contient des caractères non admis.");
+        }
+        if (mb_strlen($texte) > self::LONGUEUR_PUBLICATION) {
+            throw new ErreurApi("Le champ « $quoi » fait " . self::LONGUEUR_PUBLICATION . ' caractères au plus.');
+        }
+        return $texte;
+    }
+
+    /** Une publication par son id (avec son chapitre), ou 404. */
+    private function lignePublication(int $id): array
+    {
+        $req = $this->pdo->prepare(
+            'SELECT p.*, c.nom, cat.nom AS categorie FROM publication p
+               JOIN chapitre c ON c.id = p.chapitre_id JOIN categorie cat ON cat.id = c.categorie_id
+              WHERE p.id = ?'
+        );
+        $req->execute([$id]);
+        $l = $req->fetch();
+        if (!$l) {
+            throw new ErreurApi('Cette publication n’existe pas (ou plus).', 404);
+        }
+        return $l;
+    }
+
+    /** Les mots d'un chapitre publié, tels que son AUTEUR les voit (ses mots et ceux du cours), dans l'ordre du chapitre. */
+    private function motsPublies(string $cle, int $auteur, ?int $limite = null): array
+    {
+        $req = $this->pdo->prepare(
+            'SELECT m.id, m.fr, m.jp_romaji, m.jp_kanji, m.jp_kana, m.contexte, m.exemple, m.exemple_fr, m.proprietaire_id
+               FROM mot_chapitre mc JOIN mot m ON m.id = mc.mot_id
+              WHERE mc.chapitre_id = ? AND (m.proprietaire_id IS NULL OR m.proprietaire_id = ?)
+              ORDER BY mc.rowid' . ($limite === null ? '' : ' LIMIT ' . (int) $limite)
+        );
+        $req->execute([$cle, $auteur]);
+        return $req->fetchAll();
+    }
+
+    private function nbMotsPublies(string $cle, int $auteur): int
+    {
+        $req = $this->pdo->prepare(
+            'SELECT COUNT(*) FROM mot_chapitre mc JOIN mot m ON m.id = mc.mot_id
+              WHERE mc.chapitre_id = ? AND (m.proprietaire_id IS NULL OR m.proprietaire_id = ?)'
+        );
+        $req->execute([$cle, $auteur]);
+        return (int) $req->fetchColumn();
+    }
+
+    /**
+     * Publie un chapitre DU COMPTE (ni « Mes mots », ni un chapitre du cours,
+     * déjà commun ; pas vide). Déjà publié : met à jour le manuel et la leçon.
+     */
+    public function publierChapitre(string $cle, $manuel, $lecon): array
+    {
+        $chap = $this->ligneChapitre($cle);
+        if ($chap === null) {
+            throw new ErreurApi("Ce chapitre n'existe pas (ou plus).", 404);
+        }
+        if ($chap['proprietaire_id'] === null) {
+            throw new ErreurApi('Les chapitres du cours sont déjà communs à tous les comptes.');
+        }
+        if ($this->estMesMots($chap)) {
+            throw new ErreurApi('« Mes mots » ne se publie pas : créez un chapitre avec les mots à partager.');
+        }
+        if ($this->nbMotsPublies($cle, $this->u) === 0) {
+            throw new ErreurApi('Ce chapitre est vide : ajoutez-y des mots avant de le publier.');
+        }
+        $manuel = self::texteDePublication($manuel, 'manuel');
+        $lecon = self::texteDePublication($lecon, 'leçon');
+        $req = $this->pdo->prepare('SELECT id FROM publication WHERE chapitre_id = ?');
+        $req->execute([$cle]);
+        $id = $req->fetchColumn();
+        if ($id === false) {
+            $this->pdo->prepare('INSERT INTO publication (chapitre_id, auteur_id, manuel, lecon) VALUES (?, ?, ?, ?)')
+                ->execute([$cle, $this->u, $manuel, $lecon]);
+            $id = $this->pdo->lastInsertId();
+        } else {
+            $this->pdo->prepare('UPDATE publication SET manuel = ?, lecon = ? WHERE id = ?')->execute([$manuel, $lecon, (int) $id]);
+        }
+        return ['id' => (int) $id, 'chapitre' => $cle, 'manuel' => $manuel, 'lecon' => $lecon];
+    }
+
+    /** « Chapitres d'autres apprenants » : toutes les publications, les plus récentes d'abord. */
+    public function listerPublications(): array
+    {
+        $lignes = $this->pdo->query(
+            'SELECT p.id, p.chapitre_id, p.auteur_id, p.manuel, p.lecon, p.nb_copies, p.publie_le, c.nom, cat.nom AS categorie, u.pseudo
+               FROM publication p
+               JOIN chapitre c ON c.id = p.chapitre_id
+               JOIN categorie cat ON cat.id = c.categorie_id
+               JOIN utilisateur u ON u.id = p.auteur_id
+              ORDER BY p.publie_le DESC, p.id DESC'
+        )->fetchAll();
+        $publications = [];
+        foreach ($lignes as $l) {
+            $auteur = (int) $l['auteur_id'];
+            $apercu = array_map(function ($m) {
+                $kanji = self::decoderListe($m['jp_kanji']);
+                $kana = self::decoderListe($m['jp_kana']);
+                return ['fr' => self::decoderListe($m['fr'])[0] ?? '', 'jp' => $kanji[0] ?? ($kana[0] ?? '')];
+            }, $this->motsPublies($l['chapitre_id'], $auteur, self::APERCU_PUBLICATION));
+            $publications[] = [
+                'id'        => (int) $l['id'],
+                'nom'       => $l['nom'],
+                'categorie' => $l['categorie'],
+                'manuel'    => $l['manuel'],
+                'lecon'     => $l['lecon'],
+                // Le pseudo seulement : le nom chez Google ou Discord est souvent le vrai nom.
+                'auteur'    => ($l['pseudo'] !== null && trim($l['pseudo']) !== '') ? $l['pseudo'] : null,
+                'nb_mots'   => $this->nbMotsPublies($l['chapitre_id'], $auteur),
+                'nb_copies' => (int) $l['nb_copies'],
+                'publie_le' => $l['publie_le'],
+                'apercu'    => $apercu,
+                'mienne'    => $auteur === $this->u,
+                'retirable' => $auteur === $this->u || $this->estAdmin(),
+            ];
+        }
+        return ['publications' => $publications];
+    }
+
+    /** Retire une publication (le chapitre reste) : son auteur, ou un administrateur. */
+    public function retirerPublication(int $id): array
+    {
+        $p = $this->lignePublication($id);
+        if ((int) $p['auteur_id'] !== $this->u && !$this->estAdmin()) {
+            throw new ErreurApi('Seuls son auteur et un administrateur retirent une publication.', 403);
+        }
+        $this->pdo->prepare('DELETE FROM publication WHERE id = ?')->execute([$id]);
+        return ['id' => $id, 'retiree' => true];
+    }
+
+    /**
+     * Copie un chapitre publié dans le compte : un NOUVEAU chapitre du compte
+     * (même nom, suivi de « _2 », « _3 »… s'il est pris ; même catégorie).
+     * Les mots du cours y sont rangés tels quels ; ceux de l'auteur sont
+     * RECRÉÉS dans le compte (avec leurs thèmes), sauf s'il en a déjà un
+     * identique (même signature qu'à l'import), qui est alors repris. Tous
+     * vont aussi dans « Mes mots ». Rien de la progression de l'auteur.
+     */
+    public function copierPublication(int $id): array
+    {
+        $p = $this->lignePublication($id);
+        $auteur = (int) $p['auteur_id'];
+        if ($auteur === $this->u) {
+            throw new ErreurApi('C’est votre chapitre : il est déjà dans votre compte.', 409);
+        }
+        $source = $this->motsPublies($p['chapitre_id'], $auteur);
+        if (count($source) > self::MAX_LOT) {
+            throw new ErreurApi('Ce chapitre est trop grand pour être copié (' . self::MAX_LOT . ' mots au plus).');
+        }
+        $this->assurerMesMots();
+        $this->pdo->beginTransaction();
+        try {
+            $r = $this->copierChapitre($source, $p['nom'], $p['categorie']);
+            $this->pdo->prepare('UPDATE publication SET nb_copies = nb_copies + 1 WHERE id = ?')->execute([$id]);
+            $this->pdo->commit();
+        } catch (Throwable $e) {
+            $this->pdo->rollBack();
+            throw $e;
+        }
+        return $r;
+    }
+
+    /**
+     * Le cœur de la copie (bibliothèque, groupes) : un NOUVEAU chapitre du
+     * compte (nom suivi de « _2 », « _3 »… s'il est pris), où les mots du
+     * cours sont rangés tels quels et ceux de l'auteur RECRÉÉS (ou repris si
+     * le compte en a un identique). À appeler DANS une transaction, après
+     * `assurerMesMots`. `$source` : lignes de `motsPublies`.
+     * @return array{id: string, nb_mots: int, crees: int, repris: int}
+     */
+    private function copierChapitre(array $source, string $nomSource, string $categorie): array
+    {
+        $r = ['id' => null, 'nb_mots' => 0, 'crees' => 0, 'repris' => 0];
+        $nom = $nomSource;
+        for ($n = 2; $this->cleParNom($nom) !== null || self::estNomReserve($nom); $n++) {
+            $nom = $nomSource . '_' . $n;
+        }
+        $cle = $this->insererChapitre($nom, $categorie, $this->u);
+        $r['id'] = $cle;
+
+        $signatures = [];
+        $req = $this->pdo->prepare('SELECT m.id, m.fr, m.jp_kana, m.jp_kanji, m.proprietaire_id FROM mot m WHERE ' . self::VISIBLE_MOT);
+        $req->execute([':u' => $this->u]);
+        foreach ($req as $l) {
+            $signatures[$this->signature(self::decoderListe($l['fr']), self::decoderListe($l['jp_kana']), self::decoderListe($l['jp_kanji']))]
+                = ['id' => (int) $l['id'], 'cours' => $l['proprietaire_id'] === null];
+        }
+        $themesDe = $this->pdo->prepare('SELECT thematique FROM mot_thematique WHERE mot_id = ? ORDER BY rowid');
+        $liaison = $this->pdo->prepare('INSERT OR IGNORE INTO mot_chapitre (mot_id, chapitre_id) VALUES (?, ?)');
+        foreach ($source as $m) {
+            if ($m['proprietaire_id'] === null) {
+                $motId = (int) $m['id'];
+            } else {
+                $mot = [
+                    'fr' => self::decoderListe($m['fr']), 'jp_romaji' => self::decoderListe($m['jp_romaji']),
+                    'jp_kanji' => self::decoderListe($m['jp_kanji']), 'jp_kana' => self::decoderListe($m['jp_kana']),
+                    'context' => (string) $m['contexte'],
+                    'exemple' => (string) $m['exemple'], 'exemple_fr' => (string) $m['exemple_fr'],
+                ];
+                $sig = $this->signature($mot['fr'], $mot['jp_kana'], $mot['jp_kanji']);
+                $duCours = false;
+                if (isset($signatures[$sig])) {
+                    $motId = $signatures[$sig]['id'];
+                    $duCours = $signatures[$sig]['cours'];
+                    $r['repris']++;
+                } else {
+                    $motId = $this->insererMot($mot, $this->u);
+                    $signatures[$sig] = ['id' => $motId, 'cours' => false];
+                    $themesDe->execute([(int) $m['id']]);
+                    $themes = $themesDe->fetchAll(PDO::FETCH_COLUMN);
+                    $this->lierThemes($motId, $themes ?: [self::THEMATIQUE_PAR_DEFAUT]);
+                    $r['crees']++;
+                }
+                if (!$duCours) {
+                    $this->lierMesMots($motId);
+                }
+            }
+            $liaison->execute([$motId, $cle]);
+            $r['nb_mots'] += $liaison->rowCount();
+        }
+        return $r;
+    }
+
+    // ------------------------------------------------------------------
+    // Groupes : un professeur, une association (BL-017, schéma v11)
+    // ------------------------------------------------------------------
+    //
+    // Le responsable crée un groupe (un code), y range des chapitres (les
+    // siens ou ceux du cours, pas « Mes mots »). Un compte qui entre le code
+    // devient membre et REÇOIT une copie de chaque chapitre du groupe
+    // (`synchroniserGroupes`, au chargement et en rejoignant) : comme pour la
+    // bibliothèque, une copie, jamais un lien — ensuite ce sont SES mots.
+    //
+    // ⚠️ Deux exceptions au filtre par compte (règle 9), voulues et bornées :
+    //   - la copie lit les mots du chapitre source tels que les voit le
+    //     RESPONSABLE (`motsPublies`), seulement pour un membre du groupe ;
+    //   - le bilan du responsable lit la progression des membres, mais ne
+    //     renvoie que des SOMMES par chapitre : ni nom, ni adresse, ni ligne
+    //     par membre (« sans détail nominatif dans un premier temps »).
+
+    public const MAX_GROUPES = 20;
+    private const ALPHABET_CODE = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // ni 0/O ni 1/I : se dicte en classe
+    private const LONGUEUR_CODE = 8;
+
+    /** Un code tel que l'élève le tape (« abcd-2345 », espaces) ramené à sa forme rangée. */
+    public static function normaliserCode(string $code): string
+    {
+        return (string) preg_replace('/[^A-Z0-9]/', '', strtoupper($code));
+    }
+
+    private function nouveauCode(): string
+    {
+        $existe = $this->pdo->prepare('SELECT 1 FROM groupe WHERE code = ?');
+        do {
+            $code = '';
+            for ($i = 0; $i < self::LONGUEUR_CODE; $i++) {
+                $code .= self::ALPHABET_CODE[random_int(0, strlen(self::ALPHABET_CODE) - 1)];
+            }
+            $existe->execute([$code]);
+        } while ($existe->fetchColumn());
+        return $code;
+    }
+
+    /** Un groupe par son id, ou 404. */
+    private function ligneGroupe(int $id): array
+    {
+        $req = $this->pdo->prepare('SELECT * FROM groupe WHERE id = ?');
+        $req->execute([$id]);
+        $g = $req->fetch();
+        if (!$g) {
+            throw new ErreurApi('Ce groupe n’existe pas (ou plus).', 404);
+        }
+        return $g;
+    }
+
+    /** Le groupe, s'il est dirigé par ce compte ; sinon 404 (un autre compte n'a pas à savoir qu'il existe). */
+    private function groupeDirige(int $id): array
+    {
+        $g = $this->ligneGroupe($id);
+        if ((int) $g['responsable_id'] !== $this->u) {
+            throw new ErreurApi('Ce groupe n’existe pas (ou plus).', 404);
+        }
+        return $g;
+    }
+
+    public function creerGroupe($nom): array
+    {
+        $nom = self::texteDePublication($nom, 'nom du groupe');
+        if ($nom === '') {
+            throw new ErreurApi('Donnez un nom au groupe.');
+        }
+        $req = $this->pdo->prepare('SELECT COUNT(*) FROM groupe WHERE responsable_id = ?');
+        $req->execute([$this->u]);
+        if ((int) $req->fetchColumn() >= self::MAX_GROUPES) {
+            throw new ErreurApi('Vous dirigez déjà ' . self::MAX_GROUPES . ' groupes : supprimez-en un d’abord.', 409);
+        }
+        $code = $this->nouveauCode();
+        $this->pdo->prepare('INSERT INTO groupe (nom, code, responsable_id) VALUES (?, ?, ?)')->execute([$nom, $code, $this->u]);
+        return ['id' => (int) $this->pdo->lastInsertId(), 'nom' => $nom, 'code' => $code];
+    }
+
+    /** Supprime un groupe : son responsable, ou un administrateur. Les copies reçues restent aux membres. */
+    public function supprimerGroupe(int $id): array
+    {
+        $g = $this->ligneGroupe($id);
+        if ((int) $g['responsable_id'] !== $this->u && !$this->estAdmin()) {
+            throw new ErreurApi('Seuls son responsable et un administrateur suppriment un groupe.', 403);
+        }
+        $this->pdo->prepare('DELETE FROM groupe WHERE id = ?')->execute([$id]);
+        return ['id' => $id, 'supprime' => true];
+    }
+
+    /** Un nouveau code (l'ancien a circulé trop loin) : les membres restent. */
+    public function changerCodeGroupe(int $id): array
+    {
+        $this->groupeDirige($id);
+        $code = $this->nouveauCode();
+        $this->pdo->prepare('UPDATE groupe SET code = ? WHERE id = ?')->execute([$code, $id]);
+        return ['id' => $id, 'code' => $code];
+    }
+
+    /**
+     * Fixe la liste des chapitres du groupe (clés de chapitres que le
+     * responsable voit : les siens ou ceux du cours ; jamais « Mes mots »).
+     * Un chapitre ajouté arrive chez les membres à leur prochain chargement ;
+     * un chapitre retiré reste chez ceux qui l'ont déjà reçu.
+     * @param string[] $cles
+     */
+    public function definirChapitresGroupe(int $id, array $cles): array
+    {
+        $this->groupeDirige($id);
+        $voulues = [];
+        foreach ($cles as $cle) {
+            $cle = (string) $cle;
+            $chap = $this->ligneChapitre($cle);
+            if ($chap === null) {
+                throw new ErreurApi("Ce chapitre n'existe pas (ou plus).", 404);
+            }
+            if ($this->estMesMots($chap)) {
+                throw new ErreurApi('« Mes mots » ne se donne pas à un groupe : créez un chapitre avec les mots à partager.');
+            }
+            $voulues[$cle] = true;
+        }
+        $this->pdo->beginTransaction();
+        try {
+            $req = $this->pdo->prepare('SELECT chapitre_id FROM groupe_chapitre WHERE groupe_id = ?');
+            $req->execute([$id]);
+            $retirer = $this->pdo->prepare('DELETE FROM groupe_chapitre WHERE groupe_id = ? AND chapitre_id = ?');
+            foreach ($req->fetchAll(PDO::FETCH_COLUMN) as $actuelle) {
+                if (!isset($voulues[$actuelle])) {
+                    $retirer->execute([$id, $actuelle]);
+                }
+            }
+            $ajouter = $this->pdo->prepare('INSERT OR IGNORE INTO groupe_chapitre (groupe_id, chapitre_id) VALUES (?, ?)');
+            foreach (array_keys($voulues) as $cle) {
+                $ajouter->execute([$id, (string) $cle]);
+            }
+            $this->pdo->commit();
+        } catch (Throwable $e) {
+            $this->pdo->rollBack();
+            throw $e;
+        }
+        return ['id' => $id, 'chapitres' => array_map('strval', array_keys($voulues))];
+    }
+
+    /** Entrer le code d'un groupe : devenir membre, et recevoir ses chapitres tout de suite. */
+    public function rejoindreGroupe(string $code): array
+    {
+        $code = self::normaliserCode($code);
+        $req = $this->pdo->prepare('SELECT * FROM groupe WHERE code = ?');
+        $req->execute([$code]);
+        $g = $code === '' ? false : $req->fetch();
+        if (!$g) {
+            throw new ErreurApi('Aucun groupe ne porte ce code : vérifiez-le auprès de votre professeur.', 404);
+        }
+        if ((int) $g['responsable_id'] === $this->u) {
+            throw new ErreurApi('C’est votre groupe : vous en êtes le responsable.', 409);
+        }
+        $this->pdo->prepare('INSERT OR IGNORE INTO groupe_membre (groupe_id, utilisateur_id) VALUES (?, ?)')->execute([(int) $g['id'], $this->u]);
+        $recus = $this->synchroniserGroupes();
+        return ['id' => (int) $g['id'], 'nom' => $g['nom'], 'chapitres_recus' => $recus];
+    }
+
+    /** Quitter un groupe : les chapitres déjà reçus restent dans le compte. */
+    public function quitterGroupe(int $id): array
+    {
+        $this->pdo->prepare('DELETE FROM groupe_membre WHERE groupe_id = ? AND utilisateur_id = ?')->execute([$id, $this->u]);
+        return ['id' => $id, 'quitte' => true];
+    }
+
+    /**
+     * Donne au compte une copie de chaque chapitre de ses groupes qu'il n'a
+     * pas encore reçu. Une copie qu'il a supprimée ne revient pas
+     * (`groupe_copie.chapitre_copie` à NULL). Renvoie les clés créées.
+     * @return string[]
+     */
+    public function synchroniserGroupes(): array
+    {
+        if ($this->u <= 0) {
+            return [];
+        }
+        $req = $this->pdo->prepare(
+            'SELECT gc.groupe_id, gc.chapitre_id, g.responsable_id, c.nom, cat.nom AS categorie
+               FROM groupe_membre gm
+               JOIN groupe g ON g.id = gm.groupe_id
+               JOIN groupe_chapitre gc ON gc.groupe_id = gm.groupe_id
+               JOIN chapitre c ON c.id = gc.chapitre_id
+               JOIN categorie cat ON cat.id = c.categorie_id
+              WHERE gm.utilisateur_id = ?
+                AND NOT EXISTS (SELECT 1 FROM groupe_copie gp
+                                 WHERE gp.groupe_id = gc.groupe_id AND gp.chapitre_source = gc.chapitre_id AND gp.utilisateur_id = gm.utilisateur_id)
+              ORDER BY gc.groupe_id, gc.rowid'
+        );
+        $req->execute([$this->u]);
+        $aRecevoir = $req->fetchAll();
+        if (!$aRecevoir) {
+            return [];
+        }
+        $this->assurerMesMots();
+        $dejaOuverte = $this->pdo->inTransaction();
+        if (!$dejaOuverte) {
+            $this->pdo->beginTransaction();
+        }
+        $recus = [];
+        try {
+            $note = $this->pdo->prepare('INSERT INTO groupe_copie (groupe_id, chapitre_source, utilisateur_id, chapitre_copie) VALUES (?, ?, ?, ?)');
+            foreach ($aRecevoir as $l) {
+                $source = $this->motsPublies($l['chapitre_id'], (int) $l['responsable_id']);
+                $copie = null;
+                if (count($source) <= self::MAX_LOT) {
+                    $copie = $this->copierChapitre($source, $l['nom'], $l['categorie'])['id'];
+                    $recus[] = $copie;
+                }
+                $note->execute([(int) $l['groupe_id'], $l['chapitre_id'], $this->u, $copie]);
+            }
+            if (!$dejaOuverte) {
+                $this->pdo->commit();
+            }
+        } catch (Throwable $e) {
+            if (!$dejaOuverte) {
+                $this->pdo->rollBack();
+            }
+            throw $e;
+        }
+        return $recus;
+    }
+
+    /**
+     * Les groupes du compte : ceux qu'il dirige (code, membres, et par
+     * chapitre le bilan du groupe : mots acquis sur mots reçus, en somme) et
+     * ceux qu'il suit (nom, pseudo du responsable, chapitres).
+     */
+    public function listerGroupes(): array
+    {
+        $req = $this->pdo->prepare(
+            'SELECT g.id, g.nom, g.code, g.cree_le,
+                    (SELECT COUNT(*) FROM groupe_membre gm WHERE gm.groupe_id = g.id) AS nb_membres
+               FROM groupe g WHERE g.responsable_id = ? ORDER BY g.cree_le, g.id'
+        );
+        $req->execute([$this->u]);
+        $diriges = [];
+        // Le bilan : pour chaque chapitre du groupe, les copies encore là chez
+        // les membres, leurs mots, et combien sont « acquis » POUR ce membre.
+        $bilan = $this->pdo->prepare(
+            "SELECT gc.chapitre_id, c.nom,
+                    COUNT(DISTINCT gp.utilisateur_id) AS membres,
+                    COUNT(mc.mot_id) AS mots,
+                    COALESCE(SUM(CASE WHEN p.statut = 'acquis' THEN 1 ELSE 0 END), 0) AS acquis
+               FROM groupe_chapitre gc
+               JOIN chapitre c ON c.id = gc.chapitre_id
+               LEFT JOIN groupe_copie gp ON gp.groupe_id = gc.groupe_id AND gp.chapitre_source = gc.chapitre_id AND gp.chapitre_copie IS NOT NULL
+               LEFT JOIN mot_chapitre mc ON mc.chapitre_id = gp.chapitre_copie
+               LEFT JOIN progression p ON p.mot_id = mc.mot_id AND p.utilisateur_id = gp.utilisateur_id
+              WHERE gc.groupe_id = ?
+              GROUP BY gc.chapitre_id, c.nom
+              ORDER BY MIN(gc.rowid)"
+        );
+        // Les notes d'interro des membres, sur LEUR copie du chapitre (BL-071).
+        $notes = $this->pdo->prepare(
+            'SELECT gp.chapitre_source, i.nb_justes, i.nb_mots
+               FROM groupe_copie gp
+               JOIN groupe_membre gm ON gm.groupe_id = gp.groupe_id AND gm.utilisateur_id = gp.utilisateur_id
+               JOIN interro i ON i.utilisateur_id = gp.utilisateur_id AND i.chapitre_id = gp.chapitre_copie
+              WHERE gp.groupe_id = ?'
+        );
+        foreach ($req->fetchAll() as $g) {
+            $bilan->execute([(int) $g['id']]);
+            $notes->execute([(int) $g['id']]);
+            $notesParChapitre = [];
+            foreach ($notes->fetchAll() as $n) {
+                $notesParChapitre[$n['chapitre_source']][] = self::noteSur20((int) $n['nb_justes'], (int) $n['nb_mots']);
+            }
+            $chapitres = [];
+            foreach ($bilan->fetchAll() as $l) {
+                $lesNotes = $notesParChapitre[$l['chapitre_id']] ?? [];
+                rsort($lesNotes);
+                $chapitres[] = [
+                    'id'      => $l['chapitre_id'],
+                    'nom'     => $l['nom'],
+                    'nb_mots' => $this->nbMotsPublies($l['chapitre_id'], $this->u),
+                    'membres' => (int) $l['membres'],
+                    'mots'    => (int) $l['mots'],
+                    'acquis'  => (int) $l['acquis'],
+                    // BL-071 : la dernière note d'interro de chaque membre sur
+                    // sa copie, de la meilleure à la moins bonne, SANS nom
+                    // (même règle que le bilan), et leur moyenne.
+                    'interros' => $lesNotes,
+                    'moyenne'  => $lesNotes ? round(array_sum($lesNotes) / count($lesNotes), 1) : null,
+                ];
+            }
+            $diriges[] = [
+                'id' => (int) $g['id'], 'nom' => $g['nom'], 'code' => $g['code'], 'cree_le' => $g['cree_le'],
+                'nb_membres' => (int) $g['nb_membres'], 'chapitres' => $chapitres,
+            ];
+        }
+
+        $req = $this->pdo->prepare(
+            'SELECT g.id, g.nom, gm.rejoint_le, u.pseudo
+               FROM groupe_membre gm JOIN groupe g ON g.id = gm.groupe_id JOIN utilisateur u ON u.id = g.responsable_id
+              WHERE gm.utilisateur_id = ? ORDER BY gm.rejoint_le, g.id'
+        );
+        $req->execute([$this->u]);
+        $chapitresSuivis = $this->pdo->prepare(
+            'SELECT c.nom, gp.chapitre_copie FROM groupe_chapitre gc JOIN chapitre c ON c.id = gc.chapitre_id
+               LEFT JOIN groupe_copie gp ON gp.groupe_id = gc.groupe_id AND gp.chapitre_source = gc.chapitre_id AND gp.utilisateur_id = ?
+              WHERE gc.groupe_id = ? ORDER BY gc.rowid'
+        );
+        $suivis = [];
+        foreach ($req->fetchAll() as $g) {
+            $chapitresSuivis->execute([$this->u, (int) $g['id']]);
+            $suivis[] = [
+                'id' => (int) $g['id'], 'nom' => $g['nom'], 'rejoint_le' => $g['rejoint_le'],
+                // Le pseudo seulement, comme la bibliothèque.
+                'responsable' => ($g['pseudo'] !== null && trim($g['pseudo']) !== '') ? $g['pseudo'] : null,
+                'chapitres' => array_map(function ($l) {
+                    return ['nom' => $l['nom'], 'copie' => $l['chapitre_copie']];
+                }, $chapitresSuivis->fetchAll()),
+            ];
+        }
+        return ['diriges' => $diriges, 'suivis' => $suivis];
+    }
+
+    // ------------------------------------------------------------------
+    // L'interro du chapitre (BL-071)
+    // ------------------------------------------------------------------
+
+    /** Une note sur 20, à une décimale (14,5), d'après le nombre de mots justes. */
+    public static function noteSur20(int $justes, int $mots): float
+    {
+        return $mots > 0 ? round(20 * $justes / $mots, 1) : 0.0;
+    }
+
+    /** @param int|string $justes @param int|string $mots */
+    private static function formaterInterro($justes, $mots, ?string $faitLe): array
+    {
+        $justes = (int) $justes;
+        $mots = (int) $mots;
+        return ['justes' => $justes, 'mots' => $mots, 'note' => self::noteSur20($justes, $mots), 'fait_le' => $faitLe];
+    }
+
+    /**
+     * Garde la note d'une interro FINIE (tous les mots du chapitre, une
+     * fois, Français → japonais). Seule la dernière compte : elle remplace
+     * la précédente. Le chapitre doit être visible du compte (le sien ou du
+     * cours) ; `mots` ne dépasse pas ce qu'il contient pour ce compte (une
+     * note de 20/20 sur 1 000 mots inventés ne passe pas).
+     */
+    public function enregistrerInterro(string $cle, int $justes, int $mots): array
+    {
+        if ($this->ligneChapitre($cle) === null) {
+            throw new ErreurApi("Ce chapitre n'existe pas (ou plus).", 404);
+        }
+        $req = $this->pdo->prepare(
+            'SELECT COUNT(*) FROM mot_chapitre mc JOIN mot m ON m.id = mc.mot_id
+              WHERE mc.chapitre_id = :c AND ' . self::VISIBLE_MOT
+        );
+        $req->execute([':c' => $cle, ':u' => $this->u]);
+        $contenus = (int) $req->fetchColumn();
+        if ($mots < 1 || $mots > $contenus) {
+            throw new ErreurApi('Nombre de mots de l’interro invalide.');
+        }
+        if ($justes < 0 || $justes > $mots) {
+            throw new ErreurApi('Nombre de bonnes réponses invalide.');
+        }
+        $this->pdo->prepare('DELETE FROM interro WHERE utilisateur_id = ? AND chapitre_id = ?')->execute([$this->u, $cle]);
+        $this->pdo->prepare("INSERT INTO interro (utilisateur_id, chapitre_id, nb_justes, nb_mots, fait_le) VALUES (?, ?, ?, ?, datetime('now'))")
+            ->execute([$this->u, $cle, $justes, $mots]);
+        $req = $this->pdo->prepare('SELECT fait_le FROM interro WHERE utilisateur_id = ? AND chapitre_id = ?');
+        $req->execute([$this->u, $cle]);
+        return ['chapitre' => $cle] + self::formaterInterro($justes, $mots, (string) $req->fetchColumn());
+    }
+
+    // ------------------------------------------------------------------
     // Import, sauvegarde, restauration
     // ------------------------------------------------------------------
 
@@ -1515,6 +2515,14 @@ final class Depot
                     $id = $signatures[$sig]['id'];
                     $motDuCours = $signatures[$sig]['cours'];
                     $compte['fusionnes']++;
+                    // BL-049 : un mot fusionné garde sa phrase d'exemple ; s'il
+                    // n'en a pas, il prend celle du fichier (réimport d'un
+                    // chapitre avec le texte pour l'IA qui les demande). Un mot
+                    // du cours ne se touche que sur le cours (administrateur).
+                    if ($mot['exemple'] !== '' && (!$motDuCours || $surLeCours)) {
+                        $this->pdo->prepare("UPDATE mot SET exemple = :exemple, exemple_fr = :exemple_fr, modifie_le = datetime('now') WHERE id = :id AND exemple = ''")
+                            ->execute([':exemple' => $mot['exemple'], ':exemple_fr' => $mot['exemple_fr'], ':id' => $id]);
+                    }
                 } else {
                     $id = $this->insererMot($mot, $surLeCours ? null : $this->u);
                     $motDuCours = $surLeCours;
@@ -1551,7 +2559,7 @@ final class Depot
     public static function champsImport(array $brut): array
     {
         $alias = ['kanji' => 'jp_kanji', 'kana' => 'jp_kana', 'romaji' => 'jp_romaji', 'rōmaji' => 'jp_romaji',
-            'contexte' => 'context', 'themes' => 'thematiques', 'thèmes' => 'thematiques', 'francais' => 'fr', 'français' => 'fr'];
+            'contexte' => 'context', 'traduction_exemple' => 'exemple_fr', 'exemple_traduction' => 'exemple_fr', 'themes' => 'thematiques', 'thèmes' => 'thematiques', 'francais' => 'fr', 'français' => 'fr'];
         foreach ($alias as $humain => $api) {
             if (array_key_exists($humain, $brut) && !array_key_exists($api, $brut)) {
                 $brut[$api] = $brut[$humain];
@@ -1595,7 +2603,7 @@ final class Depot
             $mots[] = [
                 'id' => $id, 'fr' => self::decoderListe($l['fr']), 'jp_romaji' => self::decoderListe($l['jp_romaji']),
                 'jp_kanji' => self::decoderListe($l['jp_kanji']), 'jp_kana' => self::decoderListe($l['jp_kana']),
-                'context' => $l['contexte'], 'origine' => $l['origine'],
+                'context' => $l['contexte'], 'exemple' => $l['exemple'], 'exemple_fr' => $l['exemple_fr'], 'origine' => $l['origine'],
                 'proprietaire_id' => $l['proprietaire_id'] === null ? null : (int) $l['proprietaire_id'],
                 'thematiques' => $themes[$id] ?? [], 'chapitres' => $chaps[$id] ?? [],
             ];
@@ -1608,10 +2616,17 @@ final class Depot
             'categories'     => $tout('SELECT nom, ordre FROM categorie ORDER BY ordre, nom'),
             'chapitres'      => $tout('SELECT c.id, c.nom, cat.nom AS categorie, c.ordre, c.origine, c.proprietaire_id FROM chapitre c JOIN categorie cat ON cat.id = c.categorie_id ORDER BY c.rowid'),
             'mots'           => $mots,
-            'progression'    => $tout('SELECT utilisateur_id, mot_id, statut, nb_reussites, nb_echecs, derniere_revision, serie, production, acquis_le, valide_le, rafraichissements, prochaine_revision FROM progression'),
+            'progression'    => $tout('SELECT utilisateur_id, mot_id, statut, nb_reussites, nb_echecs, derniere_revision, serie, production, acquis_le, valide_le, rafraichissements, prochaine_revision, difficulte FROM progression'),
             'kana'           => $tout('SELECT utilisateur_id, kana, nb_reussites, nb_echecs, derniere_revision FROM kana_progression'),
-            'kanji'          => $tout('SELECT utilisateur_id, kanji, statut, serie_sens, serie_lecture, nb_reussites, nb_echecs, acquis_le, derniere_revision FROM kanji_progression'),
+            'kanji'          => $tout('SELECT utilisateur_id, kanji, statut, serie_sens, serie_lecture, nb_reussites, nb_echecs, acquis_le, derniere_revision, rafraichissements, prochaine_revision FROM kanji_progression'),
             'preferences'    => $tout('SELECT utilisateur_id, cle, valeur FROM preference'),
+            'activite'       => $tout('SELECT utilisateur_id, jour, nb_reponses, nb_nouveaux FROM activite_jour'),
+            'publications'   => $tout('SELECT chapitre_id, auteur_id, manuel, lecon, nb_copies, publie_le FROM publication ORDER BY id'),
+            'groupes'          => $tout('SELECT id, nom, code, responsable_id, cree_le FROM groupe ORDER BY id'),
+            'groupes_chapitres' => $tout('SELECT groupe_id, chapitre_id, ajoute_le FROM groupe_chapitre ORDER BY rowid'),
+            'groupes_membres'  => $tout('SELECT groupe_id, utilisateur_id, rejoint_le FROM groupe_membre ORDER BY rowid'),
+            'groupes_copies'   => $tout('SELECT groupe_id, chapitre_source, utilisateur_id, chapitre_copie FROM groupe_copie ORDER BY rowid'),
+            'interros'         => $tout('SELECT utilisateur_id, chapitre_id, nb_justes, nb_mots, fait_le FROM interro ORDER BY rowid'),
         ];
     }
 
@@ -1633,7 +2648,7 @@ final class Depot
 
         $this->pdo->beginTransaction();
         try {
-            foreach (['preference', 'kanji_progression', 'kana_progression', 'progression', 'mot_thematique', 'mot_chapitre', 'mot', 'chapitre', 'categorie', 'utilisateur'] as $table) {
+            foreach (['interro', 'groupe_copie', 'groupe_membre', 'groupe_chapitre', 'groupe', 'publication', 'activite_jour', 'preference', 'kanji_progression', 'kana_progression', 'progression', 'mot_thematique', 'mot_chapitre', 'mot', 'chapitre', 'categorie', 'utilisateur'] as $table) {
                 $this->pdo->exec("DELETE FROM $table");
             }
             if ($v2) {
@@ -1688,13 +2703,13 @@ final class Depot
                 }
             }
             $insMot = $this->pdo->prepare(
-                'INSERT INTO mot (id, fr, jp_romaji, jp_kanji, jp_kana, contexte, origine, proprietaire_id)
-                 VALUES (:id, :fr, :romaji, :kanji, :kana, :contexte, :origine, :proprietaire)'
+                'INSERT INTO mot (id, fr, jp_romaji, jp_kanji, jp_kana, contexte, exemple, exemple_fr, origine, proprietaire_id)
+                 VALUES (:id, :fr, :romaji, :kanji, :kana, :contexte, :exemple, :exemple_fr, :origine, :proprietaire)'
             );
             $lien = $this->pdo->prepare('INSERT OR IGNORE INTO mot_chapitre (mot_id, chapitre_id) VALUES (?, ?)');
             $insProg = $this->pdo->prepare(
-                'INSERT OR REPLACE INTO progression (utilisateur_id, mot_id, statut, nb_reussites, nb_echecs, derniere_revision, serie, production, acquis_le, valide_le, rafraichissements, prochaine_revision)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                'INSERT OR REPLACE INTO progression (utilisateur_id, mot_id, statut, nb_reussites, nb_echecs, derniere_revision, serie, production, acquis_le, valide_le, rafraichissements, prochaine_revision, difficulte)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
             );
             $nb = 0;
             foreach ($s['mots'] as $brut) {
@@ -1730,16 +2745,89 @@ final class Depot
                     $insKana->execute([(int) $k['utilisateur_id'], (string) $k['kana'], (int) $k['nb_reussites'], (int) $k['nb_echecs'], $k['derniere_revision'] ?? null]);
                 }
                 // Les kanjis : depuis le schéma v7 (26/10) ; absents d'une sauvegarde plus ancienne.
-                $insKanji = $this->pdo->prepare('INSERT OR REPLACE INTO kanji_progression (utilisateur_id, kanji, statut, serie_sens, serie_lecture, nb_reussites, nb_echecs, acquis_le, derniere_revision) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+                // Leur date de retour : depuis le schéma v12 (BL-058) ; un acquis
+                // d'une sauvegarde plus ancienne revient 7 jours après sa
+                // dernière révision, comme à la migration.
+                $insKanji = $this->pdo->prepare('INSERT OR REPLACE INTO kanji_progression (utilisateur_id, kanji, statut, serie_sens, serie_lecture, nb_reussites, nb_echecs, acquis_le, derniere_revision, rafraichissements, prochaine_revision) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
                 foreach ($s['kanji'] ?? [] as $k) {
                     if (in_array($k['statut'] ?? '', self::STATUTS, true)) {
-                        $insKanji->execute([(int) $k['utilisateur_id'], (string) $k['kanji'], $k['statut'], (int) $k['serie_sens'], (int) $k['serie_lecture'], (int) $k['nb_reussites'], (int) $k['nb_echecs'], $k['acquis_le'] ?? null, $k['derniere_revision'] ?? null]);
+                        $insKanji->execute(array_merge(
+                            [(int) $k['utilisateur_id'], (string) $k['kanji'], $k['statut'], (int) $k['serie_sens'], (int) $k['serie_lecture'], (int) $k['nb_reussites'], (int) $k['nb_echecs'], $k['acquis_le'] ?? null, $k['derniere_revision'] ?? null],
+                            $this->retourKanjiRestaure($k)
+                        ));
                     }
                 }
                 $insPref = $this->pdo->prepare('INSERT OR REPLACE INTO preference (utilisateur_id, cle, valeur) VALUES (?, ?, ?)');
                 foreach ($s['preferences'] ?? [] as $p) {
                     if (in_array($p['cle'] ?? '', self::CLES_PREFERENCES, true)) {
                         $insPref->execute([(int) $p['utilisateur_id'], (string) $p['cle'], (string) $p['valeur']]);
+                    }
+                }
+                // L'activité par jour (série de l'accueil) : depuis le schéma v8 (30/11, BL-011).
+                // `nb_nouveaux` depuis le schéma v16 (03/12, BL-070) ; absent d'une sauvegarde plus ancienne : 0.
+                $insActivite = $this->pdo->prepare('INSERT OR REPLACE INTO activite_jour (utilisateur_id, jour, nb_reponses, nb_nouveaux) VALUES (?, ?, ?, ?)');
+                foreach ($s['activite'] ?? [] as $a) {
+                    if (preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) ($a['jour'] ?? ''))) {
+                        $insActivite->execute([(int) $a['utilisateur_id'], (string) $a['jour'], (int) $a['nb_reponses'], (int) ($a['nb_nouveaux'] ?? 0)]);
+                    }
+                }
+                // La bibliothèque de chapitres partagés : depuis le schéma v9 (30/11, BL-013).
+                // Seulement si le chapitre existe et appartient bien à l'auteur (sinon la clé étrangère ferait tout échouer).
+                $chapDeAuteur = $this->pdo->prepare('SELECT 1 FROM chapitre WHERE id = ? AND proprietaire_id = ?');
+                $insPub = $this->pdo->prepare('INSERT OR IGNORE INTO publication (chapitre_id, auteur_id, manuel, lecon, nb_copies, publie_le) VALUES (?, ?, ?, ?, ?, ?)');
+                foreach ($s['publications'] ?? [] as $p) {
+                    $chapDeAuteur->execute([(string) ($p['chapitre_id'] ?? ''), (int) ($p['auteur_id'] ?? 0)]);
+                    if ($chapDeAuteur->fetchColumn()) {
+                        $insPub->execute([(string) $p['chapitre_id'], (int) $p['auteur_id'], (string) ($p['manuel'] ?? ''), (string) ($p['lecon'] ?? ''),
+                            (int) ($p['nb_copies'] ?? 0), $p['publie_le'] ?? gmdate('Y-m-d H:i:s')]);
+                    }
+                }
+                // Les groupes : depuis le schéma v11 (30/11, BL-017). Chaque ligne
+                // n'est reprise que si ce qu'elle désigne existe (sinon la clé
+                // étrangère ferait échouer toute la restauration).
+                $existe = function (string $sql, array $valeurs): bool {
+                    $req = $this->pdo->prepare($sql);
+                    $req->execute($valeurs);
+                    return (bool) $req->fetchColumn();
+                };
+                $insGroupe = $this->pdo->prepare('INSERT OR IGNORE INTO groupe (id, nom, code, responsable_id, cree_le) VALUES (?, ?, ?, ?, ?)');
+                foreach ($s['groupes'] ?? [] as $g) {
+                    if ($existe('SELECT 1 FROM utilisateur WHERE id = ?', [(int) ($g['responsable_id'] ?? 0)])) {
+                        $insGroupe->execute([(int) $g['id'], (string) $g['nom'], self::normaliserCode((string) $g['code']), (int) $g['responsable_id'], $g['cree_le'] ?? gmdate('Y-m-d H:i:s')]);
+                    }
+                }
+                $insGc = $this->pdo->prepare('INSERT OR IGNORE INTO groupe_chapitre (groupe_id, chapitre_id, ajoute_le) VALUES (?, ?, ?)');
+                foreach ($s['groupes_chapitres'] ?? [] as $l) {
+                    if ($existe('SELECT 1 FROM groupe WHERE id = ?', [(int) ($l['groupe_id'] ?? 0)]) && $existe('SELECT 1 FROM chapitre WHERE id = ?', [(string) ($l['chapitre_id'] ?? '')])) {
+                        $insGc->execute([(int) $l['groupe_id'], (string) $l['chapitre_id'], $l['ajoute_le'] ?? gmdate('Y-m-d H:i:s')]);
+                    }
+                }
+                $insGm = $this->pdo->prepare('INSERT OR IGNORE INTO groupe_membre (groupe_id, utilisateur_id, rejoint_le) VALUES (?, ?, ?)');
+                foreach ($s['groupes_membres'] ?? [] as $l) {
+                    if ($existe('SELECT 1 FROM groupe WHERE id = ?', [(int) ($l['groupe_id'] ?? 0)]) && $existe('SELECT 1 FROM utilisateur WHERE id = ?', [(int) ($l['utilisateur_id'] ?? 0)])) {
+                        $insGm->execute([(int) $l['groupe_id'], (int) $l['utilisateur_id'], $l['rejoint_le'] ?? gmdate('Y-m-d H:i:s')]);
+                    }
+                }
+                $insGp = $this->pdo->prepare('INSERT OR IGNORE INTO groupe_copie (groupe_id, chapitre_source, utilisateur_id, chapitre_copie) VALUES (?, ?, ?, ?)');
+                foreach ($s['groupes_copies'] ?? [] as $l) {
+                    $copie = isset($l['chapitre_copie']) && $l['chapitre_copie'] !== null ? (string) $l['chapitre_copie'] : null;
+                    if ($copie !== null && !$existe('SELECT 1 FROM chapitre WHERE id = ?', [$copie])) {
+                        $copie = null;
+                    }
+                    if ($existe('SELECT 1 FROM groupe_chapitre WHERE groupe_id = ? AND chapitre_id = ?', [(int) ($l['groupe_id'] ?? 0), (string) ($l['chapitre_source'] ?? '')])
+                        && $existe('SELECT 1 FROM groupe_membre WHERE groupe_id = ? AND utilisateur_id = ?', [(int) $l['groupe_id'], (int) ($l['utilisateur_id'] ?? 0)])) {
+                        $insGp->execute([(int) $l['groupe_id'], (string) $l['chapitre_source'], (int) $l['utilisateur_id'], $copie]);
+                    }
+                }
+                // Les notes d'interro : depuis le schéma v17 (03/12, BL-071).
+                $insInterro = $this->pdo->prepare('INSERT OR REPLACE INTO interro (utilisateur_id, chapitre_id, nb_justes, nb_mots, fait_le) VALUES (?, ?, ?, ?, ?)');
+                foreach ($s['interros'] ?? [] as $l) {
+                    $justes = (int) ($l['nb_justes'] ?? -1);
+                    $nbMots = (int) ($l['nb_mots'] ?? 0);
+                    if ($nbMots > 0 && $justes >= 0 && $justes <= $nbMots
+                        && $existe('SELECT 1 FROM utilisateur WHERE id = ?', [(int) ($l['utilisateur_id'] ?? 0)])
+                        && $existe('SELECT 1 FROM chapitre WHERE id = ?', [(string) ($l['chapitre_id'] ?? '')])) {
+                        $insInterro->execute([(int) $l['utilisateur_id'], (string) $l['chapitre_id'], $justes, $nbMots, $l['fait_le'] ?? gmdate('Y-m-d H:i:s')]);
                     }
                 }
             }
@@ -1749,6 +2837,86 @@ final class Depot
             throw $e;
         }
         return ['mots' => $nb, 'comptes' => (int) $this->pdo->query('SELECT COUNT(*) FROM utilisateur')->fetchColumn()];
+    }
+
+    /**
+     * « Essayer sans compte » (BL-046) : des mots du PREMIER chapitre du
+     * cours, tirés au hasard, pour une partie de 10 questions jouée sans
+     * compte. Statique : aucun compte ici. Les deux requêtes bornent au
+     * cours commun (`proprietaire_id IS NULL`, chapitre ET mot) : rien d'un
+     * compte ne peut en sortir. Lecture seule ; ni id ni progression.
+     * @return array{chapitre: ?string, mots: array<int, array{fr: string[], jp_kana: string[], jp_kanji: string[], jp_romaji: string[]}>}
+     */
+    public static function motsEssai(PDO $pdo, int $nombre = 40): array
+    {
+        $chapitre = $pdo->query(
+            "SELECT c.id FROM chapitre c JOIN categorie cat ON cat.id = c.categorie_id
+              WHERE c.proprietaire_id IS NULL AND c.origine = 'cours'
+                AND EXISTS (SELECT 1 FROM mot_chapitre mc JOIN mot m ON m.id = mc.mot_id
+                             WHERE mc.chapitre_id = c.id AND m.proprietaire_id IS NULL)
+              ORDER BY cat.ordre, cat.nom, c.ordre, c.nom LIMIT 1"
+        )->fetchColumn();
+        if ($chapitre === false) {
+            return ['chapitre' => null, 'mots' => []];
+        }
+        $req = $pdo->prepare(
+            'SELECT m.fr, m.jp_kana, m.jp_kanji, m.jp_romaji FROM mot m JOIN mot_chapitre mc ON mc.mot_id = m.id
+              WHERE mc.chapitre_id = :c AND m.proprietaire_id IS NULL
+              ORDER BY RANDOM() LIMIT :n'
+        );
+        $req->bindValue(':c', $chapitre);
+        $req->bindValue(':n', max(1, min($nombre, 60)), PDO::PARAM_INT);
+        $req->execute();
+        $mots = [];
+        foreach ($req as $l) {
+            $mots[] = [
+                'fr'        => self::decoderListe($l['fr']),
+                'jp_kana'   => self::decoderListe($l['jp_kana']),
+                'jp_kanji'  => self::decoderListe($l['jp_kanji']),
+                'jp_romaji' => self::decoderListe($l['jp_romaji']),
+            ];
+        }
+        return ['chapitre' => (string) $chapitre, 'mots' => $mots];
+    }
+
+    /**
+     * Les mots candidats au « défi du jour » Discord (BL-050, DefiDiscord) :
+     * mots DU COURS seulement (`proprietaire_id IS NULL`, mot et chapitre),
+     * ceux du chapitre `$chapitre` s'il en a (JLPT_N5 par défaut), sinon tout
+     * le cours. Ordonnés par id : le tirage du jour (DefiDiscord::tirer) doit
+     * retomber sur les mêmes mots s'il est relancé. Statique : aucun compte.
+     *
+     * @return array<int, array{id: int, fr: string[], jp_kana: string[], jp_kanji: string[]}>
+     */
+    public static function motsPourDefi(PDO $pdo, string $chapitre): array
+    {
+        $lire = function (?string $c) use ($pdo): array {
+            $req = $pdo->prepare(
+                'SELECT DISTINCT m.id, m.fr, m.jp_kana, m.jp_kanji FROM mot m
+                   JOIN mot_chapitre mc ON mc.mot_id = m.id
+                   JOIN chapitre c ON c.id = mc.chapitre_id
+                  WHERE m.proprietaire_id IS NULL AND c.proprietaire_id IS NULL
+                    AND (:c IS NULL OR c.id = :c)
+                  ORDER BY m.id'
+            );
+            $req->bindValue(':c', $c);
+            $req->execute();
+            $mots = [];
+            foreach ($req as $l) {
+                $mot = [
+                    'id'       => (int) $l['id'],
+                    'fr'       => self::decoderListe($l['fr']),
+                    'jp_kana'  => self::decoderListe($l['jp_kana']),
+                    'jp_kanji' => self::decoderListe($l['jp_kanji']),
+                ];
+                if ($mot['fr'] && $mot['jp_kana']) {
+                    $mots[] = $mot;
+                }
+            }
+            return $mots;
+        };
+        $mots = $chapitre !== '' ? $lire($chapitre) : [];
+        return $mots ?: $lire(null);
     }
 
     public function sante(string $cheminBase): array

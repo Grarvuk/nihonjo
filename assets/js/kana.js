@@ -37,6 +37,7 @@ export const DAKUTEN_HIRAGANA = [
   'ば', 'び', 'ぶ', 'べ', 'ぼ',
   'ぱ', 'ぴ', 'ぷ', 'ぺ', 'ぽ',
   'っ', 'ゃ', 'ゅ', 'ょ', 'ぁ',
+  'ぃ', 'ぅ', 'ぇ', 'ぉ', 'ゔ',
 ];
 
 export const DAKUTEN_KATAKANA = [
@@ -46,4 +47,5 @@ export const DAKUTEN_KATAKANA = [
   'バ', 'ビ', 'ブ', 'ベ', 'ボ',
   'パ', 'ピ', 'プ', 'ペ', 'ポ',
   'ッ', 'ャ', 'ュ', 'ョ', 'ァ',
+  'ィ', 'ゥ', 'ェ', 'ォ', 'ヴ', // pour les katakana étendus (ティ, ヴァ…)
 ];

@@ -6,6 +6,10 @@
 //
 // Lectures : la première est l'Hepburn (celle qu'on affiche) ; les suivantes
 // sont aussi acceptées dans le jeu (Kunrei, frappe au clavier : si, tu, hu…).
+//
+// Exception : les katakana étendus (ファ, ティ, ヴ…, BL-056) n'ont pas de
+// hiragana. Leur groupe porte `katakanaSeulement` et leurs cases `hira: null`
+// (fabriquées par `x`) ; `caracteres` ne les donne donc jamais en hiragana.
 
 export function versKatakana(texte) {
   return Array.from(texte).map((c) => {
@@ -24,6 +28,9 @@ export function versHiragana(texte) {
 
 /** Une case : hiragana, lectures acceptées (la première est affichée). */
 const k = (hira, ...romaji) => ({ hira, kata: versKatakana(hira), romaji });
+
+/** Une case de katakana étendu : pas de hiragana. */
+const x = (kata, ...romaji) => ({ hira: null, kata, romaji });
 
 /** Un groupe = un tableau : en-têtes de colonnes, lignes (identifiant, libellé, cases ; null = case vide). */
 export const GROUPES = [
@@ -78,6 +85,26 @@ export const GROUPES = [
       { id: 'py', libelle: 'py', cases: [k('ぴゃ', 'pya'), k('ぴゅ', 'pyu'), k('ぴょ', 'pyo')] },
     ],
   },
+  {
+    // Identifiants préfixés « x » : ceux des lignes sont uniques dans tout GROUPES
+    // (préférence `jeu_kana`, boutons de la page).
+    id: 'etendus',
+    nom: 'Katakana étendus',
+    katakanaSeulement: true,
+    note: 'Pour les sons venus d’autres langues (ファイル, パーティー) : un katakana suivi d’une petite voyelle, ou ヴ pour le v. Ils n’existent qu’en katakana.',
+    colonnes: ['a', 'i', 'u', 'e', 'o'],
+    lignes: [
+      { id: 'xv', libelle: 'v', cases: [x('ヴァ', 'va'), x('ヴィ', 'vi'), x('ヴ', 'vu'), x('ヴェ', 've'), x('ヴォ', 'vo')] },
+      { id: 'xf', libelle: 'f', cases: [x('ファ', 'fa'), x('フィ', 'fi'), null, x('フェ', 'fe'), x('フォ', 'fo')] },
+      { id: 'xw', libelle: 'w', cases: [null, x('ウィ', 'wi'), null, x('ウェ', 'we'), x('ウォ', 'wo')] },
+      { id: 'xt', libelle: 't', cases: [null, x('ティ', 'ti', 'thi'), x('トゥ', 'tu', 'twu'), null, null] },
+      { id: 'xd', libelle: 'd', cases: [null, x('ディ', 'di', 'dhi'), x('ドゥ', 'du', 'dwu'), null, null] },
+      { id: 'xts', libelle: 'ts', cases: [x('ツァ', 'tsa'), null, null, x('ツェ', 'tse'), x('ツォ', 'tso')] },
+      { id: 'xsh', libelle: 'sh', cases: [null, null, null, x('シェ', 'she', 'sye'), null] },
+      { id: 'xj', libelle: 'j', cases: [null, null, null, x('ジェ', 'je', 'zye', 'jye'), null] },
+      { id: 'xch', libelle: 'ch', cases: [null, null, null, x('チェ', 'che', 'tye', 'cye'), null] },
+    ],
+  },
 ];
 
 /** Toutes les lignes, chacune avec son groupe (pour les puces de sélection du jeu). */
@@ -96,10 +123,24 @@ export function caracteres(idsLignes, alphabet) {
   const liste = [];
   toutesLesLignes().filter((l) => retenues.has(l.id)).forEach((l) => l.cases.forEach((c) => {
     if (!c) return;
-    if (alphabet !== 'kata') liste.push({ glyphe: c.hira, romaji: c.romaji, alphabet: 'hira' });
+    if (alphabet !== 'kata' && c.hira) liste.push({ glyphe: c.hira, romaji: c.romaji, alphabet: 'hira' });
     if (alphabet !== 'hira') liste.push({ glyphe: c.kata, romaji: c.romaji, alphabet: 'kata' });
   }));
   return liste;
+}
+
+/**
+ * Les caractères du même alphabet qui se lisent comme `c` s'affiche
+ * (sa première lecture) : じ et ぢ pour « ji », ヲ et ウォ pour « wo ».
+ * Le jeu les accepte tous quand il montre la lecture (sens « écrire ») et
+ * n'en prend aucun comme leurre (sens « choisir »).
+ */
+export function memeLecture(c) {
+  return caracteres(toutesLesLignes().map((l) => l.id), c.alphabet)
+    // La lecture AFFICHÉE des deux, pas toutes leurs lectures : チ accepte
+    // « ti » (Kunrei) mais ne doit pas passer pour ティ, ni を pour お.
+    .filter((autre) => autre.romaji[0] === c.romaji[0])
+    .map((autre) => autre.glyphe);
 }
 
 /**

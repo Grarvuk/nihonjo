@@ -10,9 +10,10 @@ import {
 } from './auth.js';
 import { recharger, donnees, preference, ecrirePreference, reprendrePreferencesLocales } from './etat.js';
 import { terminerSession, EVENEMENT_SORTIE, libelleFournisseur } from './session.js';
-import { avatar } from './composants.js';
+import { avatar, liensLegaux } from './composants.js';
 import { vueDemandee } from './routeur.js';
 import { icone } from './icones.js';
+import { estApplication } from './plateforme.js';
 import { echapper } from './utils.js';
 import { toast } from './ui.js';
 import * as reviser from './vues/reviser.js';
@@ -29,11 +30,16 @@ import * as lexique from './vues/lexique.js';
 import * as chapitres from './vues/chapitres.js';
 import * as compte from './vues/compte.js';
 import * as comptes from './vues/comptes.js';
+import * as groupes from './vues/groupes.js';
+import * as annee from './vues/annee.js';
+import * as essai from './vues/essai.js';
 import { ouvrirSauvegarde } from './echanges.js';
+import { demarrerPublicites, majBanniere } from './publicites.js';
+import { planifierRappels } from './rappels.js';
 
 const VUES = {
   reviser, liste, exercice, ecriture, paires, importer, kana, 'jeu-kana': jeuKana, kanji, 'jeu-kanji': jeuKanji, lexique, chapitres,
-  compte, comptes, // « Mon compte », « Gérer les comptes » (menu du compte ; pas d'onglet)
+  compte, comptes, groupes, annee, // « Mon compte », « Gérer les comptes », « Mes groupes », « Mon année » (menu du compte ; pas d'onglet)
 };
 // L'écran « Données » a disparu le 23/10 (tout est en base) : un ancien lien
 // #/donnees retombe sur l'accueil, comme toute vue inconnue.
@@ -51,6 +57,7 @@ function rendre() {
   nettoyer = null;
   const nom = VUES[vueDemandee()] ? vueDemandee() : 'reviser';
   document.body.dataset.vue = nom;
+  majBanniere(nom); // application Android : pas de bannière pendant un exercice (publicites.js)
   delete document.body.dataset.jeu; // posé par le jeu des kana (ou des kanjis) pendant une partie
   document.querySelectorAll('[data-onglet]').forEach((a) => {
     if (a.dataset.onglet === ONGLET[nom]) a.setAttribute('aria-current', 'page');
@@ -133,9 +140,42 @@ function viderVue() {
   if (nettoyer) nettoyer();
   nettoyer = null;
   document.body.dataset.vue = 'connexion';
+  majBanniere('connexion');
   majMenuCompte(null);
   return document.getElementById('vue');
 }
+
+/**
+ * La promesse (BL-014) : ce que voit d'abord qui arrive sans compte — pour
+ * qui, ce que ça fait, gratuit — puis trois captures. C'est aussi la page
+ * qu'on partage (BL-015). Le manuel suivi n'est pas nommé : ses droits ne
+ * sont pas vérifiés. Captures : outils/captures_presentation.py. Sur le
+ * site seulement, les liens vers les pages publiques de vocabulaire (BL-067)
+ * et « Pour les professeurs » (BL-074).
+ */
+const PROMESSE = `
+  <section class="promesse" aria-labelledby="titre-promesse">
+    <h1 id="titre-promesse">Le compagnon francophone de votre manuel de japonais</h1>
+    <ul class="promesse-points">
+      <li>Pour les francophones qui apprennent le japonais avec un manuel ou un cours.</li>
+      <li>Le vocabulaire de chaque chapitre est déjà saisi : vous le révisez, corrigé en français, au moment où vous alliez l'oublier.</li>
+      <li>Gratuit, sans abonnement.</li>
+    </ul>
+    ${estApplication() ? '' : `<p class="promesse-lien">Pas de manuel ? <a href="vocabulaire/">Le vocabulaire JLPT N5 en français</a>, liste par liste.</p>
+    <p class="promesse-lien">Vous enseignez le japonais ? <a href="professeurs/">Nihonjo pour les professeurs</a> : un code, et toute la classe reçoit vos chapitres.</p>`}
+  </section>`;
+const CAPTURES = `
+  <ul class="promesse-captures" aria-label="Aperçu de Nihonjo">
+    ${[
+      ['accueil', "chaque jour, les mots à revoir d'abord", "L'accueil : les mots à réviser aujourd'hui et un bouton pour commencer."],
+      ['correction', 'corrigé en français', 'Une question corrigée : le mot en kanji, en kana, en rōmaji et sa traduction française.'],
+      ['lexique', 'le vocabulaire déjà saisi', 'Le lexique : plus de mille mots du cours, avec leur lecture et leur sens.'],
+    ].map(([fichier, legende, alt]) => `
+      <li><figure>
+        <img src="assets/images/presentation/${fichier}.jpg" width="390" height="844" loading="lazy" decoding="async" alt="${alt}">
+        <figcaption>${legende}</figcaption>
+      </figure></li>`).join('')}
+  </ul>`;
 
 /**
  * L'écran de connexion, sur le modèle d'Odyvresse : deux groupes,
@@ -152,10 +192,11 @@ function afficherConnexion(message = '') {
       ${discord ? `<button class="bouton ${intention === 'connexion' ? 'bouton-principal' : 'bouton-secondaire'} bouton-large bouton-fournisseur bouton-discord" type="button" data-${intention}="discord">${icone('bulle')}<span>${intention === 'connexion' ? 'Se connecter avec Discord' : 'Créer un compte avec Discord'}</span></button>` : ''}
     </div>`;
   racine.innerHTML = `
-    <div class="connexion">
+    <div class="connexion connexion-publique">
+      ${PROMESSE}
       <div class="feuille feuille-connexion">
         <span class="masu-ligne masu-grand connexion-cases" lang="ja" style="--n:3" aria-hidden="true"><span class="masu">日</span><span class="masu">本</span><span class="masu">語</span></span>
-        <h1>Nihonjo</h1>
+        <p class="connexion-titre">Nihonjo</p>
         <p class="sous-titre">Révisions de vocabulaire japonais. Vos mots, vos chapitres et votre progression sont gardés dans votre compte, sur tous vos appareils.</p>
         ${message ? `<p class="connexion-message" role="status">${echapper(message)}</p>` : ''}
         ${dev ? `
@@ -179,10 +220,16 @@ function afficherConnexion(message = '') {
             ${boutons('inscription')}
           </section>
           ${google ? '<p class="connexion-note">Le même compte Google que sur Odyvresse.</p>' : ''}`}
+        <div class="connexion-essai">
+          <button class="bouton bouton-discret bouton-large" type="button" data-essai>${icone('jouer')}Essayer sans compte</button>
+          <p class="connexion-note">Dix questions sur le premier chapitre, sans rien enregistrer.</p>
+        </div>
+        ${liensLegaux()}
       </div>
+      ${CAPTURES}
     </div>`;
 
-  const occupe = (actif) => racine.querySelectorAll('.feuille-connexion button').forEach((b) => { b.disabled = actif; });
+  const occupe =(actif) => racine.querySelectorAll('.feuille-connexion button').forEach((b) => { b.disabled = actif; });
   const agir = async (action) => {
     occupe(true);
     try {
@@ -203,6 +250,7 @@ function afficherConnexion(message = '') {
     if (await seConnecterGoogle()) await creerCompte();
     return undefined;
   })));
+  racine.querySelector('[data-essai]').addEventListener('click', () => afficherEssai());
   const form = racine.querySelector('[data-form-dev]');
   if (form) {
     const adresse = () => {
@@ -215,6 +263,29 @@ function afficherConnexion(message = '') {
     });
     form.querySelector('[data-intention="inscription"]').addEventListener('click', () => agir(async () => { if (adresse()) await creerCompte(); }));
   }
+}
+
+/**
+ * « Essayer sans compte » (BL-046) : une partie de 10 questions avant de se
+ * connecter. Reste en vue « connexion » (pas de navigation : il n'y a pas
+ * de compte) ; rien n'est enregistré (vues/essai.js). `liste` : une liste
+ * des pages publiques de vocabulaire (BL-067), venue de #/essai?liste=….
+ */
+function afficherEssai(liste = '') {
+  const racine = viderVue();
+  essai.afficher(racine, { creerCompte: () => afficherConnexion(), liste: typeof liste === 'string' ? liste : '' });
+}
+
+/**
+ * « Réviser cette liste » sur une page publique de vocabulaire (BL-067) :
+ * #/essai?liste=<clé>. Rend la clé et efface l'adresse (un rechargement
+ * ou une connexion ne relance pas l'essai) ; null sinon.
+ */
+function listeDEssai() {
+  const m = /^#\/essai\?(?:.*&)?liste=([a-z0-9-]+)/.exec(location.hash);
+  if (!/^#\/essai(?:\?|$)/.test(location.hash)) return null;
+  history.replaceState(null, '', '#/reviser');
+  return m ? m[1] : '';
 }
 
 /**
@@ -281,7 +352,9 @@ function majMenuCompte(utilisateur) {
         <span class="menu-compte-email">${local ? 'Sans connexion : un seul compte sur ce poste.' : `${echapper(utilisateur.email)}${utilisateur.email ? ' · ' : ''}compte ${echapper(libelleFournisseur(utilisateur.fournisseur))}`}</span>
         ${admin ? '<span class="badge badge-admin">Administrateur</span>' : ''}
         <a class="bouton bouton-discret bouton-large menu-compte-lien" href="#/compte">${icone('compte')}Mon compte</a>
+        <a class="bouton bouton-discret bouton-large menu-compte-lien" href="#/annee">${icone('etincelle')}Mon année</a>
         <a class="bouton bouton-discret bouton-large menu-compte-lien" href="#/importer">${icone('importer')}Importer ou exporter des mots</a>
+        <a class="bouton bouton-discret bouton-large menu-compte-lien" href="#/groupes">${icone('equipe')}Mes groupes</a>
         ${admin ? `<a class="bouton bouton-discret bouton-large menu-compte-lien" href="#/comptes">${icone('equipe')}Gérer les comptes</a>` : ''}
         ${admin ? `<button type="button" class="bouton bouton-discret bouton-large menu-compte-lien" data-sauvegarde-complete>${icone('base')}Sauvegarde complète…</button>` : ''}
         ${local ? '' : `<button type="button" class="bouton bouton-secondaire bouton-large" data-deconnexion>${icone('sortie')}Se déconnecter</button>`}
@@ -324,6 +397,8 @@ async function entrer() {
     routageBranche = true;
   }
   rendre();
+  // Application Android : le rappel quotidien d'après les mots du compte (BL-012).
+  planifierRappels();
 }
 
 /** Le pseudo a changé (« Mon compte ») : l'en-tête suit. */
@@ -342,6 +417,9 @@ function retourDiscord() {
 async function demarrer() {
   document.querySelectorAll('[data-icone]').forEach((el) => el.insertAdjacentHTML('afterbegin', icone(el.dataset.icone)));
   initTheme();
+  // Application Android : le formulaire de consentement RGPD d'abord, puis
+  // les publicités (BL-033). Ne bloque pas le démarrage ; le site : rien.
+  demarrerPublicites();
   window.addEventListener(EVENEMENT_DECONNEXION, (e) => {
     if (document.body.dataset.vue !== 'connexion') afficherConnexion(e.detail || 'Votre session a expiré : reconnectez-vous.');
   });
@@ -363,6 +441,7 @@ async function demarrer() {
     return;
   }
   const raison = retourDiscord();
+  const liste = listeDEssai();
   if (raison === 'inexistant') {
     // Revenu de Discord avec un compte Discord sans compte Nihonjo : le
     // serveur garde l'identité 15 minutes (cookie), on propose l'inscription.
@@ -378,6 +457,8 @@ async function demarrer() {
   if (connecte) {
     await entrer();
     if (raison && RETOURS_DISCORD[raison]) toast(RETOURS_DISCORD[raison], 'erreur', 7000);
+  } else if (liste !== null) {
+    afficherEssai(liste); // déjà connecté : l'accueil ci-dessus (la liste JLPT est dans le cours, BL-064)
   } else {
     afficherConnexion(raison ? RETOURS_DISCORD[raison] || '' : '');
   }

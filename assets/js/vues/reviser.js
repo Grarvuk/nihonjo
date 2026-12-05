@@ -9,14 +9,15 @@
 //      en dernier.
 
 import {
-  donnees, categoriesAvecChapitres, chapitreCoche, cocherChapitres, filtres, ecrireFiltres,
-  motsSelectionnes, thematiques, compterStatuts, statut, tirerPrioritaires, preference, ecrirePreference,
-  nombreAReviser, motsDesChapitresCoches,
+  donnees, categoriesAvecChapitres, chapitreCoche, cocherChapitres, cocherSeulement, filtres, ecrireFiltres,
+  motsSelectionnes, thematiques, compterStatuts, statut, tirerPrioritaires, nouveauxRestants, preference, ecrirePreference,
+  nombreAReviser, motsDesChapitresCoches, majSerie, motsDifficiles, CHAPITRE_DIFFICILES, previsionRevisions,
 } from '../etat.js';
+import { appeler } from '../api.js';
 import { barreStatuts, badgeStatut, segments } from '../composants.js';
 import { masu } from '../masu.js';
-import { echapper, libelleChapitre, majuscule, pluriel, noteManuel, pageManuelEnClair } from '../utils.js';
-import { MODES, GROUPES_MODES, motsPourMode, lancerSession } from './exercice.js';
+import { echapper, libelleChapitre, majuscule, pluriel, noteManuel, noteJlpt, pageManuelEnClair, CHAPITRE_JLPT_N5, noteEnClair } from '../utils.js';
+import { MODES, GROUPES_MODES, motsPourMode, lancerSession, lancerInterro } from './exercice.js';
 import { lancerEcriture } from './ecriture.js';
 import { lancerPaires, pairesPossibles } from './paires.js';
 import { lancerJeuKana, reglagesJeu } from './jeu_kana.js';
@@ -26,9 +27,10 @@ import { caracteres, toutesLesLignes, maitrise } from '../donnees/syllabaires.js
 import { naviguer } from '../routeur.js';
 import { icone } from '../icones.js';
 import { detecterAnciennesDonnees, migrationDejaFaite } from '../migration_navigateur.js';
-import { toast } from '../ui.js';
+import { toast, dialogue, tenter } from '../ui.js';
 import { quandVoixPretes } from '../son.js';
 import { importerAncienneVersion } from '../echanges.js';
+import { planifierRappels } from '../rappels.js';
 
 const CLE_DERNIER_MODE = 'dernier_mode'; // préférence du compte (dans la base)
 
@@ -121,7 +123,148 @@ function progression() {
   const k = compterKanjis(kanjis);
   return ligne('Mots <small>des chapitres choisis</small>', c.appris, c['a revoir'], mots.length, 'indigo', c['en cours'], c['a rafraichir'])
     + kanaLigne('hira') + kanaLigne('kata')
-    + ligne(`Kanjis <small>${groupe === 'choisis' ? 'des chapitres choisis' : 'de 1re année'}</small>`, k.acquis, k['a revoir'], kanjis.length, 'violet', k['en cours']);
+    + ligne(`Kanjis <small>${groupe === 'choisis' ? 'des chapitres choisis' : 'de 1re année'}</small>`, k.appris, k['a revoir'], kanjis.length, 'violet', k['en cours'], k['a rafraichir']);
+}
+
+/**
+ * La prévision des révisions (BL-016, idée des « review forecasts » de Bunpro
+ * et d'Anki) : une frise des sept prochains jours, une barre par jour, qui rend
+ * visible la répétition espacée. Tous les mots du compte, pas seulement les
+ * chapitres cochés : ce sont eux qui reviendront. Pas de clic sur un jour (rien
+ * à reconstruire sous le doigt, règle n° 6). Le texte de tête est lu par le
+ * parcours : « demain N mots, cette semaine M ».
+ */
+function prevision() {
+  const jours = previsionRevisions(donnees().mots);
+  const semaine = jours.reduce((s, j) => s + j.nombre, 0);
+  const max = Math.max(1, ...jours.map((j) => j.nombre));
+  const n = (x) => x.toLocaleString('fr-FR');
+  const tete = semaine
+    ? `Demain ${pluriel(jours[1].nombre, 'mot')}, cette semaine ${n(semaine)}`
+    : 'Rien à revoir cette semaine';
+  const colonnes = jours.map((j, i) => {
+    const nom = i === 0 ? 'auj.' : i === 1 ? 'dem.' : j.date.toLocaleDateString('fr-FR', { weekday: 'short' });
+    const long = i === 0 ? 'aujourd’hui' : i === 1 ? 'demain' : j.date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric' });
+    return `<li class="prevision-jour${i === 0 ? ' prevision-aujourdhui' : ''}${j.nombre ? '' : ' prevision-vide'}">
+      <span class="prevision-nombre" aria-hidden="true">${j.nombre ? n(j.nombre) : ''}</span>
+      <span class="prevision-barre" aria-hidden="true"><i style="height:${((j.nombre / max) * 100).toFixed(1)}%"></i></span>
+      <span class="prevision-nom" aria-hidden="true">${nom}</span>
+      <span class="sr-only">${long} : ${pluriel(j.nombre, 'mot')}</span>
+    </li>`;
+  }).join('');
+  return `<p class="prevision-tete"><span class="surtitre">À revoir bientôt</span> <span data-prevision-texte>${tete}</span></p>
+    <ol class="prevision-frise">${colonnes}</ol>`;
+}
+
+/**
+ * La série de jours et l'objectif du jour (BL-011), à côté des anneaux.
+ * Tout est calculé au serveur (Depot::serieDesJours, heure de Paris) ; ici,
+ * on ne fait qu'écrire les textes et la largeur de la barre — mise à jour en
+ * place, le bouton « changer » n'est jamais reconstruit (règle n° 6).
+ */
+function rendreSerie(racine, serie) {
+  const zone = racine.querySelector('[data-serie]');
+  if (!zone) return;
+  zone.hidden = !serie;
+  if (!serie) return;
+  const { jours, aujourdhui, objectif, repos_pris: repos } = serie;
+  const atteint = aujourdhui >= objectif;
+  zone.querySelector('[data-serie-jours]').textContent = jours
+    ? `${pluriel(jours, 'jour')} de suite`
+    : 'Votre série commence aujourd’hui';
+  zone.querySelector('[data-serie-note]').textContent = atteint ? 'objectif du jour atteint'
+    : repos ? 'jour de repos pris cette semaine' : 'un jour de repos permis par semaine';
+  zone.querySelector('[data-objectif-texte]').textContent = `${Math.min(aujourdhui, 9999).toLocaleString('fr-FR')} / ${objectif.toLocaleString('fr-FR')} mots aujourd’hui`;
+  zone.querySelector('[data-objectif-barre]').style.width = `${Math.min(100, (aujourdhui / objectif) * 100).toFixed(1)}%`;
+  zone.classList.toggle('objectif-atteint', atteint);
+  // Le plafond de mots nouveaux (BL-070) : atteint, le tirage ne prend plus que des mots déjà vus.
+  const max = Number.isInteger(serie.nouveaux_max) ? serie.nouveaux_max : 10;
+  const nouveaux = serie.nouveaux || 0;
+  zone.querySelector('[data-nouveaux-texte]').textContent = max === 0 ? 'pas de mot nouveau : seulement des révisions'
+    : nouveaux >= max ? `${pluriel(nouveaux, 'nouveau mot', 'nouveaux mots')} aujourd’hui — c’est assez, révisez ceux d’hier`
+      : `${nouveaux.toLocaleString('fr-FR')} / ${pluriel(max, 'mot nouveau', 'mots nouveaux')} aujourd’hui`;
+}
+
+/** Relit la série au serveur (les réponses données depuis le chargement y sont comptées). */
+function rafraichirSerie(racine) {
+  return appeler('serie').then((s) => {
+    majSerie(s);
+    planifierRappels(); // application Android : objectif atteint → pas de rappel ce soir (BL-012)
+    if (racine.isConnected) rendreSerie(racine, s);
+  }).catch(() => {}); // l'accueil garde la série du chargement
+}
+
+/** « changer » : le nombre de réponses par jour qui fait tenir la série (préférence `objectif_jour`). */
+async function changerObjectif(racine) {
+  const actuel = (donnees().serie || {}).objectif || 10;
+  const n = await dialogue({
+    titre: 'Objectif du jour',
+    corps: `<label class="champ"><span class="champ-libelle">Mots à réviser chaque jour pour tenir la série</span>
+      <input type="number" min="1" max="500" step="1" inputmode="numeric" value="${actuel}" data-objectif></label>
+      <p class="objectif-note">Toutes les réponses comptent, justes ou non. Un jour manqué par semaine ne casse pas la série.</p>`,
+    actions: [
+      { libelle: 'Annuler' },
+      {
+        libelle: 'Enregistrer l’objectif',
+        genre: 'principal',
+        valider: (dlg) => {
+          const v = Math.round(Number(dlg.querySelector('[data-objectif]').value));
+          if (!(v >= 1 && v <= 500)) {
+            toast('Choisissez un nombre entre 1 et 500.', 'erreur');
+            return false;
+          }
+          return v;
+        },
+      },
+    ],
+  });
+  if (typeof n !== 'number') return;
+  await tenter(async () => {
+    await appeler('preference.ecrire', { cle: 'objectif_jour', valeur: n });
+    donnees().preferences.objectif_jour = n;
+    await rafraichirSerie(racine);
+  }, 'Objectif enregistré.');
+}
+
+/** « changer » : le plafond de mots nouveaux découverts par jour (préférence `nouveaux_jour`, BL-070). */
+async function changerNouveaux(racine) {
+  const s = donnees().serie || {};
+  const actuel = Number.isInteger(s.nouveaux_max) ? s.nouveaux_max : 10;
+  const n = await dialogue({
+    titre: 'Mots nouveaux par jour',
+    corps: `<label class="champ"><span class="champ-libelle">Mots nouveaux à découvrir au plus chaque jour</span>
+      <input type="number" min="0" max="500" step="1" inputmode="numeric" value="${actuel}" data-nouveaux></label>
+      <p class="objectif-note">Une fois ce nombre atteint, les révisions ne prennent plus que des mots déjà vus : la pile à revoir reste à votre mesure. Les mots à revoir passent toujours devant. 0 : aucun mot nouveau.</p>`,
+    actions: [
+      { libelle: 'Annuler' },
+      {
+        libelle: 'Enregistrer le nombre',
+        genre: 'principal',
+        valider: (dlg) => {
+          const v = Math.round(Number(dlg.querySelector('[data-nouveaux]').value));
+          if (!(v >= 0 && v <= 500)) {
+            toast('Choisissez un nombre entre 0 et 500.', 'erreur');
+            return false;
+          }
+          return v;
+        },
+      },
+    ],
+  });
+  if (typeof n !== 'number') return;
+  await tenter(async () => {
+    await appeler('preference.ecrire', { cle: 'nouveaux_jour', valeur: n });
+    donnees().preferences.nouveaux_jour = n;
+    await rafraichirSerie(racine);
+  }, 'Nombre enregistré.');
+}
+
+/** Le message quand un tirage est vide : le plafond de mots nouveaux (BL-070), ou une sélection vide. */
+function messageAucunMot(choisis) {
+  if (nouveauxRestants() === 0 && choisis.some((m) => statut(m) === 'non acquis')) {
+    return 'Assez de mots nouveaux pour aujourd’hui : choisissez des mots déjà vus, ou changez le nombre sur l’accueil.';
+  }
+  return 'Aucun mot ne correspond à cette sélection.';
 }
 
 /**
@@ -153,8 +296,13 @@ export function exerciceConseille(choisis, dernier) {
   if (ecrire(enCours).length) {
     return { id: 'fr-jp', mots: enCours, raison: `${pluriel(enCours.length, 'mot')} en cours : encore une réussite de suite pour les acquérir.` };
   }
+  const permis = nouveauxRestants(); // plafond de mots nouveaux par jour (BL-070)
+  if (nouveaux.length && permis === 0) {
+    const s = donnees().serie || {};
+    return { id: dernier, mots: choisis, raison: `${pluriel(s.nouveaux || 0, 'nouveau mot', 'nouveaux mots')} aujourd’hui : c’est assez, révisez ceux d’hier.` };
+  }
   if (nouveaux.length) {
-    if (pairesPossibles(nouveaux) >= 2) return { id: 'paires', mots: nouveaux, raison: `${pluriel(nouveaux.length, 'mot nouveau', 'mots nouveaux')} : faire connaissance par les paires.` };
+    if (permis >= 2 && pairesPossibles(nouveaux) >= 2) return { id: 'paires', mots: nouveaux, raison: `${pluriel(nouveaux.length, 'mot nouveau', 'mots nouveaux')} : faire connaissance par les paires.` };
     return { id: 'jp-fr', mots: nouveaux, raison: `${pluriel(nouveaux.length, 'mot nouveau', 'mots nouveaux')} : les découvrir.` };
   }
   return { id: dernier, mots: choisis, raison: 'Rien à rafraîchir aujourd’hui : une révision pour consolider, les plus anciens d’abord.' };
@@ -205,6 +353,8 @@ export function afficher(racine) {
         <span class="surtitre">${echapper(dateDuJourEnLettres())} · <span lang="ja">${salut.jp}</span> ${salut.romaji}</span>
         <h1 id="titre-accueil">${salut.fr}${nom ? ` ${echapper(nom)}` : ''},<br><em>on reprend doucement.</em></h1>
         <p class="accueil-etat" data-etat aria-live="polite"></p>
+        ${donnees().chapitres.some((c) => c.id === CHAPITRE_JLPT_N5) ? `
+        <p class="accueil-jlpt">Pas de manuel&nbsp;? <button type="button" class="lien" data-jlpt-n5>Commencez par le JLPT N5</button></p>` : ''}
       </header>
 
       <section class="carte-priorite" aria-labelledby="titre-priorite">
@@ -249,9 +399,20 @@ export function afficher(racine) {
       <section class="bande-progres" aria-labelledby="titre-progres">
         <div class="bande-intro">
           <span class="surtitre" id="titre-progres">Votre progression</span>
-          <strong>Un peu chaque jour vaut mieux qu'un grand soir.</strong>
+          <div class="serie-jours" data-serie hidden>
+            <div class="pastille-serie">
+              <span class="serie-flamme" lang="ja" aria-hidden="true">火</span>
+              <span class="serie-texte"><strong data-serie-jours></strong><small data-serie-note></small></span>
+            </div>
+            <div class="objectif-jour">
+              <p class="objectif-tete"><span data-objectif-texte></span><button type="button" class="bouton-texte" data-objectif-changer>changer</button></p>
+              <span class="barre-objectif" aria-hidden="true"><i data-objectif-barre></i></span>
+              <p class="objectif-tete objectif-nouveaux"><span data-nouveaux-texte></span><button type="button" class="bouton-texte" data-nouveaux-changer>changer</button></p>
+            </div>
+          </div>
         </div>
         <dl class="accueil-progres">${progression()}</dl>
+        <div class="prevision" data-prevision>${prevision()}</div>
       </section>
 
       <section class="accueil-exercices" aria-labelledby="titre-exercices">
@@ -344,8 +505,29 @@ export function afficher(racine) {
   const boutonRapide = racine.querySelector('[data-rapide]');
 
   // ----- chapitres -------------------------------------------------------
+  // Le chapitre virtuel « Mots difficiles » (BL-047) : seulement s'il y en a.
+  const sectionDifficiles = () => {
+    const difficiles = motsDifficiles();
+    if (!difficiles.length) return '';
+    return `
+        <section class="categorie categorie-difficiles">
+          <div class="categorie-tete">
+            <h3>À travailler</h3>
+            <span class="compte">${pluriel(difficiles.length, 'mot')}</span>
+            <p class="categorie-note">Ratés trois fois ou plus : ils reviennent plus vite. Inventez-leur un moyen mnémotechnique ; pour vos mots, notez-le dans leur contexte (Lexique, crayon).</p>
+          </div>
+          <div class="puces puces-chapitres">
+            <button type="button" class="puce-chapitre" data-chapitre="${CHAPITRE_DIFFICILES}" aria-pressed="${chapitreCoche(CHAPITRE_DIFFICILES)}">
+              <span class="puce-ligne"><span class="puce-nom">Mots difficiles</span><span class="puce-nb">${difficiles.length}</span></span>
+              ${barreStatuts(difficiles)}
+              ${icone('coche')}
+            </button>
+          </div>
+        </section>`;
+  };
+
   const rendreCategories = () => {
-    zoneCategories.innerHTML = categoriesAvecChapitres().map((cat) => {
+    zoneCategories.innerHTML = sectionDifficiles() + categoriesAvecChapitres().map((cat) => {
       const ids = cat.chapitres.map((c) => c.id);
       const motsCat = mots.filter((m) => m.chapitres.some((c) => ids.includes(c)));
       return `
@@ -358,12 +540,14 @@ export function afficher(racine) {
               <button type="button" class="lien" data-aucun="${echapper(cat.nom)}">Aucun</button>
             </span>
             ${noteManuel(ids) ? `<p class="categorie-note">${echapper(noteManuel(ids))}</p>` : ''}
+            ${noteJlpt(ids) ? `<p class="categorie-note">${echapper(noteJlpt(ids))}</p>` : ''}
           </div>
           <div class="puces puces-chapitres">${cat.chapitres.map((c) => {
             const motsChap = mots.filter((m) => m.chapitres.includes(c.id));
             return `
               <button type="button" class="puce-chapitre" data-chapitre="${echapper(c.id)}" aria-pressed="${chapitreCoche(c.id)}"${pageManuelEnClair(c.id) ? ` title="${echapper(pageManuelEnClair(c.id))}"` : ''}>
                 <span class="puce-ligne"><span class="puce-nom">${echapper(libelleChapitre(c.id))}</span><span class="puce-nb">${motsChap.length}</span></span>
+                ${c.interro ? `<span class="puce-interro" title="Dernière interro">Interro : ${noteEnClair(c.interro.note)}</span>` : ''}
                 ${barreStatuts(motsChap)}
                 ${icone('coche')}
               </button>`;
@@ -391,6 +575,15 @@ export function afficher(racine) {
     return undefined;
   });
 
+  // « Pas de manuel ? » : ne garder que le JLPT N5 dans la sélection (BL-045).
+  // Le bouton est dans l'en-tête : les zones redessinées ne le contiennent pas.
+  racine.querySelector('[data-jlpt-n5]')?.addEventListener('click', () => {
+    cocherSeulement([CHAPITRE_JLPT_N5]);
+    rendreCategories();
+    rendreSelection();
+    toast('Sélection : les mots du JLPT N5.', 'succes');
+  });
+
   racine.querySelector('[data-vers-choix]').addEventListener('click', (e) => {
     e.preventDefault(); // l'ancre #choix casserait le routage par #/vue
     racine.querySelector('#choix').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -413,7 +606,17 @@ export function afficher(racine) {
       </label>
       ${segments('statut', [['tous', 'Tous'], ['non acquis', 'Nouveaux'], ['en cours', 'En cours'], ['a revoir', 'À revoir'], ['acquis', 'Acquis'], ['a rafraichir', 'À rafraîchir']], f.statut, 'État')}
     </div>
-    <button type="button" class="bouton bouton-secondaire bouton-large" data-liste>${icone('liste')}Voir la liste des mots</button>`;
+    <button type="button" class="bouton bouton-secondaire bouton-large" data-liste>${icone('liste')}Voir la liste des mots</button>
+    <div class="interro-chapitre" data-interro hidden>
+      <span class="surtitre">Interro du chapitre</span>
+      <p class="interro-explication">Tous les mots du chapitre, une fois, du français vers le japonais. Sans aide ni correction avant la fin : une note sur 20.</p>
+      <label class="champ">
+        <span class="champ-libelle">Chapitre</span>
+        <select data-interro-chapitre></select>
+      </label>
+      <p class="interro-derniere" data-interro-derniere></p>
+      <button type="button" class="bouton bouton-secondaire bouton-large" data-interro-lancer>${icone('crayon')}<span data-interro-libelle>Faire l'interro</span></button>
+    </div>`;
   // Un thème enregistré qui n'existe plus (mots supprimés) : retour à « tous ».
   if (f.thematique !== 'tous' && !themes.includes(f.thematique)) ecrireFiltres({ ...f, thematique: 'tous' });
 
@@ -445,7 +648,8 @@ export function afficher(racine) {
   const rendreSelection = () => {
     const choisis = motsSelectionnes();
     const c = compterStatuts(choisis);
-    const nbChapitres = donnees().chapitres.filter((ch) => chapitreCoche(ch.id)).length;
+    const nbChapitres = donnees().chapitres.filter((ch) => chapitreCoche(ch.id)).length
+      + (chapitreCoche(CHAPITRE_DIFFICILES) && motsDifficiles().length ? 1 : 0);
 
     zoneSelection.querySelector('[data-nombre]').textContent = choisis.length.toLocaleString('fr-FR');
     zoneSelection.querySelector('[data-libelle-nombre]').textContent = choisis.length > 1 ? 'mots sélectionnés' : 'mot sélectionné';
@@ -453,7 +657,7 @@ export function afficher(racine) {
     racine.querySelector('.accueil-progres').innerHTML = progression();
     { // les cartes « Kanji » suivent les chapitres choisis (compte mis à jour en place)
       const kanjis = kanjisDuGroupe(groupeKanjiAccueil());
-      const nb = `${compterKanjis(kanjis).acquis} acquis sur ${kanjis.length}`;
+      const nb = `${compterKanjis(kanjis).appris} acquis sur ${kanjis.length}`;
       racine.querySelectorAll('[data-kanji-exercice] [data-nb]').forEach((n) => { n.textContent = nb; });
     }
     const prio = motPrioritaire(choisis);
@@ -523,7 +727,49 @@ export function afficher(racine) {
     carteP.disabled = nPaires < 2;
     carteP.classList.toggle('carte-dernier', idRapide === 'paires');
     carteP.querySelector('[data-nb]').textContent = nPaires < 2 ? 'pas assez de mots' : pluriel(nPaires, 'paire');
+    rendreInterro();
   };
+
+  // ----- l'interro du chapitre (BL-071) -----------------------------------
+  // Les chapitres cochés qui ont des mots (pas « Mots difficiles », virtuel).
+  // ⚠️ La liste n'est refaite que si les chapitres cochés changent : refaite
+  // à chaque rendreSelection (le champ « Mots par session » qui perd le
+  // focus), elle avalerait le clic sur « Faire l'interro » (règle 6).
+  const zoneInterro = zoneSelection.querySelector('[data-interro]');
+  const choixInterro = zoneInterro.querySelector('[data-interro-chapitre]');
+  const motsDuChapitre = (cle) => donnees().mots.filter((m) => m.chapitres.includes(cle));
+  let signatureInterro = null;
+  const majDetailInterro = () => {
+    const chap = donnees().chapitres.find((c) => c.id === choixInterro.value);
+    const n = chap ? motsDuChapitre(chap.id).length : 0;
+    zoneInterro.querySelector('[data-interro-derniere]').textContent = chap?.interro
+      ? `Dernière note : ${noteEnClair(chap.interro.note)} (${chap.interro.justes} sur ${chap.interro.mots}).`
+      : 'Pas encore d’interro sur ce chapitre.';
+    zoneInterro.querySelector('[data-interro-libelle]').textContent = `Faire l'interro (${pluriel(n, 'mot')})`;
+  };
+  const rendreInterro = () => {
+    const chapitres = donnees().chapitres.filter((c) => chapitreCoche(c.id) && motsDuChapitre(c.id).length);
+    const signature = chapitres.map((c) => c.id).join('|');
+    zoneInterro.hidden = !chapitres.length;
+    if (signature !== signatureInterro) {
+      signatureInterro = signature;
+      const garde = choixInterro.value;
+      choixInterro.innerHTML = chapitres.map((c) => `<option value="${echapper(c.id)}">${echapper(libelleChapitre(c.id))}</option>`).join('');
+      if (chapitres.some((c) => c.id === garde)) choixInterro.value = garde;
+    }
+    majDetailInterro();
+  };
+  // Le choix du chapitre n'est pas un filtre : ne pas le laisser remonter à lireFiltres.
+  choixInterro.addEventListener('change', (e) => {
+    e.stopPropagation();
+    majDetailInterro();
+  });
+  zoneInterro.querySelector('[data-interro-lancer]').addEventListener('click', () => {
+    const cle = choixInterro.value;
+    const tous = motsDuChapitre(cle);
+    if (!tous.length) return toast('Ce chapitre n’a aucun mot.', 'erreur');
+    return lancerInterro(cle, tous);
+  });
 
   // ----- lancer ----------------------------------------------------------
   boutonRapide.addEventListener('click', () => {
@@ -534,9 +780,10 @@ export function afficher(racine) {
     const n = limiteChoisie();
     const premiers = tirerPrioritaires(motsPourMode(conseil.id, conseil.mots), n);
     const ids = new Set(premiers.map((m) => m.id));
-    const complement = tirerPrioritaires(motsPourMode(conseil.id, choisis).filter((m) => !ids.has(m.id)), n - premiers.length);
+    const permis = nouveauxRestants() - premiers.filter((m) => statut(m) === 'non acquis').length; // un seul plafond pour les deux tirages (BL-070)
+    const complement = tirerPrioritaires(motsPourMode(conseil.id, choisis).filter((m) => !ids.has(m.id)), n - premiers.length, permis);
     const tirage = [...premiers, ...complement];
-    if (!tirage.length) return toast('Aucun mot ne correspond à cette sélection.', 'erreur');
+    if (!tirage.length) return toast(messageAucunMot(choisis), 'erreur');
     return lancerSession(conseil.id, tirage, 0);
   });
 
@@ -547,12 +794,15 @@ export function afficher(racine) {
       if (!choisis.length) return toast('Aucun mot ne correspond à cette sélection.', 'erreur');
       ecrirePreference(CLE_DERNIER_MODE, b.dataset.mode);
       // Les mots à reprendre et ceux dont la révision est due d'abord.
-      return lancerSession(b.dataset.mode, tirerPrioritaires(choisis, limiteChoisie()), 0);
+      const tirage = tirerPrioritaires(choisis, limiteChoisie());
+      if (!tirage.length) return toast(messageAucunMot(choisis), 'erreur');
+      return lancerSession(b.dataset.mode, tirage, 0);
     }
     if (e.target.closest('[data-paires]')) return lancerPaires(motsSelectionnes());
     if (e.target.closest('[data-ecriture]')) {
       const n = limiteChoisie();
-      const tirage = tirerPrioritaires(motsSelectionnes(), n);
+      // Sans plafond de mots nouveaux : l'écriture ne touche pas la progression (BL-070).
+      const tirage = tirerPrioritaires(motsSelectionnes(), n, Infinity);
       if (!tirage.length) return toast('Aucun mot ne correspond à cette sélection.', 'erreur');
       return lancerEcriture(tirage.map((m) => m.id));
     }
@@ -598,6 +848,10 @@ export function afficher(racine) {
 
   rendreCategories();
   rendreSelection();
+  rendreSerie(racine, donnees().serie);
+  rafraichirSerie(racine);
+  racine.querySelector('[data-objectif-changer]').addEventListener('click', () => changerObjectif(racine));
+  racine.querySelector('[data-nouveaux-changer]').addEventListener('click', () => changerNouveaux(racine));
   // La voix japonaise arrive en retard (son.js) : la carte de la dictée se
   // réveille quand elle est là. Mise à jour en place (règle n° 6).
   const accueil = racine.querySelector('.accueil');

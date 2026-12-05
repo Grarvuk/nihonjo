@@ -12,6 +12,11 @@
 // retirerMotsDuChapitre) : un mot du compte ne quitte jamais « Mes mots »,
 // un mot du compte n'entre pas dans un chapitre du cours.
 // Le chapitre affiché est dans l'ancre (#/chapitres?chapitre=<clé>).
+//
+// La bibliothèque (BL-013, 30/11/2026) : un chapitre à soi se PUBLIE
+// (« Publier », nom du manuel, leçon) ; ceux des autres se trouvent sous
+// « Chapitres d'autres apprenants » et se COPIENT dans le compte
+// (Depot::copierPublication : une copie, pas un lien).
 
 import {
   donnees, recharger, categoriesAvecChapitres, nomsCategories, thematiques, renommerChapitreCoche,
@@ -106,9 +111,24 @@ export function afficher(racine) {
           <h2>${echapper(cat.nom)} <span class="groupe-note">${estAdmin() ? '(cours)' : '(cours : pour y prendre des mots)'}</span></h2>
           ${noteManuel(cat.chapitres.map((c) => c.id)) ? `<p class="groupe-manuel">${echapper(noteManuel(cat.chapitres.map((c) => c.id)))}</p>` : ''}
           ${cat.chapitres.map(item).join('')}
-        </div>`).join('')}`;
+        </div>`).join('')}
+      <div class="groupe-liste">
+        <h2>Chapitres d’autres apprenants</h2>
+        <button type="button" class="item-chapitre item-bibliotheque" data-bibliotheque>
+          <span class="item-ligne"><span class="item-nom">${icone('equipe')}Parcourir la bibliothèque</span></span>
+          <span class="item-aide">copiez les chapitres que d’autres ont publiés</span>
+        </button>
+      </div>`;
   };
-  zoneListe.addEventListener('click', (e) => {
+  zoneListe.addEventListener('click', async (e) => {
+    if (e.target.closest('[data-bibliotheque]')) {
+      const r = await dialogueBibliotheque();
+      if (!r) return;
+      await tenter(recharger);
+      toast(`Chapitre « ${libelleChapitre(r.id)} » copié dans vos chapitres : ${pluriel(r.nb_mots, 'mot')}${r.crees ? `, dont ${pluriel(r.crees, 'nouveau mot', 'nouveaux mots')} à vous` : ''}.`, 'succes', 6000);
+      choisir(r.id, { defiler: true });
+      return;
+    }
     const b = e.target.closest('[data-choisir]');
     if (b) choisir(b.dataset.choisir, { defiler: true });
   });
@@ -139,11 +159,14 @@ export function afficher(racine) {
           <p class="detail-sur">${surTitre}</p>
           <h2>${echapper(libelleChapitre(c.id))}</h2>
           <p class="detail-compte">${pluriel(tous.length, 'mot')}, ${cpt.acquis} acquis</p>
+          ${c.publication ? `<p class="detail-publie">${icone('equipe')}Publié dans la bibliothèque${references(c.publication) ? ` (${echapper(references(c.publication))})` : ''}${c.publication.nb_copies ? `, copié ${pluriel(c.publication.nb_copies, 'fois', 'fois')}` : ''}</p>` : ''}
           <div class="detail-barre">${barreStatuts(tous, { grande: true })}</div>
         </div>
         <div class="detail-actions">
           <button type="button" class="bouton bouton-secondaire" data-reviser-chapitre${tous.length ? '' : ' disabled'}>${icone('jouer')}Réviser ce chapitre</button>
           <button type="button" class="bouton-icone" data-exporter-chapitre aria-label="Exporter ce chapitre (fichier à réimporter)" title="Exporter ce chapitre (fichier à réimporter)"${tous.length ? '' : ' disabled'}>${icone('telecharger')}</button>
+          ${c.origine === 'perso' && !estMesMots(c) && (tous.length || c.publication) ? `
+            <button type="button" class="bouton-icone${c.publication ? ' bouton-icone-actif' : ''}" data-publier aria-label="${c.publication ? 'Publication : modifier ou retirer' : 'Publier dans la bibliothèque'}" title="${c.publication ? 'Publication : modifier ou retirer' : 'Publier dans la bibliothèque'}">${icone('envoyer')}</button>` : ''}
           ${c.modifiable && !estMesMots(c) ? `
             <button type="button" class="bouton-icone" data-renommer aria-label="Renommer ou changer de catégorie" title="Renommer ou changer de catégorie">${icone('crayon')}</button>
             <button type="button" class="bouton-icone bouton-icone-danger" data-supprimer aria-label="Supprimer le chapitre" title="Supprimer le chapitre">${icone('corbeille')}</button>` : ''}
@@ -282,6 +305,11 @@ export function afficher(racine) {
     if (e.target.closest('[data-ajouter-mots]')) {
       const r = await dialogueAjout(c);
       if (r) await apres(messageAjout(r, c));
+      return;
+    }
+    if (e.target.closest('[data-publier]')) {
+      const r = await dialoguePublication(c);
+      if (r) await apres(r.retiree ? 'Publication retirée : le chapitre reste à vous.' : `« ${libelleChapitre(c.id)} » est dans la bibliothèque.`);
       return;
     }
     if (e.target.closest('[data-renommer]')) {
@@ -496,6 +524,143 @@ async function dialogueAjout(cible) {
       },
     ],
   });
+}
+
+// ---------------------------------------------------------------------
+// La bibliothèque : publier un chapitre, copier celui d'un autre (BL-013)
+// ---------------------------------------------------------------------
+
+/** « Genki, leçon 3 » : le manuel et la leçon d'une publication, s'ils sont donnés. */
+function references(p) {
+  return [p.manuel, p.lecon ? (/^\d+$/.test(p.lecon) ? `leçon ${p.lecon}` : p.lecon) : ''].filter(Boolean).join(', ');
+}
+
+async function dialoguePublication(chap) {
+  const p = chap.publication;
+  const corps = document.createElement('div');
+  corps.innerHTML = `
+    <p class="aide-formulaire">Les autres comptes verront ce chapitre et ses mots dans « Chapitres d’autres apprenants », sous votre pseudo (« Mon compte ») ou, sans pseudo, comme « un apprenant ». Ils en feront une <strong>copie</strong> : ce que vous changez ensuite ne les suit pas. Votre progression reste à vous.</p>
+    <div class="grille-formulaire">
+      <label class="champ"><span class="champ-libelle">Manuel (facultatif)</span><input type="text" name="manuel" maxlength="60" placeholder="Minna no Nihongo" value="${echapper(p?.manuel || '')}"></label>
+      <label class="champ"><span class="champ-libelle">Leçon (facultatif)</span><input type="text" name="lecon" maxlength="60" placeholder="12" value="${echapper(p?.lecon || '')}"></label>
+    </div>`;
+  return dialogue({
+    titre: p ? `« ${libelleChapitre(chap.id)} » dans la bibliothèque` : `Publier « ${libelleChapitre(chap.id)} »`,
+    corps,
+    apresOuverture: () => { if (matchMedia('(pointer: fine)').matches) corps.querySelector('[name="manuel"]').focus(); },
+    actions: [
+      { libelle: 'Annuler', valeur: null, genre: 'discret' },
+      ...(p ? [{
+        libelle: 'Retirer la publication',
+        genre: 'danger',
+        valider: async () => {
+          try {
+            return await appeler('publication.retirer', { id: p.id });
+          } catch (err) {
+            toast(err.message, 'erreur');
+            return false;
+          }
+        },
+      }] : []),
+      {
+        libelle: p ? 'Enregistrer' : 'Publier le chapitre',
+        genre: 'principal',
+        valider: async () => {
+          try {
+            return await appeler('publication.publier', {
+              chapitre: chap.id,
+              manuel: corps.querySelector('[name="manuel"]').value,
+              lecon: corps.querySelector('[name="lecon"]').value,
+            });
+          } catch (err) {
+            toast(err.message, 'erreur');
+            return false;
+          }
+        },
+      },
+    ],
+  });
+}
+
+/** Résout avec le résultat de `publication.copier` (le nouveau chapitre), ou null. */
+async function dialogueBibliotheque() {
+  let publications = null;
+  let q = '';
+  let fenetre = null;
+  let copie = null;
+  const corps = document.createElement('div');
+  corps.className = 'bibliotheque';
+  corps.innerHTML = `
+    <p class="aide-formulaire">Les chapitres que d’autres apprenants ont publiés. « Copier » en fait un chapitre à vous : ses mots s’ajoutent à « Mes mots » (sauf ceux du cours, déjà là), et vous les modifiez comme les vôtres. Pour publier un des vôtres : ouvrez-le, puis ${icone('envoyer')}.</p>
+    <label class="champ-recherche champ-recherche-petit">${icone('recherche')}<input type="search" placeholder="Chercher (titre, manuel, leçon, auteur, mot)" data-filtre aria-label="Chercher dans la bibliothèque"></label>
+    <ul class="liste-publications" data-publications aria-live="polite"><li class="vide">Chargement…</li></ul>`;
+
+  const texte = (p) => normaliser([p.nom.replace(/_/g, ' '), p.categorie, p.manuel, p.lecon, p.auteur || '', ...p.apercu.flatMap((m) => [m.fr, m.jp])].join(' '));
+  const rendre = () => {
+    const zone = corps.querySelector('[data-publications]');
+    if (!publications) return;
+    const nq = normaliser(q);
+    const liste = publications.filter((p) => !nq || texte(p).includes(nq));
+    if (!liste.length) {
+      zone.innerHTML = `<li class="vide">${publications.length ? 'Aucun chapitre ne correspond.' : 'Personne n’a encore publié de chapitre. Ouvrez un de vos chapitres puis « Publier » pour ouvrir la bibliothèque.'}</li>`;
+      return;
+    }
+    zone.innerHTML = liste.map((p) => `
+      <li class="publication" data-publication="${p.id}">
+        <div class="publication-tete">
+          <h3>${echapper(libelleChapitre(p.nom))}</h3>
+          <p class="publication-infos">${[references(p), `par ${p.mienne ? 'vous' : (p.auteur || 'un apprenant')}`, pluriel(p.nb_mots, 'mot'), p.nb_copies ? `copié ${pluriel(p.nb_copies, 'fois', 'fois')}` : ''].filter(Boolean).map(echapper).join(' · ')}</p>
+        </div>
+        <p class="publication-apercu">${p.apercu.map((m) => `<span lang="fr">${echapper(m.fr)}</span> <span lang="ja">${echapper(m.jp)}</span>`).join(' · ')}${p.nb_mots > p.apercu.length ? ' …' : ''}</p>
+        <div class="publication-actions">
+          ${p.retirable ? `<button type="button" class="bouton bouton-discret bouton-petit" data-retirer-publication>${icone('corbeille')}Retirer la publication</button>` : ''}
+          ${p.mienne ? '<span class="publication-note">votre chapitre</span>' : `<button type="button" class="bouton bouton-principal bouton-petit" data-copier-publication>${icone('copier')}Copier dans mes chapitres</button>`}
+        </div>
+      </li>`).join('');
+  };
+
+  corps.addEventListener('click', async (e) => {
+    const li = e.target.closest('[data-publication]');
+    if (!li) return;
+    const p = publications.find((x) => x.id === Number(li.dataset.publication));
+    if (!p) return;
+    if (e.target.closest('[data-copier-publication]')) {
+      const bouton = e.target.closest('[data-copier-publication]');
+      bouton.disabled = true;
+      const r = await tenter(() => appeler('publication.copier', { id: p.id }));
+      bouton.disabled = false;
+      if (r) { copie = r; fenetre?.close(); }
+    } else if (e.target.closest('[data-retirer-publication]')) {
+      const ok = await confirmer(`Retirer « ${libelleChapitre(p.nom)} » de la bibliothèque ?`,
+        p.mienne ? 'Le chapitre reste à vous ; les copies déjà faites restent à ceux qui les ont faites.'
+          : 'Ce chapitre n’est pas à vous : vous le retirez en tant qu’administrateur. Il reste dans le compte de son auteur, et les copies déjà faites restent.',
+        { libelleOk: 'Retirer la publication', danger: true });
+      if (!ok) return;
+      const r = await tenter(() => appeler('publication.retirer', { id: p.id }), 'Publication retirée.');
+      if (r) { publications = publications.filter((x) => x.id !== p.id); rendre(); }
+    }
+  });
+  const filtre = corps.querySelector('[data-filtre]');
+  filtre.addEventListener('input', () => { q = filtre.value; rendre(); });
+  filtre.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
+
+  const fin = dialogue({
+    titre: 'Chapitres d’autres apprenants',
+    corps,
+    large: true,
+    apresOuverture: async (dlg) => {
+      fenetre = dlg;
+      try {
+        publications = (await appeler('publications')).publications;
+        rendre();
+      } catch (err) {
+        corps.querySelector('[data-publications]').innerHTML = `<li class="vide">${echapper(err.message)}</li>`;
+      }
+    },
+    actions: [{ libelle: 'Fermer', valeur: null, genre: 'discret' }],
+  });
+  await fin;
+  return copie;
 }
 
 // ---------------------------------------------------------------------

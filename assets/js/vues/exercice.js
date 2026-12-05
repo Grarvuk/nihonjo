@@ -11,12 +11,12 @@
 // seulement sur un kanji, dictée et choix de lecture ajoutés.
 
 import { appeler } from '../api.js';
-import { majProgression, statut, donnees } from '../etat.js';
+import { majProgression, majInterro, statut, donnees } from '../etat.js';
 import { naviguer } from '../routeur.js';
 import { masu } from '../masu.js';
 import { creerClavier } from '../clavier.js';
 import { badgeStatut, japonaisEnLigne } from '../composants.js';
-import { echapper, melanger, normaliser, aDesKanjis, pluriel, comparerFrancais, estEnLettresLatines } from '../utils.js';
+import { echapper, melanger, normaliser, aDesKanjis, pluriel, comparerFrancais, estEnLettresLatines, libelleChapitre, noteEnClair } from '../utils.js';
 import { dictionnaireKanjis } from '../donnees/liste_kanjis.js';
 import { versHiragana } from '../donnees/syllabaires.js';
 import { icone } from '../icones.js';
@@ -315,6 +315,21 @@ export function lancerSession(idMode, mots, limite) {
   naviguer('exercice');
 }
 
+/**
+ * L'interro du chapitre (BL-071) : TOUS les mots du chapitre, une fois, dans
+ * le désordre, en Français → japonais. Sans aide (ni contexte, ni état du
+ * mot), sans correction ni score avant la fin, sans seconde chance. À la
+ * fin : une note sur 20, gardée au serveur (la dernière par chapitre,
+ * `interro.resultat`), les mots ratés et « Réviser les ratés ». Chaque
+ * réponse compte aussi pour la progression, comme en Français → japonais.
+ */
+export function lancerInterro(cleChapitre, mots) {
+  session = {
+    mode: 'fr-jp', mots: melanger(mots), index: 0, bons: 0, faux: 0, erreurs: [], resultats: [], interro: { chapitre: cleChapitre },
+  };
+  naviguer('exercice');
+}
+
 export function afficher(racine) {
   if (!session) {
     naviguer('reviser');
@@ -327,11 +342,11 @@ export function afficher(racine) {
   racine.innerHTML = `
     <div class="exercice exercice-session">
       <aside class="session-rail" aria-label="La session">
-        <button type="button" class="bouton-texte session-quitter" data-arreter>${icone('retour')}Quitter la session</button>
+        <button type="button" class="bouton-texte session-quitter" data-arreter>${icone('retour')}${session.interro ? 'Abandonner l’interro' : 'Quitter la session'}</button>
         <div class="session-titre">
-          <span class="surtitre">Session</span>
-          <h1 class="exercice-titre">${echapper(mode.nom).replace(' → ', '<br>→ ')}</h1>
-          <p>${pluriel(session.mots.length, 'mot')}, les mots à reprendre d'abord</p>
+          <span class="surtitre">${session.interro ? 'Interro' : 'Session'}</span>
+          <h1 class="exercice-titre">${session.interro ? echapper(libelleChapitre(session.interro.chapitre)) : echapper(mode.nom).replace(' → ', '<br>→ ')}</h1>
+          <p>${session.interro ? `${pluriel(session.mots.length, 'mot')}, du français vers le japonais, sans aide` : `${pluriel(session.mots.length, 'mot')}, les mots à reprendre d'abord`}</p>
         </div>
         <div class="session-progres">
           <div class="session-progres-tete"><span>Progression</span><strong data-avance></strong></div>
@@ -372,9 +387,21 @@ export function afficher(racine) {
   };
   document.addEventListener('keydown', surTouche);
   racine.querySelector('[data-arreter]').addEventListener('click', () => {
-    if (session.bons + session.faux > 0) afficherBilan(racine);
+    // Une interro abandonnée n'a pas de note : on n'en garde rien.
+    if (session.interro) {
+      session = null;
+      toast('Interro abandonnée : pas de note.', 'info');
+      naviguer('reviser');
+    } else if (session.bons + session.faux > 0) afficherBilan(racine);
     else naviguer('reviser');
   });
+  if (session.interro) {
+    // Pas de score en cours d'interro : il dirait si la réponse était juste.
+    racine.querySelector('.exercice-score').hidden = true;
+    racine.querySelector('[data-bons-droite]').closest('.chiffre-session').hidden = true;
+    racine.querySelector('[data-revoir-droite]').closest('.chiffre-session').hidden = true;
+    racine.querySelector('.session-droite .surtitre').textContent = 'Dans cette interro';
+  }
 
   afficherMot(racine);
   return () => document.removeEventListener('keydown', surTouche);
@@ -395,7 +422,8 @@ function majCompteurs(racine) {
   const etapes = [];
   for (let i = debut; i < Math.min(total, debut + 6); i++) {
     const r = session.resultats[i];
-    if (r === true) etapes.push(`<span class="pas pas-bon">${icone('coche')}</span>`);
+    if (session.interro && r !== undefined) etapes.push(`<span class="pas pas-fait">${i + 1}</span>`);
+    else if (r === true) etapes.push(`<span class="pas pas-bon">${icone('coche')}</span>`);
     else if (r === false) etapes.push(`<span class="pas pas-faux">${icone('croix')}</span>`);
     else etapes.push(`<span class="pas${i === session.index ? ' pas-courant' : ''}">${i + 1}</span>`);
   }
@@ -412,17 +440,20 @@ function afficherMot(racine) {
   const feuille = document.createElement('article');
   feuille.className = 'feuille feuille-exercice';
   feuille.dataset.feuille = '';
+  // L'id du mot posé : les essais le relisent au lieu de comparer le texte
+  // (plusieurs mots partagent un sens ou un kanji, BL-057).
+  feuille.dataset.motId = String(mot.id);
   racine.querySelector('[data-feuille]').replaceWith(feuille);
   majCompteurs(racine);
 
   feuille.innerHTML = `
     <div class="exercice-tete">
       <span class="exercice-position">Mot ${session.index + 1} sur ${session.mots.length}</span>
-      ${badgeStatut(statut(mot))}
+      ${session.interro ? '' : badgeStatut(statut(mot))}
     </div>
     <p class="consigne surtitre">${echapper(mode.consigne)}</p>
     <div class="question">${mode.question(mot, q)}</div>
-    <p class="aide">${mode.aide(mot)}</p>
+    <p class="aide">${session.interro ? '' : mode.aide(mot)}</p>
     ${mode.tuiles ? `<div class="tuiles${mode.seulementTuiles ? ' tuiles-larges' : ''}" data-tuiles>${mode.tuiles(mot, q).map((c) => `<button type="button" class="tuile" lang="ja" data-tuile="${echapper(c)}">${echapper(c)}</button>`).join('')}</div>` : ''}
     ${mode.seulementTuiles ? '' : `
     <div class="saisie">
@@ -432,7 +463,7 @@ function afficherMot(racine) {
     <p class="message-saisie" data-message-saisie role="status"></p>`}
     <div class="actions" data-actions>
       ${mode.seulementTuiles ? '' : '<button type="button" class="bouton bouton-principal" data-valider>Valider</button>'}
-      <button type="button" class="bouton bouton-discret" data-passer>Passer</button>
+      <button type="button" class="bouton bouton-discret" data-passer>${session.interro ? 'Je ne sais pas' : 'Passer'}</button>
     </div>
     <div data-correction></div>
     <!-- Le clavier EN DERNIER (José, 25/10) : Valider, la correction et
@@ -453,12 +484,21 @@ function afficherMot(racine) {
     feuille.dataset.repondu = '1';
     const { reussite, note, autreAlphabet } = passe ? { reussite: false } : juger(mode, mot, q, saisie);
     session.resultats[session.index] = reussite;
-    feuille.dataset.resultat = reussite ? 'bon' : 'faux'; // la couleur du champ (CSS)
     if (reussite) session.bons++;
     else {
       session.faux++;
       session.erreurs.push(mot);
     }
+    // L'interro ne corrige qu'à la fin : la réponse part, le mot suivant vient.
+    const interro = session.interro;
+    if (interro) {
+      envoyerResultat(mot, reussite, mode.niveau, autreAlphabet);
+      session.index++;
+      if (session.index < session.mots.length) afficherMot(racine);
+      else afficherBilanInterro(racine);
+      return;
+    }
+    feuille.dataset.resultat = reussite ? 'bon' : 'faux'; // la couleur du champ (CSS)
     if (champ) champ.disabled = true;
     clavier.basculer(false);
     feuille.querySelector('[data-actions]').remove();
@@ -470,14 +510,7 @@ function afficherMot(racine) {
     afficherCorrection(feuille, mot, { reussite, passe, saisie, note, autreAlphabet });
     majCompteurs(racine);
 
-    // Les paliers (en cours, acquis, à revoir, date de retour) se calculent
-    // au serveur, d'après le niveau de l'exercice (Depot::enregistrerResultat).
-    try {
-      const progression = await appeler('progression.resultat', { mot_id: mot.id, reussite, niveau: mode.niveau, autre_alphabet: Boolean(autreAlphabet) });
-      majProgression(mot.id, progression);
-    } catch (e) {
-      toast(`Progression non enregistrée : ${e.message}`, 'erreur');
-    }
+    await envoyerResultat(mot, reussite, mode.niveau, autreAlphabet);
   };
 
   feuille.querySelector('[data-valider]')?.addEventListener('click', () => {
@@ -515,6 +548,19 @@ function afficherMot(racine) {
   if (champ && matchMedia('(pointer: fine)').matches) champ.focus();
 }
 
+/**
+ * Les paliers (en cours, acquis, à revoir, date de retour) se calculent au
+ * serveur, d'après le niveau de l'exercice (Depot::enregistrerResultat).
+ */
+async function envoyerResultat(mot, reussite, niveau, autreAlphabet) {
+  try {
+    const progression = await appeler('progression.resultat', { mot_id: mot.id, reussite, niveau, autre_alphabet: Boolean(autreAlphabet) });
+    majProgression(mot.id, progression, { reponse: true });
+  } catch (e) {
+    toast(`Progression non enregistrée : ${e.message}`, 'erreur');
+  }
+}
+
 function afficherCorrection(feuille, mot, { reussite, passe, saisie, note, autreAlphabet }) {
   const titre = autreAlphabet ? 'Juste, dans l’autre alphabet' : reussite ? 'Bonne réponse' : passe ? 'Mot passé' : 'Mauvaise réponse';
   const ligne = (terme, valeur, jp = false) => (valeur
@@ -538,9 +584,17 @@ function afficherCorrection(feuille, mot, { reussite, passe, saisie, note, autre
         ${ligne('Rōmaji', mot.jp_romaji.join(', '))}
         ${ligne('Français', mot.fr.join(', '))}
       </dl>
+      ${mot.exemple ? `
+        <div class="correction-exemple">
+          <p class="correction-exemple-texte"><span lang="ja">${echapper(mot.exemple)}</span>${mot.exemple_fr ? `<span class="correction-exemple-fr">${echapper(mot.exemple_fr)}</span>` : ''}</p>
+          <button type="button" class="bouton-icone bouton-ecouter" data-ecouter-exemple${sonDisponible() ? '' : ` disabled title="${echapper(RAISON_SANS_VOIX)}"`} aria-label="Écouter la phrase d’exemple">${icone('son')}</button>
+        </div>` : ''}
       <button type="button" class="bouton bouton-principal" data-suivant>${session.index + 1 < session.mots.length ? 'Suivant' : 'Voir le bilan'}${icone('suivant')}</button>
     </div>`;
   feuille.querySelector('[data-ecouter]')?.addEventListener('click', () => prononcer(mot.jp_kana[0]));
+  // BL-049 : la phrase d'exemple, lue telle qu'écrite (kanji compris : la voix
+  // s'en sort mieux sur une phrase que sur un mot isolé).
+  feuille.querySelector('[data-ecouter-exemple]')?.addEventListener('click', () => prononcer(mot.exemple));
   feuille.querySelector('[data-suivant]').focus({ preventScroll: true });
 }
 
@@ -565,6 +619,54 @@ function afficherBilan(racine) {
     </div>`;
   racine.querySelector('[data-arreter]').hidden = true;
   racine.querySelector('[data-refaire]')?.addEventListener('click', () => lancerSession(mode, erreurs, 0));
+  racine.querySelector('[data-retour]').addEventListener('click', () => {
+    session = null;
+    naviguer('reviser');
+  });
+  (racine.querySelector('[data-refaire]') || racine.querySelector('[data-retour]')).focus();
+}
+
+/**
+ * Le bilan de l'interro (BL-071) : la note sur 20, enregistrée au serveur
+ * (seule la dernière est gardée), puis les mots ratés, avec leur réponse.
+ */
+async function afficherBilanInterro(racine) {
+  const { chapitre } = session.interro;
+  const total = session.mots.length;
+  const justes = session.bons;
+  const erreurs = [...new Map(session.erreurs.map((m) => [m.id, m])).values()];
+  // La note se calcule au serveur ; celle d'ici ne sert que s'il ne répond pas.
+  let note = Math.round((200 * justes) / total) / 10;
+  let gardee = false;
+  try {
+    const r = await appeler('interro.resultat', { chapitre, justes, mots: total });
+    majInterro(chapitre, r);
+    note = r.note;
+    gardee = true;
+  } catch (e) {
+    toast(`Note non enregistrée : ${e.message}`, 'erreur');
+  }
+  // La vue a pu changer pendant l'envoi.
+  if (!racine.querySelector('.exercice-session')) return;
+  racine.querySelector('[data-jauge]').style.width = '100%';
+  racine.querySelector('.exercice-session').classList.add('session-finie');
+  racine.querySelector('[data-feuille]').innerHTML = `
+    <div class="bilan bilan-interro">
+      <span class="surtitre">Interro · ${echapper(libelleChapitre(chapitre))}</span>
+      <h1>Votre note</h1>
+      <p class="bilan-score"><span class="bilan-nombre" data-note-interro>${echapper(noteEnClair(note).replace('/20', ''))}</span><span class="bilan-sur">sur 20</span></p>
+      <p class="sous-titre">${pluriel(justes, 'mot juste', 'mots justes')} sur ${total}.${gardee ? ' Note gardée sur la carte du chapitre.' : ''}</p>
+      ${erreurs.length ? `
+        <h2>Les mots ratés</h2>
+        <ul class="bilan-erreurs">${erreurs.map((m) => `<li><span class="bilan-jp">${japonaisEnLigne(m)}</span><span class="bilan-fr">${echapper(m.fr.join(', '))}</span></li>`).join('')}</ul>` : '<p class="bilan-parfait">Aucune erreur : tous les mots sont justes.</p>'}
+      <div class="actions">
+        ${erreurs.length ? `<button type="button" class="bouton bouton-principal" data-refaire>${icone('rejouer')}Réviser les ratés</button>` : ''}
+        <button type="button" class="bouton bouton-secondaire" data-retour>Retour aux chapitres</button>
+      </div>
+    </div>`;
+  racine.querySelector('[data-arreter]').hidden = true;
+  // Les ratés en Français → japonais, cette fois avec la correction de chaque mot.
+  racine.querySelector('[data-refaire]')?.addEventListener('click', () => lancerSession('fr-jp', erreurs, 0));
   racine.querySelector('[data-retour]').addEventListener('click', () => {
     session = null;
     naviguer('reviser');

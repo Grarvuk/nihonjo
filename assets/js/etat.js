@@ -14,6 +14,7 @@ const etat = {
   kana: {},
   kanji: {}, // progression des kanjis (page et jeu « Kanji ») : caractère → { statut, serie_sens, serie_lecture… }
   preferences: {},
+  serie: null, // série de jours et objectif du jour (Depot::serieDesJours, BL-011)
   categories: [],
   chapitres: [],
   mots: [],
@@ -32,6 +33,7 @@ export async function recharger() {
   etat.kana = d.kana && !Array.isArray(d.kana) ? d.kana : {}; // PHP renvoie [] pour un objet vide
   etat.kanji = d.kanji && !Array.isArray(d.kanji) ? d.kanji : {};
   etat.preferences = d.preferences && !Array.isArray(d.preferences) ? d.preferences : {};
+  etat.serie = d.serie || null;
   etat.categories = d.categories;
   etat.chapitres = d.chapitres;
   retenirPagesDuManuel(d.chapitres.map((c) => c.id)); // « Chapitre N » (libelleChapitre)
@@ -45,7 +47,7 @@ export async function recharger() {
  * ne doit ni voir ses mots, ni recevoir ses réglages).
  */
 export function oublierCompte() {
-  Object.assign(etat, { utilisateur: null, kana: {}, kanji: {}, preferences: {}, categories: [], chapitres: [], mots: [], parId: new Map() });
+  Object.assign(etat, { utilisateur: null, kana: {}, kanji: {}, preferences: {}, serie: null, categories: [], chapitres: [], mots: [], parId: new Map() });
   enCours.clear();
   aRenvoyer.clear();
 }
@@ -72,9 +74,39 @@ export function retirerMot(id) {
   etat.parId.delete(id);
 }
 
-export function majProgression(motId, progression) {
+/** La série de jours relue au serveur (action `serie`) : calculée là-bas, jamais ici. */
+export function majSerie(serie) {
+  etat.serie = serie;
+}
+
+export function majProgression(motId, progression, { reponse = false } = {}) {
   const mot = etat.parId.get(motId);
+  // Une réponse sur un mot encore « non acquis » le découvre : le serveur l'a
+  // compté (Depot::enregistrerResultat, BL-070) ; la copie suit jusqu'à la
+  // prochaine relecture de la série, pour qu'un « Rejouer » respecte le plafond.
+  if (reponse && mot && statut(mot) === 'non acquis' && etat.serie) etat.serie.nouveaux = (etat.serie.nouveaux || 0) + 1;
   if (mot) mot.progression = progression;
+}
+
+/** La note d'une interro finie (BL-071), rendue par `interro.resultat` : le chapitre en mémoire la montre. */
+export function majInterro(cle, interro) {
+  const chap = etat.chapitres.find((c) => c.id === cle);
+  if (chap) chap.interro = { justes: interro.justes, mots: interro.mots, note: interro.note, fait_le: interro.fait_le };
+}
+
+/** Le plafond de mots nouveaux par jour (préférence `nouveaux_jour`, BL-070), lu dans la série du serveur. */
+export const NOUVEAUX_JOUR_DEFAUT = 10;
+
+/**
+ * Combien de mots nouveaux le tirage peut encore prendre aujourd'hui :
+ * le plafond moins ceux déjà découverts (comptés au serveur, BL-070).
+ * Sans série (pas encore chargée), le plafond entier.
+ */
+export function nouveauxRestants() {
+  const s = etat.serie;
+  if (!s) return NOUVEAUX_JOUR_DEFAUT;
+  const max = Number.isInteger(s.nouveaux_max) ? s.nouveaux_max : NOUVEAUX_JOUR_DEFAUT;
+  return Math.max(0, max - (s.nouveaux || 0));
 }
 
 /** Le chapitre « Mes mots » du compte (tous ses mots y sont, imposé par le serveur). */
@@ -127,6 +159,36 @@ export function compterStatuts(mots) {
   mots.forEach((m) => { compte[statut(m)]++; });
   compte.appris = compte.acquis + compte['a rafraichir'];
   return compte;
+}
+
+/**
+ * La prévision des révisions (BL-016) : pour chacun des `nbJours` jours à
+ * partir d'aujourd'hui, le nombre de mots qui reviendront ce jour-là si l'on
+ * ne révise pas d'ici là. Aujourd'hui : les « à revoir » et les « à
+ * rafraîchir » (dus maintenant) ; ensuite : les acquis dont
+ * `prochaine_revision` tombe ce jour. `mots` vient de la copie du compte
+ * (déjà filtrée par le serveur, règle 9). Jour LOCAL, comme rappels.js : le
+ * serveur compte en jour de Paris, l'écart ne joue qu'hors de France.
+ * Renvoie `[{ date, jour: 'AAAA-MM-JJ', nombre }]`.
+ */
+export function previsionRevisions(mots, depuis = new Date(), nbJours = 7) {
+  const d2 = (n) => String(n).padStart(2, '0');
+  const jours = Array.from({ length: nbJours }, (_, i) => {
+    const date = new Date(depuis.getFullYear(), depuis.getMonth(), depuis.getDate() + i);
+    return { date, jour: `${date.getFullYear()}-${d2(date.getMonth() + 1)}-${d2(date.getDate())}`, nombre: 0 };
+  });
+  const indice = new Map(jours.map((j, i) => [j.jour, i]));
+  for (const m of mots) {
+    const s = statut(m);
+    if (s === 'a revoir' || s === 'a rafraichir') jours[0].nombre++;
+    else if (s === 'acquis') {
+      const prochaine = m.progression?.prochaine_revision;
+      if (!prochaine) continue;
+      if (prochaine <= jours[0].jour) jours[0].nombre++; // arrivé depuis la dernière lecture de la base
+      else if (indice.has(prochaine)) jours[indice.get(prochaine)].nombre++;
+    }
+  }
+  return jours;
 }
 
 /** Un mot su : acquis, ou acquis depuis longtemps (à rafraîchir). */
@@ -229,19 +291,46 @@ export function reprendrePreferencesLocales() {
 // Sélection de révision (écran « Réviser »)
 // ---------------------------------------------------------------------
 
+/**
+ * Le chapitre VIRTUEL « Mots difficiles » (BL-047) : il n'existe pas en base,
+ * il rassemble les mots du compte que le serveur dit difficiles
+ * (`progression.difficile`, Depot::SEUIL_DIFFICILE). Sa clé commence par
+ * « @ », qu'aucune clé de chapitre ne peut porter (Depot::nomTechniqueChapitre).
+ */
+export const CHAPITRE_DIFFICILES = '@difficiles';
+
+/** Un mot que le serveur dit difficile (souvent raté). */
+export function estDifficile(mot) {
+  return mot.progression?.difficile === true;
+}
+
+export function motsDifficiles() {
+  return etat.mots.filter(estDifficile);
+}
+
 // Forme héritée de la v1 ({ cléChapitre: coché }) : un chapitre absent de
-// l'objet est COCHÉ.
+// l'objet est COCHÉ. Sauf le chapitre virtuel, décoché par défaut : coché,
+// il vaut `true` (sinon tous ses mots s'ajouteraient d'office à la sélection).
 export function chapitreCoche(id) {
-  return preference('chapitres_coches', {})[id] !== false;
+  const v = preference('chapitres_coches', {})[id];
+  return id === CHAPITRE_DIFFICILES ? v === true : v !== false;
 }
 
 export function cocherChapitres(ids, coche) {
   const etats = { ...preference('chapitres_coches', {}) };
   ids.forEach((id) => {
-    if (coche) delete etats[id]; // absent = coché : l'objet reste petit
+    if (id === CHAPITRE_DIFFICILES) {
+      if (coche) etats[id] = true;
+      else delete etats[id];
+    } else if (coche) delete etats[id]; // absent = coché : l'objet reste petit
     else etats[id] = false;
   });
   ecrirePreference('chapitres_coches', etats);
+}
+
+/** Le mot est-il dans un des chapitres cochés (réels, ou le virtuel « Mots difficiles ») ? */
+function dansLaSelection(mot, coches, difficilesCoches) {
+  return mot.chapitres.some((c) => coches.has(c)) || (difficilesCoches && estDifficile(mot));
 }
 
 /** Un chapitre renommé garde sa case cochée. */
@@ -290,15 +379,17 @@ export function nombreAReviser() {
  */
 export function motsDesChapitresCoches() {
   const coches = new Set(etat.chapitres.filter((c) => chapitreCoche(c.id)).map((c) => c.id));
-  return etat.mots.filter((m) => m.chapitres.some((c) => coches.has(c)));
+  const difficiles = chapitreCoche(CHAPITRE_DIFFICILES);
+  return etat.mots.filter((m) => dansLaSelection(m, coches, difficiles));
 }
 
 /** Les mots retenus par la sélection courante (chapitres cochés + thème + état), sans limite ni mélange. */
 export function motsSelectionnes() {
   const f = filtres();
   const coches = new Set(etat.chapitres.filter((c) => chapitreCoche(c.id)).map((c) => c.id));
+  const difficiles = chapitreCoche(CHAPITRE_DIFFICILES);
   return etat.mots.filter((m) =>
-    m.chapitres.some((c) => coches.has(c)) &&
+    dansLaSelection(m, coches, difficiles) &&
     (f.thematique === 'tous' || m.thematiques.includes(f.thematique)) &&
     (f.statut === 'tous' || statut(m) === f.statut));
 }
@@ -309,13 +400,19 @@ export function motsSelectionnes() {
  * (mélangés), les nouveaux (mélangés), enfin les acquis, eux aussi les plus
  * anciens d'abord. Ainsi les mots appris il y a longtemps reviennent avant
  * d'être oubliés (José, 25/10).
+ *
+ * Au plus `permis` mots nouveaux (BL-070) : par défaut ce qui reste du
+ * plafond du jour (`nouveauxRestants`). Les mots dus passent toujours
+ * devant ; le plafond atteint, la session se complète de mots déjà vus.
+ * Deux tirages pour une même session : passer au second ce que le premier
+ * a laissé (`permis - nouveaux pris`).
  */
-export function tirerPrioritaires(mots, n) {
+export function tirerPrioritaires(mots, n, permis = nouveauxRestants()) {
   const paquets = { 'a revoir': [], 'a rafraichir': [], 'en cours': [], 'non acquis': [], acquis: [] };
   mots.forEach((m) => paquets[statut(m)].push(m));
   const plusAnciens = (liste) => melanger(liste).sort((a, b) => String(a.progression?.valide_le || '').localeCompare(String(b.progression?.valide_le || '')));
   return [
     ...melanger(paquets['a revoir']), ...plusAnciens(paquets['a rafraichir']), ...melanger(paquets['en cours']),
-    ...melanger(paquets['non acquis']), ...plusAnciens(paquets.acquis),
+    ...melanger(paquets['non acquis']).slice(0, Math.max(0, permis)), ...plusAnciens(paquets.acquis),
   ].slice(0, n);
 }

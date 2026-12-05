@@ -4,6 +4,7 @@
 
 import { LIBELLES_STATUT, classeStatut, echapper, libelleChapitre } from './utils.js';
 import { compterStatuts, donnees } from './etat.js';
+import { urlServeur } from './plateforme.js';
 
 /** Barre segmentée acquis / à rafraîchir / en cours / à revoir / nouveaux. */
 export function barreStatuts(mots, { grande = false } = {}) {
@@ -72,4 +73,92 @@ export function titreProgression(progression) {
   if (p.prochaine_revision) morceaux.push(`à rafraîchir à partir du ${date(p.prochaine_revision)}`);
   if (!morceaux.length && p.serie) morceaux.push(`${p.serie} réussite${p.serie > 1 ? 's' : ''} de suite`);
   return morceaux.join(', ');
+}
+
+/**
+ * Les liens vers les pages légales publiques (legal/*.html, BL-024) : écran
+ * de connexion, bas de « Mon compte ». Pages statiques du SITE : dans
+ * l'application Android, elles ne sont pas dans l'APK, d'où urlServeur
+ * (adresse absolue, ouverte dans le navigateur du téléphone). Nouvel onglet
+ * sur le site : la révision en cours n'est pas perdue.
+ */
+export function liensLegaux() {
+  const lien = (fichier, texte) => `<a href="${urlServeur(`legal/${fichier}`)}" target="_blank" rel="noopener">${texte}</a>`;
+  return `<nav class="liens-legaux" aria-label="Informations légales">
+      ${lien('mentions-legales.html', 'Mentions légales')}
+      ${lien('confidentialite.html', 'Confidentialité')}
+      ${lien('cgu.html', "Conditions d'utilisation")}
+      ${lien('supprimer-compte.html', 'Supprimer son compte')}
+    </nav>`;
+}
+
+// ---------------------------------------------------------------------
+// Le calendrier d'activité (BL-072) : une case par jour, une colonne par
+// semaine (lundi en haut), la teinte dit combien de réponses ce jour-là.
+// Utilisé par « Mon année » (vues/annee.js) et « Mon compte ».
+// ---------------------------------------------------------------------
+
+const MOIS_COURTS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+
+/** Jour AAAA-MM-JJ → Date à midi UTC (pas de saut d'heure d'été dans les calculs). */
+function jourEnDate(jour) {
+  return new Date(`${jour}T12:00:00Z`);
+}
+
+function dateEnJour(date) {
+  return date.toISOString().slice(0, 10);
+}
+
+/** La teinte d'un jour : 0 sans réponse, puis 1 à 4 (1–4, 5–9, 10–19, 20 et plus). */
+export function niveauActivite(n) {
+  if (!n) return 0;
+  if (n < 5) return 1;
+  if (n < 10) return 2;
+  if (n < 20) return 3;
+  return 4;
+}
+
+/**
+ * Le calendrier de `debut` à `fin` (AAAA-MM-JJ). `jours` : { 'AAAA-MM-JJ': réponses }
+ * (action `annee`) ; les jours après `aujourdhui` sont dessinés vides et pâles.
+ */
+export function calendrierActivite(jours, debut, fin, aujourdhui) {
+  const premier = jourEnDate(debut);
+  const decalage = (premier.getUTCDay() + 6) % 7; // lundi = 0
+  const cases = [];
+  const mois = [];
+  for (let i = 0; i < decalage; i++) cases.push('<span class="cal-case cal-hors"></span>');
+  for (let d = new Date(premier), rang = decalage; dateEnJour(d) <= fin; d.setUTCDate(d.getUTCDate() + 1), rang++) {
+    const jour = dateEnJour(d);
+    const n = jours[jour] || 0;
+    const colonne = Math.floor(rang / 7) + 1;
+    // Le nom du mois sur la colonne de son 1er ; le premier mois aussi s'il en reste assez.
+    if (d.getUTCDate() === 1 || (jour === debut && d.getUTCDate() <= 18)) mois.push([colonne, MOIS_COURTS[d.getUTCMonth()]]);
+    const futur = jour > aujourdhui;
+    const date = d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const titre = futur ? date : `${date} : ${n ? `${n.toLocaleString('fr-FR')} réponse${n > 1 ? 's' : ''}` : 'aucune réponse'}`;
+    cases.push(`<span class="cal-case cal-n${futur ? 'f' : niveauActivite(n)}" title="${titre}"></span>`);
+  }
+  const etiquettes = mois.map(([c, nom]) => `<span style="grid-column: ${c}">${nom}</span>`).join('');
+  const colonnes = Math.ceil(cases.length / 7);
+  return `
+    <div class="calendrier" data-calendrier>
+      <div class="cal-grille" style="--colonnes: ${colonnes}">
+        <div class="cal-mois" aria-hidden="true">${etiquettes}</div>
+        <div class="cal-jours" role="img" aria-label="Calendrier d'activité, du ${jourEnDate(debut).toLocaleDateString('fr-FR', { timeZone: 'UTC' })} au ${jourEnDate(fin).toLocaleDateString('fr-FR', { timeZone: 'UTC' })}">${cases.join('')}</div>
+      </div>
+    </div>
+    <p class="cal-legende" aria-hidden="true">moins <span class="cal-case cal-n0"></span><span class="cal-case cal-n1"></span><span class="cal-case cal-n2"></span><span class="cal-case cal-n3"></span><span class="cal-case cal-n4"></span> plus</p>`;
+}
+
+/** Fait défiler un calendrier trop large (téléphone) jusqu'aux jours les plus récents. */
+export function calendrierAuBout(racine) {
+  racine.querySelectorAll('[data-calendrier]').forEach((c) => { c.scrollLeft = c.scrollWidth; });
+}
+
+/** Le jour AAAA-MM-JJ, `n` jours plus tôt (n négatif : plus tard). */
+export function joursAvant(jour, n) {
+  const d = jourEnDate(jour);
+  d.setUTCDate(d.getUTCDate() - n);
+  return dateEnJour(d);
 }

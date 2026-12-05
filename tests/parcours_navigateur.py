@@ -16,7 +16,7 @@ node_modules/@fontsource contenant dm-sans, manrope et noto-sans-jp : vraies
 polices sur les captures ; sinon polices de repli).
 Prérequis : pip install playwright && playwright install chromium.
 """
-import json, os, pathlib, re, sys
+import json, os, pathlib, re, sys, time
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get('NIHONJO_URL', 'http://127.0.0.1:8765/')
@@ -105,29 +105,46 @@ def mots(page):
     return api(page)['mots']
 
 
+def progression_apres(page, mot_id, reussites_avant, delai=5):
+    """La progression du mot, une fois la réponse enregistrée au serveur.
+
+    L'exercice affiche la correction PUIS appelle `progression.resultat` :
+    relire tout de suite donne parfois l'état d'avant (échec au hasard, BL-057)."""
+    fin = time.time() + delai
+    while True:
+        p = next(x for x in mots(page) if x['id'] == mot_id)['progression'] or {}
+        if p.get('nb_reussites', 0) > reussites_avant or time.time() > fin:
+            return p
+        time.sleep(0.1)
+
+
 def nombre(texte):
     return int(re.sub(r'\D', '', texte))
 
 
+def id_affiche(page):
+    """L'id du mot posé, lu sur la feuille d'exercice (data-mot-id, BL-057)."""
+    return int(page.get_attribute('[data-feuille]', 'data-mot-id'))
+
+
 def mot_affiche(page, liste, mode):
-    """Retrouve le mot posé à l'écran (pour répondre juste)."""
+    """Retrouve le mot posé à l'écran par son id (pour répondre juste).
+
+    Pas par son texte : plusieurs mots partagent un sens ou un kanji, et le
+    test prenait alors l'autre (échecs au hasard, BL-057)."""
+    ident = id_affiche(page)
+    m = next(x for x in liste if x['id'] == ident)
     if mode == 'fr-jp':
-        q = page.inner_text('.question-fr').strip()
-        return next(m for m in liste if ', '.join(m['fr']) == q)
-    sens = page.inner_text('.aide-sens').strip()
+        return m
     cases = page.eval_on_selector_all('.question .masu', 'els => els.map(e => e.classList.contains("masu-trou") ? null : e.textContent)')
-    for m in liste:
-        if ', '.join(m['fr']) != sens:
-            continue
-        if mode == 'trous-kana':
-            base = m['jp_kana'][0]
-        else:  # trous-kanji : la première écriture qui contient un kanji
-            base = next((k for k in m['jp_kanji'] if re.search(r'[\u3400-\u9fff]', k)), '')
-        if not base:
-            continue
+    if mode == 'trous-kana':
+        bases = m['jp_kana'][:1]
+    else:  # trous-kanji : une écriture qui contient un kanji
+        bases = [k for k in m['jp_kanji'] if re.search(r'[㐀-鿿]', k)]
+    for base in bases:
         if len(base) == len(cases) and all(c is None or c == b for c, b in zip(cases, base)):
             return m, base[cases.index(None)]
-    raise RuntimeError('mot à trou introuvable')
+    raise RuntimeError(f'mot à trou {ident} : aucune écriture ne correspond aux cases')
 
 
 def demarrer(page, mode, limite='4'):
@@ -149,8 +166,78 @@ with sync_playwright() as p:
     page.goto(BASE)
     page.wait_for_selector('.feuille-connexion')
     verifier(not page.is_visible('.navigation'), 'avant connexion : écran de connexion, sans navigation')
+    verifier('compagnon francophone' in page.inner_text('.promesse') and 'Gratuit' in page.inner_text('.promesse')
+             and page.locator('.promesse-captures img').count() == 3
+             and page.wait_for_function("[...document.querySelectorAll('.promesse-captures img')].every((i) => i.complete && i.naturalWidth > 0)", timeout=5000) is not None,
+             'avant connexion : la promesse et ses trois captures (BL-014)')
     capture(page, '00_connexion')
+
+    # --- Essai sans compte (BL-046) -------------------------------------------
+    print('Essai sans compte')
+    page.click('[data-essai]')
+    page.wait_for_selector('[data-tuiles] .tuile')
+    verifier(not page.is_visible('.navigation') and page.query_selector('.menu-compte') is None, 'essai : sans compte, sans navigation')
+    for i in range(10):
+        page.wait_for_selector(f'text=Question {i + 1} sur 10')
+        page.click('[data-tuiles] .tuile >> nth=0')
+        page.wait_for_selector('[data-suivant]')
+        if i == 0:
+            verifier(page.query_selector('.tuile-bonne') is not None and page.query_selector('.tuile:not([disabled])') is None, 'essai : la réponse est corrigée en place')
+        page.click('[data-suivant]')
+    page.wait_for_selector('.bilan')
+    verifier('Créez votre compte pour garder vos progrès' in page.inner_text('.bilan'), 'essai : le bilan invite à créer le compte')
+    capture(page, '00b_essai_bilan')
+    page.click('[data-creer]')
+    page.wait_for_selector('.feuille-connexion [data-essai]')
+    verifier(True, 'essai : « Créer mon compte » ramène à la connexion')
+    verifier(page.evaluate('localStorage.length + sessionStorage.length') == 0, 'essai : rien dans le navigateur')
+
+    # --- Pages publiques de vocabulaire JLPT N5 (BL-067) -------------------------
+    print('Pages publiques de vocabulaire')
+    verifier(page.get_attribute('.promesse-lien a', 'href') == 'vocabulaire/', 'accueil public : le lien vers le vocabulaire JLPT N5')
+    page.click('.promesse-lien a')
+    page.wait_for_selector('main h1')
+    parties = page.locator('main li a').count()
+    verifier(page.inner_text('main h1') == 'Vocabulaire JLPT N5 en français' and parties >= 10, f'vocabulaire/ : la liste des parties ({parties})')
+    page.click('main li a >> nth=0')
+    page.wait_for_selector('.vocabulaire-tableau tbody tr')
+    sens_page = {c.split(' ; ')[0] for c in page.locator('.vocabulaire-tableau tbody td:nth-child(4)').all_inner_texts()}
+    verifier(len(sens_page) >= 50 and page.locator('script').count() == 0, 'partie 1 : la liste des mots, sans script')
+    capture(page, '00c_vocabulaire_partie_1')
+    page.click('text=Réviser cette liste')
+    page.wait_for_selector('[data-tuiles] .tuile')
+    verifier('JLPT N5 — partie 1' in page.text_content('.essai-tete') and page.evaluate('location.hash') == '#/reviser',
+             'essai sur la liste : son titre, et l’adresse effacée')
+    bonnes = []
+    for i in range(10):
+        page.wait_for_selector(f'text=Question {i + 1} sur 10')
+        page.click('[data-tuiles] .tuile >> nth=0')
+        page.wait_for_selector('.tuile-bonne')
+        bonnes.append(page.inner_text('.tuile-bonne'))
+        page.click('[data-suivant]')
+    verifier(all(b in sens_page for b in bonnes), 'essai sur la liste : les 10 mots viennent de la page')
+    page.wait_for_selector('.bilan')
+    page.click('[data-creer]')
+    page.wait_for_selector('.feuille-connexion [data-essai]')
+    verifier(page.evaluate('localStorage.length + sessionStorage.length') == 0, 'essai sur la liste : rien dans le navigateur')
+
+    # --- Page publique « Pour les professeurs » (BL-074) ----------------------
+    print('Page « Pour les professeurs »')
+    page.click('.promesse-lien a[href="professeurs/"]')
+    page.wait_for_selector('.etapes-professeurs')
+    verifier(page.locator('.etapes-professeurs img').count() == 3
+             and page.wait_for_function("[...document.querySelectorAll('.etapes-professeurs img')].every((i) => i.complete && i.naturalWidth > 0)", timeout=5000) is not None
+             and page.locator('script').count() == 0,
+             'professeurs/ : les trois étapes en captures, sans script')
+    fiche = page.request.get(page.url + page.get_attribute('a[download] >> nth=0', 'href'))
+    verifier(fiche.status == 200 and fiche.body()[:5] == b'%PDF-', 'professeurs/ : la fiche A4 se télécharge (PDF)')
+    capture(page, '00d_professeurs')
+    page.click('.professeurs-action .bouton-principal')
+    page.wait_for_selector('.feuille-connexion [data-essai]')
+    verifier(True, 'professeurs/ : « Créer mon groupe » mène à la connexion')
+
     connecter(page, 'jose@exemple.fr')
+    verifier(not any(m['progression']['derniere_revision'] for m in api(page, 'donnees')['mots']), 'essai : aucune progression enregistrée pour le compte créé ensuite')
     moi = api(page, 'moi')
     verifier(moi['role'] == 'admin' and moi['id'] == 1, 'premier compte connecté : administrateur (compte initial)')
     verifier(page.query_selector('.menu-compte .avatar') is not None, 'menu du compte dans l’en-tête')
@@ -207,6 +294,11 @@ with sync_playwright() as p:
     verifier(page.is_disabled('[data-mode="dictee"]') and page.inner_text('[data-mode="dictee"] [data-nb]') == 'pas de voix japonaise',
              'sans voix japonaise (Chromium de test) : la dictée est grisée et dit pourquoi')
     verifier('acquis sur 1' in page.inner_text('.accueil-progres'), 'progression d’ensemble affichée')
+    verifier(page.inner_text('[data-objectif-texte]') == '0 / 10 mots aujourd’hui' and 'commence' in page.inner_text('[data-serie-jours]'),
+             'série (BL-011) : compte neuf, 0 / 10 mots aujourd’hui, la série commence')
+    verifier(len(page.query_selector_all('[data-prevision] .prevision-jour')) == 7
+             and page.inner_text('[data-prevision-texte]') == 'Rien à revoir cette semaine',
+             'prévision (BL-016) : sept jours, rien à revoir pour un compte neuf')
     if page.query_selector('[data-mdj]'):
         page.click('[data-mdj]')
         verifier(page.is_visible('[data-mdj-reponse]'), 'mot du jour : la lecture se découvre')
@@ -263,6 +355,33 @@ with sync_playwright() as p:
     capture(page, '02_paires_bilan')
     page.click('[data-accueil]')
 
+    page.goto(BASE + '#/reviser'); page.wait_for_selector('[data-rapide]')
+    page.wait_for_function("!document.querySelector('[data-objectif-texte]').textContent.startsWith('0 ')")
+    verifier(page.inner_text('[data-objectif-texte]').endswith('/ 10 mots aujourd’hui'), f'série : les réponses des paires comptent ({page.inner_text("[data-objectif-texte]")})')
+    page.click('[data-objectif-changer]')
+    page.fill('[data-objectif]', '3')
+    page.click('dialog button:has-text("Enregistrer l’objectif")')
+    page.wait_for_function("document.querySelector('[data-objectif-texte]').textContent.endsWith('/ 3 mots aujourd’hui')")
+    verifier(page.inner_text('[data-serie-jours]') == '1 jour de suite' and page.inner_text('[data-serie-note]') == 'objectif du jour atteint',
+             'série : objectif changé à 3, atteint : un jour de suite')
+    ecrire(page, 'preference.ecrire', {'cle': 'objectif_jour', 'valeur': None})  # la suite du parcours garde l'objectif par défaut
+    # Plafond de mots nouveaux (BL-070) : les 9 mots des paires étaient nouveaux.
+    verifier(page.inner_text('[data-nouveaux-texte]') == '9 / 10 mots nouveaux aujourd’hui',
+             f'mots nouveaux (BL-070) : les 9 mots des paires comptent ({page.inner_text("[data-nouveaux-texte]")})')
+    page.click('[data-nouveaux-changer]')
+    page.fill('[data-nouveaux]', '9')
+    page.click('dialog button:has-text("Enregistrer le nombre")')
+    page.wait_for_function("document.querySelector('[data-nouveaux-texte]').textContent.includes('c’est assez')")
+    verifier(page.inner_text('[data-nouveaux-texte]') == '9 nouveaux mots aujourd’hui — c’est assez, révisez ceux d’hier',
+             'mots nouveaux : plafond changé à 9, atteint : l’accueil le dit')
+    tirage = page.evaluate("""() => import('./assets/js/etat.js').then((e) => {
+      const nouveau = (m) => e.statut(m) === 'non acquis';
+      return [e.motsSelectionnes().filter(nouveau).length, e.tirerPrioritaires(e.motsSelectionnes(), 500).filter(nouveau).length];
+    })""")
+    verifier(tirage[0] > 0 and tirage[1] == 0, f'mots nouveaux : plafond atteint, le tirage n’en prend plus ({tirage})')
+    # La suite du parcours découvre bien plus de mots : plafond levé.
+    ecrire(page, 'preference.ecrire', {'cle': 'nouveaux_jour', 'valeur': 500})
+    page.reload(); page.wait_for_function("(document.querySelector('[data-nouveaux-texte]') || {}).textContent?.includes('/ 500')")
     page.goto(BASE + '#/reviser'); page.wait_for_selector('[data-rapide]')
     verifier(page.inner_text('[data-rapide-detail]') == 'Français → japonais' and 'à revoir' in page.inner_text('[data-priorite-detail]'),
              'après les paires : des mots à reprendre, le grand bouton conseille de les écrire en japonais')
@@ -340,6 +459,58 @@ with sync_playwright() as p:
     page.click('[data-effacer]')
     verifier(page.input_value('[data-reponse]') == 'み', 'clavier de kana : écrit et efface dans le champ')
 
+    # --- Interro du chapitre (BL-071) -----------------------------------------
+    print('Interro du chapitre')
+    page.goto(BASE + '#/reviser')
+    page.wait_for_selector('.puce-chapitre')
+    verifier(page.is_visible('[data-interro]'), 'interro : le bloc est là quand un chapitre est coché')
+    # Le chapitre coché qui a le moins de mots, pour une interro courte.
+    options = page.eval_on_selector_all('[data-interro-chapitre] option', 'os => os.map(o => o.value)')
+    par_chap = {c: sum(1 for x in tous if c in x['chapitres']) for c in options}
+    cle = min(par_chap, key=par_chap.get)
+    n = par_chap[cle]
+    page.select_option('[data-interro-chapitre]', cle)
+    verifier(f'({n} mot' in page.inner_text('[data-interro-lancer]') and 'Pas encore' in page.inner_text('[data-interro-derniere]'),
+             f'interro : « Faire l’interro ({n} mots) », pas encore de note')
+    page.click('[data-interro-lancer]')
+    page.wait_for_selector('[data-reponse]')
+    verifier(page.inner_text('.exercice-position') == f'Mot 1 sur {n}' and not page.is_visible('.exercice-score')
+             and page.inner_text('.feuille-exercice .aide').strip() == '' and page.query_selector('.feuille-exercice .badge') is None,
+             'interro : tous les mots du chapitre, sans score, sans aide ni état du mot')
+    m = mot_affiche(page, tous, 'fr-jp')
+    page.fill('[data-reponse]', m['jp_kana'][0] if m['jp_kana'] else m['jp_kanji'][0])
+    page.keyboard.press('Enter')
+    if n > 1:
+        page.wait_for_selector(f'text=Mot 2 sur {n}')
+        verifier(page.query_selector('.correction') is None and page.query_selector('.pas-bon') is None,
+                 'interro : pas de correction, le mot suivant vient tout de suite')
+        for i in range(2, n + 1):
+            page.wait_for_selector(f'text=Mot {i} sur {n}')
+            page.click('[data-passer]')
+    page.wait_for_selector('.bilan-interro')
+    attendue = round(20 / n, 1)
+    lue = float(page.inner_text('[data-note-interro]').replace(',', '.'))
+    verifier(lue == attendue and len(page.query_selector_all('.bilan-erreurs li')) == n - 1,
+             f'interro : note {lue}/20 (1 juste sur {n}), {n - 1} ratés listés')
+    capture(page, '06b_interro_bilan')
+    chap = next(c for c in api(page)['chapitres'] if c['id'] == cle)
+    verifier(chap['interro'] and chap['interro']['justes'] == 1 and chap['interro']['mots'] == n, 'interro : la note est gardée au serveur')
+    avant = len(journal)
+    refus = ecrire(page, 'interro.resultat', {'chapitre': cle, 'justes': 1, 'mots': n + 1})
+    page.wait_for_timeout(200)
+    oublier_refus(avant, 400)
+    verifier(refus.get('ok') is False or 'erreur' in refus, 'interro : plus de mots que le chapitre n’en a, refusé (F12)')
+    if n > 1:
+        page.click('[data-refaire]')
+        page.wait_for_selector('[data-reponse]')
+        verifier(page.inner_text('.exercice-position') == f'Mot 1 sur {n - 1}' and page.text_content('.session-titre .surtitre').strip() == 'Session',
+                 '« Réviser les ratés » : une session normale sur les ratés')
+    page.goto(BASE + '#/reviser')
+    page.wait_for_selector('.puce-chapitre')
+    verifier('Interro' in page.inner_text(f'.puce-chapitre[data-chapitre="{cle}"]'), 'interro : la note sur la carte du chapitre')
+    page.select_option('[data-interro-chapitre]', cle)
+    verifier('Dernière note' in page.inner_text('[data-interro-derniere]'), 'interro : la dernière note sous le choix du chapitre')
+
     # --- Corrections (revue du 25/10) : homonymes, fautes de frappe, trous ----
     print('Corrections, choix de lecture, dictée')
     juge = page.evaluate('''async () => {
@@ -378,12 +549,12 @@ with sync_playwright() as p:
     page.click('[data-mode="choix-lecture"]')
     page.wait_for_selector('[data-tuile]')
     verifier(len(page.query_selector_all('[data-tuile]')) == 4 and page.query_selector('[data-reponse]') is None, 'choix de lecture : quatre tuiles, pas de champ')
-    kanji = ''.join(page.eval_on_selector_all('.question .masu', 'els => els.map(e => e.textContent)'))
-    mc = next(x for x in tous if x['jp_kanji'] and x['jp_kanji'][0] == kanji)
+    mc = next(x for x in tous if x['id'] == id_affiche(page))  # par l'id : des kanji ont plusieurs mots (BL-057)
     juste = next(t for t in page.eval_on_selector_all('[data-tuile]', 'els => els.map(e => e.dataset.tuile)') if t in mc['jp_kana'])
+    reussites = (next(x for x in mots(page) if x['id'] == mc['id'])['progression'] or {}).get('nb_reussites', 0)
     page.click(f'[data-tuile="{juste}"]')
     page.wait_for_selector('.correction-bonne')
-    verifier(next(x for x in mots(page) if x['id'] == mc['id'])['progression']['statut'] == 'en cours', 'choix de lecture réussi : en cours (reconnaissance)')
+    verifier(progression_apres(page, mc['id'], reussites).get('statut') == 'en cours', 'choix de lecture réussi : en cours (reconnaissance)')
     capture(page, '07_choix_lecture')
 
     # La dictée, avec une voix japonaise simulée (Chromium de test n'en a pas).
@@ -398,6 +569,8 @@ with sync_playwright() as p:
     ''')
     pv = ctx_voix.new_page(); brancher(pv)
     connecter(pv, 'jose@exemple.fr')
+    # BL-049 : une phrase d'exemple sur chaque mot en mémoire (la base, elle, est éprouvée par api_test.php).
+    pv.evaluate("import('./assets/js/etat.js').then((e) => e.donnees().mots.forEach((m) => { m.exemple = 'れいぶんです。'; m.exemple_fr = 'C’est un exemple.'; }))")
     pv.fill('[data-nombre-mots]', '3')
     verifier(not pv.is_disabled('[data-mode="dictee"]'), 'avec une voix japonaise : la dictée s’ouvre')
     pv.click('[data-mode="dictee"]')
@@ -409,6 +582,10 @@ with sync_playwright() as p:
     pv.wait_for_selector('.correction-bonne')
     pv.click('[data-ecouter]')
     verifier(pv.evaluate('window.__dit.length') >= 2, f'dictée : le mot est dit (« {dit} »), écrit juste, réécouté depuis la correction')
+    verifier('れいぶんです。' in pv.inner_text('.correction-exemple') and 'C’est un exemple.' in pv.inner_text('.correction-exemple'),
+             'phrase d’exemple (BL-049) : montrée sous la correction, avec sa traduction')
+    pv.click('[data-ecouter-exemple]')
+    verifier(pv.evaluate('window.__dit[window.__dit.length - 1]') == 'れいぶんです。', 'phrase d’exemple : lue par la voix japonaise')
     capture(pv, '08_dictee')
     ctx_voix.close()
 
@@ -545,6 +722,27 @@ with sync_playwright() as p:
     page.click('dialog .bouton-danger')
     page.wait_for_selector('.item-chapitre[data-choisir="animaux_bizarres@1"]', state='detached')
     verifier(any(x['fr'][0] == 'ornithorynque' for x in mots(page)), 'chapitre supprimé, le mot reste dans « Mes mots »')
+    # La bibliothèque (BL-013) : publier un de ses chapitres.
+    verifier(page.query_selector('[data-publier]') is None, '« Mes mots » ne se publie pas (pas de bouton)')
+    page.goto(BASE + '#/chapitres?chapitre=restaurant_et_boissons%401'); page.wait_for_selector('.detail-tete h2:has-text("Restaurant et boissons")')
+    page.click('[data-publier]')
+    page.fill('dialog [name="manuel"]', 'Genki')
+    page.fill('dialog [name="lecon"]', '3')
+    page.click('dialog .bouton-principal')
+    page.wait_for_selector('.detail-publie:has-text("Genki, leçon 3")')
+    verifier(True, 'publier un chapitre : « Publié dans la bibliothèque (Genki, leçon 3) »')
+    # Les groupes (BL-017) : José crée un groupe et y range ce chapitre.
+    page.goto(BASE + '#/groupes'); page.wait_for_selector('[data-form-creer]')
+    page.fill('[data-form-creer] [name="nom"]', 'Classe du mardi')
+    page.click('[data-form-creer] button[type="submit"]')
+    page.wait_for_selector('dialog .choix-chapitres-groupe')
+    verifier(page.query_selector('dialog input[value="mes_mots@1"]') is None, 'groupe : « Mes mots » ne se propose pas')
+    page.check('dialog input[value="restaurant_et_boissons@1"]')
+    page.click('dialog .bouton-principal')
+    page.wait_for_selector('.bilan-groupe th:has-text("Restaurant et boissons")')
+    code_groupe = page.inner_text('.code-groupe').strip()
+    verifier(len(code_groupe.replace('-', '')) == 8, f'groupe créé, son chapitre choisi, code à donner : {code_groupe}')
+    capture(page, 'groupes-responsable')
 
     # --- Importer des mots -----------------------------------------------------
     print('Importer')
@@ -552,6 +750,18 @@ with sync_playwright() as p:
     page.goto(BASE + '#/lexique'); page.wait_for_selector('[data-lignes] tr')
     page.click('#vue a[href="#/importer"]')
     page.wait_for_selector('[data-prompt]')
+    # BL-048 : la photo d'une page de manuel — un autre texte, et le chapitre nommé d'après le manuel
+    page.check('.etape [name="source"][value="photo"]')
+    page.fill('[data-valeur="manuel"]', 'Genki I')
+    page.fill('[data-valeur="lecon"]', '3')
+    texte_photo = page.inner_text('[data-prompt]')
+    verifier('Je joins la photo' in texte_photo and 'Manuel : Genki I' in texte_photo and 'Leçon : 3' in texte_photo, 'photo d’une page : le texte pour l’IA nomme le manuel et la leçon')
+    verifier(page.input_value('[data-nouveau]') == 'Genki I — leçon 3', 'photo d’une page : le nouveau chapitre porte le nom du manuel et la leçon')
+    page.click('.exemple-photo summary')
+    verifier(page.is_visible('.page-manuel') and 'Genki I — leçon 3' in page.inner_text('.exemple-photo'), 'photo d’une page : un exemple illustré')
+    capture(page, '18a_importer_photo')
+    page.check('.etape [name="source"][value="sujet"]')
+    verifier(page.input_value('[data-nouveau]') == '' and not page.is_visible('[data-valeur="manuel"]'), 'retour au sujet : champs du manuel cachés, chapitre vidé')
     page.fill('[data-valeur="sujet"]', 'les Pokémon de la première génération')
     page.fill('[data-valeur="theme"]', 'pokémon')
     verifier('les Pokémon de la première génération' in page.inner_text('[data-prompt]'), 'le texte pour l’IA se complète avec le sujet')
@@ -588,6 +798,22 @@ with sync_playwright() as p:
     page.wait_for_selector('.detail-tete h2:has-text("Pokémon 1G")')
     verifier(True, '« Gérer le chapitre » ouvre le gestionnaire sur le nouveau chapitre')
 
+    # Un tableau collé d'un tableur (BL-031) : colonnes devinées, puis corrigées.
+    page.goto(BASE + '#/importer'); page.wait_for_selector('[data-json]')
+    page.fill('[data-json]', 'mot\tsens\tlecture\n鰐\tcrocodile\tわに\n梟\thibou\tふくろう\n')
+    page.wait_for_selector('[data-colonnes] select')
+    roles = [s.input_value() for s in page.query_selector_all('[data-colonnes] select')]
+    verifier(roles == ['kanji', 'fr', 'kana'] and page.is_checked('[data-entete]'), f'tableau collé : colonnes devinées, en-tête reconnu ({roles})')
+    page.select_option('[data-role="1"]', '')
+    page.wait_for_selector('.verdict-erreur:has-text("français")')
+    verifier(page.is_disabled('[data-importer]'), 'sans colonne du français, l’import reste fermé')
+    page.select_option('[data-role="1"]', 'fr')
+    page.wait_for_selector('.verdict-ok:has-text("2 mots prêts")')
+    page.click('[data-importer]')
+    page.wait_for_selector('.resultat-import')
+    hibou = next((x for x in mots(page) if x['fr'] == ['hibou']), None)
+    verifier(hibou is not None and hibou['jp_kanji'] == ['梟'] and hibou['jp_kana'] == ['ふくろう'], 'tableau importé : chaque colonne à sa place')
+
     # --- Kana : tableau ------------------------------------------------------
     print('Kana')
     page.goto(BASE + '#/kana'); page.wait_for_selector('.tableau-kana')
@@ -597,7 +823,11 @@ with sync_playwright() as p:
     verifier(page.query_selector('.tableau-kana .glyphe').inner_text() == 'ア', 'bascule en katakana')
     page.click('.barre-kana label:has-text("Les deux")')
     verifier(len(page.query_selector('.tableau-kana tbody tr').query_selector_all('td:nth-of-type(1) .glyphe')) == 2, '« Les deux » : hiragana et katakana côte à côte')
+    verifier(page.query_selector('#titre-etendus') is not None and page.query_selector('.tableau-kana .glyphe:text-is("ファ")') is not None,
+             '« Les deux » : les katakana étendus (ファ…) ont leur tableau')
+    verifier(len(page.query_selector_all('#titre-etendus + p + table tbody tr:first-child .glyphe')) == 5, 'katakana étendus : une seule écriture par case, même en « Les deux »')
     page.click('.barre-kana label:has-text("Hiragana")')
+    verifier(page.query_selector('#titre-etendus') is None, 'en hiragana : pas de tableau des katakana étendus')
     capture(page, '30_kana')
 
     # --- Kana : le jeu ---------------------------------------------------------
@@ -655,6 +885,36 @@ with sync_playwright() as p:
     verifier(cible_g in page.inner_text('.kana-trouve'), f'sens « écrire » : « {lu} » → « {cible_g} » trouvé')
     page.click('[data-arreter]'); page.wait_for_selector('.bilan')
     page.click('[data-rejouer]'); page.wait_for_selector('[data-commencer]')
+    # Choisir (BL-056) : la lecture s'affiche, on touche le caractère parmi 4 tuiles,
+    # ici sur les katakana étendus seuls.
+    page.click('.reglages-jeu label:has-text("Choisir")')
+    page.click('.reglages-jeu label:has-text("Hiragana")')
+    page.click('[data-aucun="base"]')
+    page.click('[data-tout="etendus"]')
+    verifier('n’existent pas en hiragana' in page.inner_text('.lancer-jeu [data-compte]') and page.is_disabled('[data-commencer]'),
+             'katakana étendus en hiragana : aucun caractère, « Commencer » grisé')
+    page.click('.reglages-jeu label:has-text("Katakana")')
+    page.click('[data-commencer]')
+    page.wait_for_selector('[data-tuiles]')
+    lu = page.inner_text('.question-romaji').strip()
+    tuiles = page.eval_on_selector_all('[data-tuile]', 'els => els.map(e => e.dataset.tuile)')
+    bonnes = [t for t in tuiles if lectures.get(t) == lu]
+    verifier(len(tuiles) == 4 and len(bonnes) == 1 and all('゠' <= t[0] <= 'ヿ' for t in tuiles),
+             f'sens « choisir » : 4 tuiles en katakana, une seule se lit « {lu} » ({tuiles})')
+    fausse = next(t for t in tuiles if t != bonnes[0])
+    page.click(f'[data-tuile="{fausse}"]')
+    verifier(page.is_disabled(f'[data-tuile="{fausse}"]') and 'pas ça' in page.inner_text('[data-aide]'), 'sens « choisir » : une mauvaise tuile se grise')
+    page.click(f'[data-tuile="{bonnes[0]}"]')
+    page.wait_for_selector('.kana-trouve')
+    verifier(bonnes[0] in page.inner_text('.kana-trouve'), f'sens « choisir » : « {lu} » → « {bonnes[0]} » trouvé')
+    capture(page, '33_jeu_choisir')
+    stats = api(page)['kana']
+    verifier(stats.get(bonnes[0], {}).get('nb_echecs') == 1, f'en base : « {bonnes[0]} » (katakana étendu) enregistré')
+    page.click('[data-arreter]'); page.wait_for_selector('.bilan')
+    page.click('[data-rejouer]'); page.wait_for_selector('[data-commencer]')
+    page.click('[data-aucun="etendus"]')
+    page.click('[data-tout="base"]')
+    page.click('.reglages-jeu label:has-text("Hiragana")')
     page.click('.reglages-jeu label:has-text("Lire")')
 
     # --- Autre alphabet (26/10) : juste, mais jamais « acquis » ---------------
@@ -667,12 +927,31 @@ with sync_playwright() as p:
             break
         page.click('[data-passer]'); page.click('[data-suivant]'); page.wait_for_selector('[data-reponse]')
     autre = ''.join(chr(ord(c) + 0x60) if '\u3041' <= c <= '\u3096' else chr(ord(c) - 0x60) if '\u30a1' <= c <= '\u30f6' else c for c in manquant)
+    reussites = (next(x for x in mots(page) if x['id'] == m['id'])['progression'] or {}).get('nb_reussites', 0)
     page.fill('[data-reponse]', autre); page.keyboard.press('Enter')
     page.wait_for_selector('.correction')
     verifier('autre alphabet' in page.inner_text('.correction strong'), f'« {autre} » pour « {manquant} » : juste, dans l’autre alphabet')
+    prog = progression_apres(page, m['id'], reussites)
+    verifier(prog.get('statut') == 'en cours' and prog['serie'] == 0, 'autre alphabet : en cours, série à zéro (jamais acquis ainsi)')
+
+    # --- Mots difficiles (BL-047) : le chapitre virtuel ----------------------
+    print('Mots difficiles')
+    coches_avant = api(page)['preferences'].get('chapitres_coches', {})
+    cible = next(x for x in mots(page) if not x['progression']['difficile'])
+    for _ in range(3):
+        prog = ecrire(page, 'progression.resultat', {'mot_id': cible['id'], 'reussite': False, 'niveau': 'rappel'})['donnees']
+    verifier(prog['difficile'] is True, 'trois échecs : le serveur dit le mot difficile')
+    nb_difficiles = sum(1 for x in mots(page) if x['progression']['difficile'])
+    page.goto(BASE + '#/reviser'); page.reload(); page.wait_for_selector('[data-chapitre="@difficiles"]')
+    verifier(page.get_attribute('[data-chapitre="@difficiles"]', 'aria-pressed') == 'false', '« Mots difficiles » : décoché par défaut')
+    for i in range(page.locator('[data-aucun]').count()):  # chaque clic redessine les catégories
+        page.locator('[data-aucun]').nth(i).click()
+    page.click('[data-chapitre="@difficiles"]')
+    verifier(nombre(page.inner_text('[data-nombre]')) == nb_difficiles, f'« Mots difficiles » seul coché : {nb_difficiles} mot(s) sélectionné(s)')
     page.wait_for_timeout(400)
-    prog = next(x for x in mots(page) if x['id'] == m['id'])['progression']
-    verifier(prog['statut'] == 'en cours' and prog['serie'] == 0, 'autre alphabet : en cours, série à zéro (jamais acquis ainsi)')
+    verifier(api(page)['preferences']['chapitres_coches'].get('@difficiles') is True, '« Mots difficiles » coché : gardé dans le compte')
+    ecrire(page, 'preference.ecrire', {'cle': 'chapitres_coches', 'valeur': coches_avant or None})
+    page.reload(); page.wait_for_selector('[data-chapitre]')  # la copie en mémoire relit la sélection d'avant
 
     # --- Kanji (26/10) : la page, la fiche, le jeu ----------------------------
     print('Kanji')
@@ -831,6 +1110,26 @@ with sync_playwright() as p:
     page.click('[data-copier-lot]')
     page.wait_for_selector('.toast-succes:has-text("copiés")')
     verifier(sum(1 for x in mots(page) if 'mes_mots@2' in x['chapitres']) == 13, 'il range les 12 mois du cours dans son « Mes mots »')
+    # La bibliothèque (BL-013) : copier le chapitre que José a publié.
+    page.click('[data-bibliotheque]')
+    page.wait_for_selector('dialog .publication:has-text("Restaurant et boissons")')
+    verifier('Genki, leçon 3' in page.inner_text('dialog .publication') and 'un apprenant' in page.inner_text('dialog .publication')
+             and page.query_selector('dialog [data-retirer-publication]') is None,
+             'bibliothèque : le chapitre publié, son manuel, l’auteur sans adresse ; un membre ne retire pas la publication d’un autre')
+    page.click('dialog [data-copier-publication]')
+    page.wait_for_selector('dialog', state='detached')
+    page.wait_for_selector('.detail-tete h2:has-text("Restaurant et boissons")')
+    verifier('restaurant_et_boissons%402' in page.url and page.query_selector('[data-ajouter-mots]') is not None,
+             'copier : un chapitre À LUI, modifiable, ouvert tout de suite')
+    # Les groupes (BL-017) : entrer le code de José (en minuscules) = recevoir sa copie.
+    page.goto(BASE + '#/groupes'); page.wait_for_selector('[data-form-rejoindre]')
+    page.fill('[data-form-rejoindre] [name="code"]', code_groupe.lower())
+    page.click('[data-form-rejoindre] button[type="submit"]')
+    page.wait_for_selector('[data-suivis] .groupe:has-text("Classe du mardi")')
+    recus = [c['id'] for c in api(page)['chapitres'] if c['id'].startswith('restaurant_et_boissons')]
+    verifier('restaurant_et_boissons_2@2' in recus and 'jose' not in page.inner_text('[data-suivis]').lower(),
+             f'rejoindre un groupe : une copie du chapitre dans SON compte ({recus}), sans l’adresse du responsable')
+    capture(page, 'groupes-membre')
     page.click('.menu-compte summary')
     verifier(page.query_selector('[data-sauvegarde-complete]') is None, 'pas de sauvegarde complète pour un membre')
     restes = page.evaluate('Object.keys(localStorage)')
@@ -860,6 +1159,9 @@ with sync_playwright() as p:
     verifier(page.query_selector('.toast-succes:has-text("Bienvenue")') is not None, '« Créer mon compte » : compte créé, accueil, message de bienvenue')
     page.goto(BASE + '#/compte'); page.wait_for_selector('.carte-profil')
     verifier(page.inner_text('[data-nom]') == 'nouvelle' and 'Membre' in page.inner_text('.profil-puces'), 'Mon compte : nom, rôle')
+    soutien = page.inner_text('[data-section-soutien]')
+    verifier('sans abonnement' in soutien and ('Faire un don' in soutien) == bool(re.search(r"LIEN_SOUTIEN = 'https://", open('assets/js/config_soutien.js', encoding='utf-8').read())),
+             'Mon compte : « Soutenir Nihonjo » (gratuit, sans abonnement ; bouton de don seulement si une page est réglée, BL-018)')
     page.fill('[name="pseudo"]', 'Nouvelle Élève')
     page.click('[data-form-pseudo] button')
     page.wait_for_function("document.querySelector('[data-nom]').textContent === 'Nouvelle Élève'")

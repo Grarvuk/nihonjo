@@ -35,6 +35,8 @@ final class Api
             'donnees'               => ['GET',  function () use ($d) { return $d->toutesLesDonnees(); }],
             'moi'                   => ['GET',  function () use ($d) { return $d->moi(); }],
             'sauvegarde'            => ['GET',  function () use ($d) { return $d->sauvegarde(); }],
+            'serie'                 => ['GET',  function () use ($d) { return $d->serieDesJours(); }],
+            'annee'                 => ['GET',  function () use ($d) { return $d->monAnnee(); }], // « Mon année » (BL-072)
             'mot.enregistrer'       => ['POST', function (array $c) use ($d) { return $d->enregistrerMot($c); }],
             'mot.supprimer'         => ['POST', function (array $c) use ($d) { $d->supprimerMot($this->entier($c, 'id')); return null; }],
             'progression.resultat'  => ['POST', function (array $c) use ($d) { return $d->enregistrerResultat($this->entier($c, 'mot_id'), !empty($c['reussite']), (string) ($c['niveau'] ?? 'reconnaissance'), !empty($c['autre_alphabet'])); }],
@@ -55,7 +57,22 @@ final class Api
                 return $d->importerMots($this->liste($c, 'mots'), (string) ($c['mode'] ?? 'ajouter'), $this->liste($c, 'categories_chapitres', true),
                     (string) ($c['cible'] ?? 'perso'), $this->liste($c, 'chapitres', true), (string) ($c['nouveau_chapitre'] ?? ''));
             }],
-            'preference.ecrire'     => ['POST', function (array $c) use ($d) { return $d->ecrirePreference((string) ($c['cle'] ?? ''), $c['valeur'] ?? null); }],
+            // La bibliothèque de chapitres partagés (BL-013).
+            'publications'          => ['GET',  function () use ($d) { return $d->listerPublications(); }],
+            'publication.publier'   => ['POST', function (array $c) use ($d) { return $d->publierChapitre((string) ($c['chapitre'] ?? ''), $c['manuel'] ?? '', $c['lecon'] ?? ''); }],
+            'publication.retirer'   => ['POST', function (array $c) use ($d) { return $d->retirerPublication($this->entier($c, 'id')); }],
+            'publication.copier'    => ['POST', function (array $c) use ($d) { return $d->copierPublication($this->entier($c, 'id')); }],
+            // Les groupes d'un professeur ou d'une association (BL-017).
+            'groupes'               => ['GET',  function () use ($d) { return $d->listerGroupes(); }],
+            'groupe.creer'          => ['POST', function (array $c) use ($d) { return $d->creerGroupe($c['nom'] ?? ''); }],
+            'groupe.supprimer'      => ['POST', function (array $c) use ($d) { return $d->supprimerGroupe($this->entier($c, 'id')); }],
+            'groupe.code'           => ['POST', function (array $c) use ($d) { return $d->changerCodeGroupe($this->entier($c, 'id')); }],
+            'groupe.chapitres'      => ['POST', function (array $c) use ($d) { return $d->definirChapitresGroupe($this->entier($c, 'id'), $this->liste($c, 'chapitres')); }],
+            'groupe.rejoindre'      => ['POST', function (array $c) use ($d) { return $d->rejoindreGroupe((string) ($c['code'] ?? '')); }],
+            'groupe.quitter'        => ['POST', function (array $c) use ($d) { return $d->quitterGroupe($this->entier($c, 'id')); }],
+            // L'interro du chapitre : la note d'une interro finie (BL-071).
+            'interro.resultat'      => ['POST', function (array $c) use ($d) { return $d->enregistrerInterro((string) ($c['chapitre'] ?? ''), $this->entier($c, 'justes'), $this->entier($c, 'mots')); }],
+            'preference.ecrire'   => ['POST', function (array $c) use ($d) { return $d->ecrirePreference((string) ($c['cle'] ?? ''), $c['valeur'] ?? null); }],
             'restauration'          => ['POST', function (array $c) use ($d) { return $d->restaurer($c); }],
             // Les comptes (Comptes, dans Authentification.php ; droits dans Depot).
             'compte.profil'         => ['GET',  function () use ($d) { return $d->profil(); }],
@@ -74,6 +91,7 @@ final class Api
                 return $bilan;
             }],
             'comptes.lister'        => ['GET',  function () use ($d) { return $d->listerComptes(); }],
+            'comptes.chiffres'      => ['GET',  function () use ($d) { return $d->statistiquesComptes(); }],
             'comptes.role'          => ['POST', function (array $c) use ($d) { return $d->changerRoleCompte($this->entier($c, 'id'), (string) ($c['role'] ?? '')); }],
             'comptes.supprimer'     => ['POST', function (array $c) use ($d) { return $d->supprimerUnCompte($this->entier($c, 'id')); }],
         ];

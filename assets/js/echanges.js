@@ -36,8 +36,8 @@ export function exporterMots(mots, nomFichier = `nihonjo_mots_${dateDuJour()}.js
   telechargerJson(nomFichier, {
     type: 'nihonjo_mots',
     categories_chapitres: categories,
-    mots: mots.map(({ fr, jp_romaji, jp_kanji, jp_kana, context, thematiques, chapitres }) => ({
-      fr, jp_romaji, jp_kanji, jp_kana, context, thematiques,
+    mots: mots.map(({ fr, jp_romaji, jp_kanji, jp_kana, context, exemple, exemple_fr, thematiques, chapitres }) => ({
+      fr, jp_romaji, jp_kanji, jp_kana, context, exemple: exemple || '', exemple_fr: exemple_fr || '', thematiques,
       chapitres: chapitres.filter((cle) => chapsDuCompte.has(cle)).map(nomDeChapitre),
     })),
   });

@@ -134,6 +134,15 @@ try {
             }
             nihonjo_repondre(200, ['ok' => true, 'donnees' => $session]);
             exit;
+        // « Essayer sans compte » (BL-046) : des mots du premier chapitre du
+        // cours commun, en lecture seule. POST JSON comme le reste du front
+        // (appeler) ; rien n'est lu ni écrit pour un compte.
+        case 'essai.mots':
+            if ($methode !== 'POST') {
+                throw new ErreurApi("L'action « essai.mots » s'appelle en POST.", 405);
+            }
+            nihonjo_repondre(200, ['ok' => true, 'donnees' => Depot::motsEssai($pdo)]);
+            exit;
         case 'discord.attente':
             nihonjo_repondre(200, ['ok' => true, 'donnees' => Authentification::attenteDiscord($config)]);
             exit;

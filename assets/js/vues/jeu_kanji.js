@@ -72,11 +72,12 @@ function faceteFaible(k) {
 
 /**
  * La file : des questions { kanji, exercice }. Les kanjis à revoir d'abord,
- * puis en cours, nouveaux, acquis (mélangés dans chaque paquet). Une liste
+ * puis à rafraîchir (BL-058), en cours, nouveaux, acquis (mélangés dans
+ * chaque paquet). Une liste
  * explicite de un ou deux kanjis (la fiche) : le sens ET la lecture de chacun.
  */
 function tirer(reserve, reglages, explicite) {
-  const ordre = ['a revoir', 'en cours', 'non acquis', 'acquis'];
+  const ordre = ['a revoir', 'a rafraichir', 'en cours', 'non acquis', 'acquis'];
   const paquets = ordre.map((e) => melanger(reserve.filter((k) => etatKanji(k.k) === e)));
   let kanjis = paquets.flat();
   if (reglages.nombre !== 'tous') kanjis = kanjis.slice(0, parseInt(reglages.nombre, 10) || 20);
@@ -126,8 +127,10 @@ function afficherReglages(racine) {
   const majCompte = () => {
     const liste = kanjisDuGroupe(lire().groupe);
     const aRevoir = liste.filter((k) => etatKanji(k.k) === 'a revoir').length;
+    const aRafraichir = liste.filter((k) => etatKanji(k.k) === 'a rafraichir').length;
+    const prioritaires = [aRevoir && `${aRevoir} à revoir`, aRafraichir && `${aRafraichir} à rafraîchir`].filter(Boolean).join(' et ');
     racine.querySelector('[data-compte]').textContent = liste.length
-      ? `${pluriel(liste.length, 'kanji')} dans ce groupe${aRevoir ? `, dont ${aRevoir} à revoir (ils passent d’abord)` : ''}.`
+      ? `${pluriel(liste.length, 'kanji')} dans ce groupe${prioritaires ? `, dont ${prioritaires} (ils passent d’abord)` : ''}.`
       : 'Aucun kanji dans ce groupe : choisissez des chapitres sur l’accueil, ou un autre groupe.';
     racine.querySelector('[data-commencer]').disabled = !liste.length;
     ecrirePreference(CLE_REGLAGES, lire());
@@ -323,7 +326,7 @@ function afficherBilan(racine) {
   racine.querySelector('[data-arreter]').hidden = true;
   racine.querySelector('[data-jauge]').style.width = '100%';
   const feuille = racine.querySelector('[data-feuille]');
-  const acquis = partie.reserve.filter((k) => etatKanji(k.k) === 'acquis').length;
+  const acquis = partie.reserve.filter((k) => ['acquis', 'a rafraichir'].includes(etatKanji(k.k))).length;
   feuille.innerHTML = `
     <div class="bilan">
       <h1>Partie terminée</h1>

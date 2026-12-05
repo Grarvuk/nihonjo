@@ -76,6 +76,9 @@ window.Capacitor = {
   nativePromise: (greffon, methode, options) => { window.__appelsNatifs.push([greffon, methode, options]); return Promise.resolve({}); },
 };
 """
+# Le rappel quotidien (BL-012) : un téléphone qui permet les notifications.
+FAUX_CAPACITOR_NOTIFICATIONS = FAUX_CAPACITOR.replace("return Promise.resolve({});",
+    "return Promise.resolve(/Permissions$/.test(methode) ? { display: 'granted' } : {});")
 
 try:
     attendre(API + 'api/index.php?action=sante')
@@ -86,7 +89,11 @@ try:
 
         print('Application (origine déclarée)')
         ctx = nav.new_context(viewport={'width': 390, 'height': 844})
-        ctx.add_init_script(FAUX_CAPACITOR)
+        ctx.add_init_script(FAUX_CAPACITOR_NOTIFICATIONS)
+        # Une page de dons réglée (BL-018) : l'application ne doit quand même
+        # pas montrer le bouton (Google Play, D-003).
+        ctx.route('**/assets/js/config_soutien.js', lambda r: r.fulfill(
+            content_type='text/javascript', body="export const LIEN_SOUTIEN = 'https://example.org/dons';"))
         page = ctx.new_page()
         requetes, erreurs = [], []
         page.on('request', lambda r: requetes.append((r.method, r.url)))
@@ -117,6 +124,36 @@ try:
         page.fill('[data-reponse]', 'zzz-faux'); page.keyboard.press('Enter')
         page.wait_for_selector('.correction')
         verifier(True, 'un exercice se joue (progression.resultat en POST)')
+
+        # Le rappel quotidien (BL-012) : le mot manqué est « à revoir ».
+        page.wait_for_timeout(1000)  # les planifications d'avant (entrée dans l'application) se terminent
+        page.evaluate("window.__appelsNatifs.length = 0; location.hash = '#/reviser'")
+        page.wait_for_selector('[data-serie-jours]')
+        page.wait_for_timeout(1000)
+        notifs = page.evaluate("window.__appelsNatifs.filter(([g]) => g === 'LocalNotifications')")
+        methodes = [m for g, m, o in notifs]
+        dernier = len(methodes) - 1 - methodes[::-1].index('cancel') if 'cancel' in methodes else len(methodes)
+        poses = [n for g, m, o in notifs[dernier:] if m == 'schedule' for n in o['notifications']]
+        verifier(dernier < len(methodes) and poses, 'rappel : retour à l’accueil → les rappels effacés puis reposés ' + str(methodes))
+        verifier(all(n['body'] == '1 mot à revoir' and n['smallIcon'] == 'ic_stat_nihonjo' for n in poses),
+                 'rappel : « 1 mot à revoir », icône de Nihonjo — ' + (poses[0]['body'] if poses else 'aucun'))
+        verifier(all(n['schedule']['at'].endswith('Z') and n['schedule']['at'][11:16] for n in poses) and len(poses) in (6, 7),
+                 'rappel : une date ISO UTC par jour, sur une semaine')
+        page.evaluate("location.hash = '#/compte'")
+        page.wait_for_selector('[data-section-rappel]')
+        verifier(page.is_checked('[data-rappel-actif]') and page.input_value('[data-rappel-heure]') == '19:00', '« Mon compte » : rappel actif à 19:00 par défaut')
+        soutien = page.inner_text('[data-section-soutien]')
+        lien = page.evaluate("import('./assets/js/config_soutien.js').then((m) => m.LIEN_SOUTIEN)")
+        verifier(lien.startswith('https://') and 'sans abonnement' in soutien and page.query_selector('[data-section-soutien] a') is None,
+                 '« Soutenir Nihonjo » : gratuit, sans abonnement, et aucun bouton de don dans l’application même avec une page réglée (BL-018, D-003)')
+        page.wait_for_timeout(500)
+        page.evaluate("window.__appelsNatifs.length = 0")
+        page.click('.reglage-rappel .interrupteur')
+        page.wait_for_timeout(1000)
+        notifs = page.evaluate("window.__appelsNatifs.filter(([g]) => g === 'LocalNotifications').map(([g, m]) => m)")
+        verifier(notifs == ['cancel'] and page.is_disabled('[data-rappel-heure]'), 'rappel désactivé : effacé, rien de reposé, heure grisée')
+        prefs = page.evaluate(f"""fetch('{API}api/index.php?action=donnees', {{ headers: {{ 'X-Nihonjo-Dev-Email': 'appli@exemple.fr' }} }}).then((r) => r.json())""")
+        verifier(prefs['donnees']['preferences'].get('rappel', {}).get('actif') is False, 'rappel désactivé : préférence du compte enregistrée')
         ctx.close()
 
         print('Connexion Google native (greffon et Firebase simulés)')

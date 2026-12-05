@@ -9,6 +9,7 @@
 import { appeler } from './api.js';
 import { seDeconnecter } from './auth.js';
 import { oublierCompte } from './etat.js';
+import { annulerRappels } from './rappels.js';
 
 /** `detail` : le message à afficher sur l'écran de connexion. */
 export const EVENEMENT_SORTIE = 'nihonjo:sortie';
@@ -21,6 +22,7 @@ export async function terminerSession(message = 'Vous êtes déconnecté.') {
   }
   await appeler('deconnexion', {}, { silencieux: true }).catch(() => {});
   oublierCompte();
+  annulerRappels(); // application Android : plus de rappel quotidien pour ce compte (BL-012)
   window.dispatchEvent(new CustomEvent(EVENEMENT_SORTIE, { detail: message }));
 }
 

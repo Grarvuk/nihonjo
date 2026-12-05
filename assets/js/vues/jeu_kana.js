@@ -1,8 +1,10 @@
-// Jeu des kana, dans les deux sens (réglage `sens`) : « lire » — un
-// caractère s'affiche, on écrit sa lecture en rōmaji ; « écrire » (25/10/2026)
-// — la lecture s'affiche, on écrit le caractère (clavier de kana). On peut se tromper autant qu'on veut : le caractère reste tant qu'il n'est
-// pas trouvé (ou révélé puis recopié). Un caractère raté revient une fois un
-// peu plus loin dans la partie.
+// Jeu des kana, trois sens (réglage `sens`) : « lire » — un caractère
+// s'affiche, on écrit sa lecture en rōmaji ; « écrire » (25/10/2026) — la
+// lecture s'affiche, on écrit le caractère (clavier de kana) ; « choisir »
+// (BL-056) — la lecture s'affiche, on touche le caractère parmi quatre
+// tuiles. On peut se tromper autant qu'on veut : le caractère reste tant
+// qu'il n'est pas trouvé (ou révélé puis recopié / touché). Un caractère raté
+// revient une fois un peu plus loin dans la partie.
 //
 // Chaque caractère terminé est enregistré pour le compte (`kana.resultat`) :
 // réussite = trouvé du premier coup, sans « Je ne sais pas ». Ces compteurs
@@ -10,7 +12,7 @@
 
 import { appeler } from '../api.js';
 import { donnees, preference, ecrirePreference } from '../etat.js';
-import { GROUPES, caracteres, maitrise } from '../donnees/syllabaires.js';
+import { GROUPES, caracteres, maitrise, memeLecture, toutesLesLignes } from '../donnees/syllabaires.js';
 import { masu } from '../masu.js';
 import { creerClavier } from '../clavier.js';
 import { segments } from '../composants.js';
@@ -23,6 +25,8 @@ const CLE_REGLAGES = 'jeu_kana'; // préférence du compte (dans la base)
 // Un caractère raté revient entre 3 et 6 caractères plus loin.
 const RETOUR_MIN = 3;
 const RETOUR_MAX = 6;
+// Sens « choisir » : le bon caractère et trois leurres.
+const NB_TUILES = 4;
 
 export function reglagesJeu() {
   return { alphabet: 'hira', sens: 'lire', lignes: GROUPES[0].lignes.map((l) => l.id), nombre: '20', ...preference(CLE_REGLAGES, {}) };
@@ -30,12 +34,35 @@ export function reglagesJeu() {
 
 let partie = null;
 
+const AUCUN_HIRAGANA = 'Aucun caractère : les katakana étendus n’existent pas en hiragana.';
+
+/**
+ * Sens « choisir » : les tuiles de `c`, mélangées — lui et des leurres du
+ * même alphabet, pris d'abord dans la sélection jouée (des caractères
+ * voisins), puis dans tout l'alphabet si elle est trop petite (« Rejouer
+ * les ratés »). Jamais un caractère qui se lit pareil (じ / ぢ).
+ */
+function tuilesPour(c, reserve) {
+  const exclus = new Set(memeLecture(c));
+  exclus.add(c.glyphe);
+  const leurres = [];
+  const prendre = (liste) => melanger(liste).forEach((autre) => {
+    if (leurres.length < NB_TUILES - 1 && autre.alphabet === c.alphabet && !exclus.has(autre.glyphe)) {
+      leurres.push(autre.glyphe);
+      exclus.add(autre.glyphe);
+    }
+  });
+  prendre(reserve);
+  prendre(caracteres(toutesLesLignes().map((l) => l.id), c.alphabet));
+  return melanger([c.glyphe, ...leurres]);
+}
+
 /** Lance une partie avec ces réglages (enregistrés pour la prochaine fois). */
 export function lancerJeuKana(reglages) {
   ecrirePreference(CLE_REGLAGES, reglages);
   const reserve = caracteres(reglages.lignes, reglages.alphabet);
   if (!reserve.length) {
-    toast('Choisissez au moins une ligne.', 'erreur');
+    toast(reglages.lignes.length ? AUCUN_HIRAGANA : 'Choisissez au moins une ligne.', 'erreur');
     return;
   }
   partie = {
@@ -95,10 +122,10 @@ function afficherReglages(racine) {
       <div class="barre-vue"><button type="button" class="bouton bouton-discret" data-retour>${icone('retour')}Tableau des kana</button></div>
       <header class="entete-vue">
         <h1>Jeu des kana</h1>
-        <p class="sous-titre">Lire : un caractère s'affiche, écrivez sa lecture en lettres latines (rōmaji). Écrire : la lecture s'affiche, écrivez le caractère. Autant d'essais que vous voulez ; un caractère raté revient un peu plus tard.</p>
+        <p class="sous-titre">Lire : un caractère s'affiche, écrivez sa lecture en lettres latines (rōmaji). Écrire : la lecture s'affiche, écrivez le caractère. Choisir : la lecture s'affiche, touchez le caractère parmi quatre. Autant d'essais que vous voulez ; un caractère raté revient un peu plus tard.</p>
       </header>
       <div class="feuille reglages-jeu">
-        ${segments('sens', [['lire', 'Lire : kana → rōmaji'], ['ecrire', 'Écrire : rōmaji → kana']], r.sens, 'Sens')}
+        ${segments('sens', [['lire', 'Lire : kana → rōmaji'], ['ecrire', 'Écrire : rōmaji → kana'], ['choisir', 'Choisir : rōmaji → kana']], r.sens, 'Sens')}
         ${segments('alphabet', [['hira', 'Hiragana'], ['kata', 'Katakana'], ['deux', 'Les deux']], r.alphabet, 'Alphabet')}
         <div class="choix-lignes">${GROUPES.map((g) => `
           <section class="groupe-lignes">
@@ -111,7 +138,7 @@ function afficherReglages(racine) {
             </div>
             <div class="puces puces-compactes">${g.lignes.map((l) => `
               <button type="button" class="puce puce-ligne" aria-pressed="${choisies.has(l.id)}" data-ligne="${l.id}" data-groupe="${g.id}" title="Ligne ${echapper(l.libelle)}">
-                <span lang="ja">${l.cases.filter(Boolean).map((c) => echapper(c.hira)).join('')}</span>
+                <span lang="ja">${l.cases.filter(Boolean).map((c) => echapper(c.hira || c.kata)).join('')}</span>
               </button>`).join('')}
             </div>
           </section>`).join('')}
@@ -132,7 +159,7 @@ function afficherReglages(racine) {
   });
   const majCompte = () => {
     const n = caracteres([...choisies], lire().alphabet).length;
-    racine.querySelector('[data-compte]').textContent = n ? `${pluriel(n, 'caractère')} dans la sélection.` : 'Aucune ligne choisie.';
+    racine.querySelector('[data-compte]').textContent = n ? `${pluriel(n, 'caractère')} dans la sélection.` : choisies.size ? AUCUN_HIRAGANA : 'Aucune ligne choisie.';
     racine.querySelector('[data-commencer]').disabled = n === 0;
     ecrirePreference(CLE_REGLAGES, lire());
   };
@@ -171,13 +198,16 @@ function afficherReglages(racine) {
 function afficherPartie(racine) {
   const sansFin = partie.reglages.nombre === 'infini';
   const ecrire = partie.reglages.sens === 'ecrire';
+  const choisir = partie.reglages.sens === 'choisir';
+  // « écrire » et « choisir » montrent la lecture et attendent le caractère.
+  const versKana = ecrire || choisir;
   // Sur téléphone, la navigation du bas laisse la place au jeu (CSS « data-jeu »).
   document.body.dataset.jeu = 'en-cours';
   racine.innerHTML = `
     <div class="exercice jeu-kana">
       <div class="exercice-barre">
         <button type="button" class="bouton bouton-discret" data-arreter>${icone('retour')}Arrêter</button>
-        <span class="exercice-titre">Jeu des kana${ecrire ? ' · écrire' : ''}</span>
+        <span class="exercice-titre">Jeu des kana${ecrire ? ' · écrire' : choisir ? ' · choisir' : ''}</span>
         <span class="exercice-score" aria-label="Score"><span class="note-bonne" title="Trouvés du premier coup">○ <b data-bons>0</b></span><span class="note-fausse" title="Erreurs">× <b data-faux>0</b></span></span>
       </div>
       <div class="jauge" aria-hidden="true"${sansFin ? ' hidden' : ''}><i data-jauge></i></div>
@@ -221,8 +251,8 @@ function afficherPartie(racine) {
         <span class="exercice-position">Caractère ${partie.index + 1}${sansFin ? '' : ` sur ${partie.file.length}`}</span>
         <span class="badge badge-non-acquis">${c.alphabet === 'hira' ? 'Hiragana' : 'Katakana'}</span>
       </div>
-      ${ecrire ? `
-      <p class="consigne">Écrivez ce son en ${c.alphabet === 'hira' ? 'hiragana' : 'katakana'}.</p>
+      ${versKana ? `
+      <p class="consigne">${choisir ? 'Touchez' : 'Écrivez'} ce son en ${c.alphabet === 'hira' ? 'hiragana' : 'katakana'}.</p>
       <div class="question question-kana" data-question>
         <p class="question-romaji" lang="en">${echapper(c.romaji[0])}</p>
         <div data-glyphe-trouve hidden>${masu(c.glyphe)}</div>
@@ -230,24 +260,26 @@ function afficherPartie(racine) {
       <p class="consigne">Écrivez sa lecture en lettres latines.</p>
       <div class="question question-kana" data-question>${masu(c.glyphe)}</div>`}
       <p class="aide aide-kana" data-aide role="status"></p>
+      ${choisir ? `<div class="tuiles tuiles-kanji" data-tuiles>${tuilesPour(c, partie.reserve).map((t) => `<button type="button" class="tuile" lang="ja" data-tuile="${echapper(t)}">${echapper(t)}</button>`).join('')}</div>` : `
       <div class="saisie">
         ${ecrire
     ? `<input type="text" class="champ-reponse" data-romaji lang="ja" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${c.alphabet === 'hira' ? 'あ, し, つ…' : 'ア, シ, ツ…'}" aria-label="Le caractère en kana">
         <button type="button" class="bouton-icone bouton-clavier" data-clavier aria-label="Clavier de kana" title="Clavier de kana" aria-expanded="true">${icone('clavier')}</button>`
     : '<input type="text" class="champ-reponse" data-romaji lang="en" inputmode="latin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ka, shi, tsu…" aria-label="Lecture en rōmaji">'}
-      </div>
+      </div>`}
       <div class="actions">
-        <button type="button" class="bouton bouton-principal" data-valider>Valider</button>
+        ${choisir ? '' : '<button type="button" class="bouton bouton-principal" data-valider>Valider</button>'}
         <button type="button" class="bouton bouton-discret" data-reveler>Je ne sais pas</button>
       </div>
       <div data-zone-clavier></div>`;
     const champ = feuille.querySelector('[data-romaji]');
     const aide = feuille.querySelector('[data-aide]');
-    // Écrire : le caractère lui-même (le clavier propose les deux alphabets,
-    // un hiragana pour un katakana demandé est une erreur).
-    const comparer = ecrire ? (t) => String(t || '').normalize('NFKC').replace(/\s/g, '') : normaliserRomaji;
-    const attendues = ecrire ? [c.glyphe] : c.romaji.map(normaliserRomaji);
-    const solution = ecrire ? c.glyphe : c.romaji[0];
+    // Écrire, choisir : le caractère lui-même, ou un autre qui se lit pareil
+    // (ぢ pour « ji » ; le clavier propose les deux alphabets, un hiragana pour
+    // un katakana demandé est une erreur).
+    const comparer = versKana ? (t) => String(t || '').normalize('NFKC').replace(/\s/g, '') : normaliserRomaji;
+    const attendues = versKana ? memeLecture(c) : c.romaji.map(normaliserRomaji);
+    const solution = versKana ? c.glyphe : c.romaji[0];
     if (ecrire) {
       // Le clavier ouvert d'emblée, sur le bon alphabet.
       const clavier = creerClavier(champ, feuille.querySelector('[data-zone-clavier]'));
@@ -258,11 +290,12 @@ function afficherPartie(racine) {
     }
 
     const terminer = () => {
-      champ.disabled = true;
+      if (champ) champ.disabled = true;
       feuille.querySelectorAll('button').forEach((b) => { b.disabled = true; });
       const trouve = feuille.querySelector('[data-glyphe-trouve]');
       if (trouve) trouve.hidden = false;
       feuille.querySelector('.masu').classList.add('masu-trouve');
+      feuille.querySelector(`[data-tuile="${CSS.escape(c.glyphe)}"]`)?.classList.add('tuile-bonne');
       const reussite = erreurs === 0 && !revele;
       if (reussite) partie.premierCoup++;
       else {
@@ -276,7 +309,7 @@ function afficherPartie(racine) {
           partie.file.splice(pos, 0, c);
         }
       }
-      aide.innerHTML = `<span class="kana-trouve">${reussite ? 'Du premier coup' : 'Trouvé'} : ${echapper(ecrire ? `${c.glyphe} (${c.romaji[0]})` : c.romaji[0])}</span>`;
+      aide.innerHTML = `<span class="kana-trouve">${reussite ? 'Du premier coup' : 'Trouvé'} : ${echapper(versKana ? `${c.glyphe} (${c.romaji[0]})` : c.romaji[0])}</span>`;
       partie.index++;
       majScore();
       appeler('kana.resultat', { kana: c.glyphe, reussite }).then((stats) => {
@@ -304,16 +337,40 @@ function afficherPartie(racine) {
       champ.select();
     };
 
-    feuille.querySelector('[data-valider]').addEventListener('click', valider);
-    champ.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !e.isComposing) {
-        e.preventDefault();
-        valider();
-      }
-    });
-    champ.addEventListener('input', () => champ.classList.remove('champ-faux'));
+    // Choisir : une mauvaise tuile se grise ; seule la bonne termine.
+    const toucher = (tuile) => {
+      if (tuile.dataset.tuile === c.glyphe) return terminer();
+      tuile.disabled = true;
+      tuile.classList.add('tuile-fausse');
+      if (revele) return;
+      erreurs++;
+      partie.erreursTotal++;
+      majScore();
+      aide.textContent = erreurs === 1 ? 'Ce n’est pas ça. Essayez encore.' : `Toujours pas (${erreurs} essais). Essayez encore, ou « Je ne sais pas ».`;
+    };
+
+    if (choisir) {
+      feuille.querySelector('[data-tuiles]').addEventListener('click', (e) => {
+        const t = e.target.closest('[data-tuile]');
+        if (t && !t.disabled) toucher(t);
+      });
+    } else {
+      feuille.querySelector('[data-valider]').addEventListener('click', valider);
+      champ.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.isComposing) {
+          e.preventDefault();
+          valider();
+        }
+      });
+      champ.addEventListener('input', () => champ.classList.remove('champ-faux'));
+    }
     feuille.querySelector('[data-reveler]').addEventListener('click', () => {
       revele = true;
+      if (choisir) {
+        feuille.querySelector(`[data-tuile="${CSS.escape(c.glyphe)}"]`).classList.add('tuile-bonne');
+        aide.innerHTML = `C'est « <strong lang="ja">${echapper(c.glyphe)}</strong> ». Touchez-le pour continuer.`;
+        return;
+      }
       aide.innerHTML = ecrire
         ? `C'est « <strong lang="ja">${echapper(c.glyphe)}</strong> ». Écrivez-le pour continuer.`
         : `C'est « <strong>${echapper(c.romaji.join(' » ou « '))}</strong> ». Écrivez-le pour continuer.`;
@@ -321,7 +378,8 @@ function afficherPartie(racine) {
       champ.focus();
     });
     // Le focus ouvrirait le clavier du téléphone par-dessus celui de kana.
-    if (!ecrire || matchMedia('(pointer: fine)').matches) champ.focus();
+    if (choisir) feuille.querySelector('[data-tuile]').focus();
+    else if (!ecrire || matchMedia('(pointer: fine)').matches) champ.focus();
   };
 
   afficherCaractere();

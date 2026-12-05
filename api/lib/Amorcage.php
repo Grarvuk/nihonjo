@@ -98,5 +98,10 @@ final class Amorcage
                 $insLienTheme->execute([$id, $t]);
             }
         }
+        // Les doublons hérités de la v1 (BL-060) : la même correction que la
+        // migration 14, qu'une base neuve a déjà « jouée » à vide.
+        $pdo->exec(Base::NETTOYAGE_COURS);
+        // Les thèmes en double ou presque vides (BL-061), comme la migration 15.
+        $pdo->exec(Base::FUSION_THEMES);
     }
 }

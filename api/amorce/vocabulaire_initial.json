@@ -213,7 +213,7 @@
    "context": "",
    "thematiques": [
     "objet",
-    "banque"
+    "argent"
    ],
    "chapitres": [
     "vocabulaire_p_45"
@@ -926,7 +926,7 @@
   },
   {
    "fr": [
-    "ce",
+    "ce (près de moi)",
     "cette"
    ],
    "jp_romaji": [
@@ -946,7 +946,7 @@
   },
   {
    "fr": [
-    "ce",
+    "ce (près de toi)",
     "cette"
    ],
    "jp_romaji": [
@@ -966,7 +966,7 @@
   },
   {
    "fr": [
-    "ce",
+    "ce (là-bas)",
     "cette"
    ],
    "jp_romaji": [
@@ -1162,12 +1162,13 @@
    "jp_kana": [
     "にく"
    ],
-   "context": "",
+   "context": "Alimentation",
    "thematiques": [
     "nourriture"
    ],
    "chapitres": [
-    "vocabulaire_p_45"
+    "vocabulaire_p_45",
+    "kanji_niveau_2"
    ]
   },
   {
@@ -1747,7 +1748,7 @@
   },
   {
    "fr": [
-    "je vous en prie",
+    "je vous en prie (allez-y)",
     "voici"
    ],
    "jp_romaji": [
@@ -2017,7 +2018,7 @@
    "context": "",
    "thematiques": [
     "temps",
-    "vacances"
+    "loisir"
    ],
    "chapitres": [
     "vocabulaire_p_65"
@@ -2398,7 +2399,7 @@
    "context": "Semaine de congés au Japon fin avril/début mai",
    "thematiques": [
     "temps",
-    "vacances"
+    "loisir"
    ],
    "chapitres": [
     "vocabulaire_p_65"
@@ -2485,10 +2486,12 @@
    "context": "Verbe groupe 1 [nomu]",
    "thematiques": [
     "verbe",
-    "boisson"
+    "boisson",
+    "santé"
    ],
    "chapitres": [
-    "vocabulaire_p_65"
+    "vocabulaire_p_65",
+    "vocabulaire_p_183"
    ]
   },
   {
@@ -2577,7 +2580,7 @@
   },
   {
    "fr": [
-    "euh..."
+    "euh... (surprise)"
    ],
    "jp_romaji": [
     "etto"
@@ -2880,8 +2883,8 @@
   },
   {
    "fr": [
-    "soir",
-    "nuit"
+    "nuit",
+    "soir"
    ],
    "jp_romaji": [
     "yoru"
@@ -3007,7 +3010,7 @@
   },
   {
    "fr": [
-    "maison",
+    "maison (chez soi)",
     "foyer"
    ],
    "jp_romaji": [
@@ -3404,7 +3407,7 @@
   },
   {
    "fr": [
-    "se lever"
+    "se lever (du lit)"
    ],
    "jp_romaji": [
     "okimasu"
@@ -3968,7 +3971,7 @@
    "context": "",
    "thematiques": [
     "lieu",
-    "histoire"
+    "culture"
    ],
    "chapitres": [
     "vocabulaire_p_81"
@@ -4370,7 +4373,7 @@
   },
   {
    "fr": [
-    "animé",
+    "animé (plein de vie)",
     "vivant"
    ],
    "jp_romaji": [
@@ -4529,8 +4532,7 @@
    ],
    "context": "",
    "thematiques": [
-    "nourriture",
-    "fruit"
+    "nourriture"
    ],
    "chapitres": [
     "vocabulaire_p_81"
@@ -5316,8 +5318,8 @@
   },
   {
    "fr": [
-    "faire",
-    "fabriquer"
+    "fabriquer",
+    "faire"
    ],
    "jp_romaji": [
     "tsukurimasu",
@@ -5562,7 +5564,8 @@
     "santé"
    ],
    "chapitres": [
-    "vocabulaire_p_99"
+    "vocabulaire_p_99",
+    "vocabulaire_p_219"
    ]
   },
   {
@@ -6442,8 +6445,8 @@
   },
   {
    "fr": [
-    "conduire",
-    "balade en voiture"
+    "balade en voiture",
+    "conduire"
    ],
    "jp_romaji": [
     "doraibu"
@@ -6652,8 +6655,7 @@
    ],
    "context": "",
    "thematiques": [
-    "expression",
-    "politesse"
+    "expression"
    ],
    "chapitres": [
     "vocabulaire_p_115"
@@ -7591,7 +7593,7 @@
   },
   {
    "fr": [
-    "à côté"
+    "à côté (voisin)"
    ],
    "jp_romaji": [
     "tonari"
@@ -7797,7 +7799,7 @@
    ],
    "context": "",
    "thematiques": [
-    "mobilier",
+    "maison",
     "objet"
    ],
    "chapitres": [
@@ -7817,7 +7819,7 @@
    ],
    "context": "",
    "thematiques": [
-    "mobilier",
+    "maison",
     "objet"
    ],
    "chapitres": [
@@ -7839,8 +7841,8 @@
    ],
    "context": "",
    "thematiques": [
-    "cuisine",
-    "appareil"
+    "maison",
+    "objet"
    ],
    "chapitres": [
     "vocabulaire_p_135"
@@ -7861,8 +7863,8 @@
    ],
    "context": "",
    "thematiques": [
-    "cuisine",
-    "appareil"
+    "maison",
+    "objet"
    ],
    "chapitres": [
     "vocabulaire_p_135"
@@ -7870,7 +7872,7 @@
   },
   {
    "fr": [
-    "sucre"
+    "sucre (en poudre)"
    ],
    "jp_romaji": [
     "satou"
@@ -7883,8 +7885,7 @@
    ],
    "context": "",
    "thematiques": [
-    "nourriture",
-    "condiment"
+    "nourriture"
    ],
    "chapitres": [
     "vocabulaire_p_135"
@@ -7905,8 +7906,7 @@
    ],
    "context": "",
    "thematiques": [
-    "nourriture",
-    "condiment"
+    "nourriture"
    ],
    "chapitres": [
     "vocabulaire_p_135"
@@ -7927,8 +7927,7 @@
    ],
    "context": "",
    "thematiques": [
-    "nourriture",
-    "condiment"
+    "nourriture"
    ],
    "chapitres": [
     "vocabulaire_p_135"
@@ -8105,7 +8104,7 @@
    ],
    "context": "",
    "thematiques": [
-    "pronom",
+    "grammaire",
     "question"
    ],
    "chapitres": [
@@ -8125,7 +8124,7 @@
    ],
    "context": "",
    "thematiques": [
-    "pronom",
+    "grammaire",
     "question"
    ],
    "chapitres": [
@@ -8440,7 +8439,7 @@
   },
   {
    "fr": [
-    "beaucoup"
+    "beaucoup (en quantité)"
    ],
    "jp_romaji": [
     "takusan"
@@ -8492,8 +8491,7 @@
    ],
    "context": "",
    "thematiques": [
-    "expression",
-    "interjection"
+    "expression"
    ],
    "chapitres": [
     "vocabulaire_p_135"
@@ -9077,7 +9075,7 @@
   },
   {
    "fr": [
-    "femme",
+    "femme (sa propre épouse)",
     "épouse"
    ],
    "jp_romaji": [
@@ -9525,7 +9523,7 @@
   },
   {
    "fr": [
-    "mari",
+    "mari (de quelqu'un)",
     "mon époux"
    ],
    "jp_romaji": [
@@ -9839,8 +9837,8 @@
   },
   {
    "fr": [
-    "beau",
-    "cool"
+    "cool",
+    "beau"
    ],
    "jp_romaji": [
     "kakkoii"
@@ -10143,7 +10141,7 @@
   },
   {
    "fr": [
-    "carte"
+    "carte (de visite, bancaire)"
    ],
    "jp_romaji": [
     "kaado"
@@ -10307,8 +10305,7 @@
    ],
    "context": "",
    "thematiques": [
-    "objet",
-    "accessoire"
+    "objet"
    ],
    "chapitres": [
     "vocabulaire_p_151"
@@ -10616,8 +10613,7 @@
    ],
    "context": "",
    "thematiques": [
-    "divertissement",
-    "genre"
+    "divertissement"
    ],
    "chapitres": [
     "vocabulaire_p_167"
@@ -11014,7 +11010,7 @@
   },
   {
    "fr": [
-    "cuisine ~"
+    "cuisine ~ (d'un pays)"
    ],
    "jp_romaji": [
     "~ ryouri"
@@ -11259,7 +11255,6 @@
    ],
    "context": "",
    "thematiques": [
-    "conjonction",
     "liaison"
    ],
    "chapitres": [
@@ -11280,7 +11275,7 @@
    ],
    "context": "",
    "thematiques": [
-    "particule",
+    "grammaire",
     "quantité"
    ],
    "chapitres": [
@@ -11737,8 +11732,8 @@
   },
   {
    "fr": [
-    "comment",
-    "de quelle manière"
+    "de quelle manière",
+    "comment"
    ],
    "jp_romaji": [
     "dou yatte"
@@ -11813,7 +11808,7 @@
    "context": "",
    "thematiques": [
     "objet",
-    "administratif"
+    "social"
    ],
    "chapitres": [
     "vocabulaire_p_167"
@@ -11834,7 +11829,7 @@
    ],
    "context": "",
    "thematiques": [
-    "administratif"
+    "social"
    ],
    "chapitres": [
     "vocabulaire_p_167"
@@ -11982,12 +11977,13 @@
    "jp_kana": [
     "みぎ"
    ],
-   "context": "",
+   "context": "Position",
    "thematiques": [
     "direction"
    ],
    "chapitres": [
-    "vocabulaire_p_183"
+    "vocabulaire_p_183",
+    "kanji_niveau_1"
    ]
   },
   {
@@ -12003,12 +11999,13 @@
    "jp_kana": [
     "ひだり"
    ],
-   "context": "",
+   "context": "Position",
    "thematiques": [
     "direction"
    ],
    "chapitres": [
-    "vocabulaire_p_183"
+    "vocabulaire_p_183",
+    "kanji_niveau_1"
    ]
   },
   {
@@ -12163,29 +12160,6 @@
   },
   {
    "fr": [
-    "boire"
-   ],
-   "jp_romaji": [
-    "nomu"
-   ],
-   "jp_kanji": [
-    "飲みます"
-   ],
-   "jp_kana": [
-    "のみます"
-   ],
-   "context": "groupe 1. Ex: Prendre un médicament",
-   "thematiques": [
-    "verbe",
-    "boisson",
-    "santé"
-   ],
-   "chapitres": [
-    "vocabulaire_p_183"
-   ]
-  },
-  {
-   "fr": [
     "tourner"
    ],
    "jp_romaji": [
@@ -12252,8 +12226,8 @@
   },
   {
    "fr": [
-    "voir",
-    "pouvoir voir"
+    "pouvoir voir",
+    "voir"
    ],
    "jp_romaji": [
     "mieru"
@@ -12313,7 +12287,7 @@
   },
   {
    "fr": [
-    "un peu"
+    "un peu (familier)"
    ],
    "jp_romaji": [
     "chotto"
@@ -12599,7 +12573,7 @@
   },
   {
    "fr": [
-    "se lever"
+    "se lever (debout)"
    ],
    "jp_romaji": [
     "tatsu"
@@ -12831,8 +12805,7 @@
    ],
    "context": "",
    "thematiques": [
-    "études",
-    "écriture"
+    "études"
    ],
    "chapitres": [
     "vocabulaire_p_203"
@@ -12981,7 +12954,7 @@
    ],
    "context": "",
    "thematiques": [
-    "écriture",
+    "études",
     "loisir"
    ],
    "chapitres": [
@@ -13335,7 +13308,7 @@
   },
   {
    "fr": [
-    "euh",
+    "euh (approbation)",
     "bien"
    ],
    "jp_romaji": [
@@ -13631,7 +13604,6 @@
    ],
    "context": "",
    "thematiques": [
-    "conjonction",
     "liaison"
    ],
    "chapitres": [
@@ -13652,8 +13624,7 @@
    ],
    "context": "",
    "thematiques": [
-    "objet",
-    "appareil"
+    "objet"
    ],
    "chapitres": [
     "vocabulaire_p_203"
@@ -13925,27 +13896,6 @@
     "santé",
     "personne",
     "travail"
-   ],
-   "chapitres": [
-    "vocabulaire_p_219"
-   ]
-  },
-  {
-   "fr": [
-    "rhume"
-   ],
-   "jp_romaji": [
-    "kaze"
-   ],
-   "jp_kanji": [
-    "風邪"
-   ],
-   "jp_kana": [
-    "かぜ"
-   ],
-   "context": "",
-   "thematiques": [
-    "santé"
    ],
    "chapitres": [
     "vocabulaire_p_219"
@@ -14404,7 +14354,7 @@
   },
   {
    "fr": [
-    "sortir"
+    "sortir (de chez soi)"
    ],
    "jp_romaji": [
     "dekakemasu"
@@ -14682,34 +14632,6 @@
   },
   {
    "fr": [
-    "souvenir (cadeau)"
-   ],
-   "jp_romaji": [
-    "omiyage",
-    "miyage",
-    "(o)miyage"
-   ],
-   "jp_kanji": [
-    "お土産",
-    "土産",
-    "（お）土産"
-   ],
-   "jp_kana": [
-    "おみやげ",
-    "みやげ",
-    "（お）みやげ"
-   ],
-   "context": "",
-   "thematiques": [
-    "objet",
-    "voyage"
-   ],
-   "chapitres": [
-    "vocabulaire_p_183"
-   ]
-  },
-  {
-   "fr": [
     "carte d'assurance"
    ],
    "jp_romaji": [
@@ -14725,7 +14647,7 @@
    "thematiques": [
     "objet",
     "santé",
-    "administratif"
+    "social"
    ],
    "chapitres": [
     "vocabulaire_p_219"
@@ -15373,7 +15295,7 @@
   },
   {
    "fr": [
-    "2",
+    "2 (jour du mois)",
     "Deuxième jour du mois"
    ],
    "jp_romaji": [
@@ -15395,7 +15317,7 @@
   },
   {
    "fr": [
-    "3",
+    "3 (jour du mois)",
     "Troisième jour du mois"
    ],
    "jp_romaji": [
@@ -15417,7 +15339,7 @@
   },
   {
    "fr": [
-    "4",
+    "4 (jour du mois)",
     "Quatrième jour du mois"
    ],
    "jp_romaji": [
@@ -15439,7 +15361,7 @@
   },
   {
    "fr": [
-    "5",
+    "5 (jour du mois)",
     "Cinquième jour du mois"
    ],
    "jp_romaji": [
@@ -15461,7 +15383,7 @@
   },
   {
    "fr": [
-    "6",
+    "6 (jour du mois)",
     "Sixième jour du mois"
    ],
    "jp_romaji": [
@@ -15483,7 +15405,7 @@
   },
   {
    "fr": [
-    "7",
+    "7 (jour du mois)",
     "Septième jour du mois"
    ],
    "jp_romaji": [
@@ -15505,7 +15427,7 @@
   },
   {
    "fr": [
-    "8",
+    "8 (jour du mois)",
     "Huitième jour du mois"
    ],
    "jp_romaji": [
@@ -15527,7 +15449,7 @@
   },
   {
    "fr": [
-    "9",
+    "9 (jour du mois)",
     "Neuvième jour du mois"
    ],
    "jp_romaji": [
@@ -15549,7 +15471,7 @@
   },
   {
    "fr": [
-    "10",
+    "10 (jour du mois)",
     "Dixième jour du mois"
    ],
    "jp_romaji": [
@@ -16028,7 +15950,7 @@
    ],
    "context": "Zéro",
    "thematiques": [
-    "nombres"
+    "nombre"
    ],
    "chapitres": [
     "nombres"
@@ -16050,7 +15972,7 @@
    ],
    "context": "Un",
    "thematiques": [
-    "nombres"
+    "nombre"
    ],
    "chapitres": [
     "nombres"
@@ -16072,7 +15994,7 @@
    ],
    "context": "Deux",
    "thematiques": [
-    "nombres"
+    "nombre"
    ],
    "chapitres": [
     "nombres"
@@ -16094,7 +16016,7 @@
    ],
    "context": "Trois",
    "thematiques": [
-    "nombres"
+    "nombre"
    ],
    "chapitres": [
     "nombres"
@@ -16118,7 +16040,7 @@
    ],
    "context": "Lecture shi taboue (mort)",
    "thematiques": [
-    "nombres"
+    "nombre"
    ],
    "chapitres": [
     "nombres"
@@ -16140,7 +16062,7 @@
    ],
    "context": "Cinq",
    "thematiques": [
-    "nombres"
+    "nombre"
    ],
    "chapitres": [
     "nombres"
@@ -16162,7 +16084,7 @@
    ],
    "context": "Six",
    "thematiques": [
-    "nombres"
+    "nombre"
    ],
    "chapitres": [
     "nombres"
@@ -16186,7 +16108,7 @@
    ],
    "context": "Sept",
    "thematiques": [
-    "nombres"
+    "nombre"
    ],
    "chapitres": [
     "nombres"
@@ -16208,7 +16130,7 @@
    ],
    "context": "Huit",
    "thematiques": [
-    "nombres"
+    "nombre"
    ],
    "chapitres": [
     "nombres"
@@ -16232,7 +16154,7 @@
    ],
    "context": "Neuf",
    "thematiques": [
-    "nombres"
+    "nombre"
    ],
    "chapitres": [
     "nombres"
@@ -16254,7 +16176,7 @@
    ],
    "context": "Dix",
    "thematiques": [
-    "nombres"
+    "nombre"
    ],
    "chapitres": [
     "nombres"
@@ -16276,7 +16198,7 @@
    ],
    "context": "Base cent",
    "thematiques": [
-    "nombres"
+    "nombre"
    ],
    "chapitres": [
     "nombres"
@@ -16297,7 +16219,7 @@
    ],
    "context": "Exception phonétique b",
    "thematiques": [
-    "nombres"
+    "nombre"
    ],
    "chapitres": [
     "nombres"
@@ -16318,7 +16240,7 @@
    ],
    "context": "Exception phonétique pp",
    "thematiques": [
-    "nombres"
+    "nombre"
    ],
    "chapitres": [
     "nombres"
@@ -16339,7 +16261,7 @@
    ],
    "context": "Exception phonétique pp",
    "thematiques": [
-    "nombres"
+    "nombre"
    ],
    "chapitres": [
     "nombres"
@@ -16361,7 +16283,7 @@
    ],
    "context": "Base mille",
    "thematiques": [
-    "nombres"
+    "nombre"
    ],
    "chapitres": [
     "nombres"
@@ -16382,7 +16304,7 @@
    ],
    "context": "Exception phonétique z",
    "thematiques": [
-    "nombres"
+    "nombre"
    ],
    "chapitres": [
     "nombres"
@@ -16403,7 +16325,7 @@
    ],
    "context": "Exception phonétique ss",
    "thematiques": [
-    "nombres"
+    "nombre"
    ],
    "chapitres": [
     "nombres"
@@ -16425,7 +16347,7 @@
    ],
    "context": "Base dix mille",
    "thematiques": [
-    "nombres"
+    "nombre"
    ],
    "chapitres": [
     "nombres"
@@ -16447,7 +16369,7 @@
    ],
    "context": "Logique : 10 x 10 000 (Juu-man)",
    "thematiques": [
-    "nombres"
+    "nombre"
    ],
    "chapitres": [
     "nombres"
@@ -16469,7 +16391,7 @@
    ],
    "context": "Logique : 100 x 10 000 (Hyaku-man)",
    "thematiques": [
-    "nombres"
+    "nombre"
    ],
    "chapitres": [
     "nombres"
@@ -16814,7 +16736,7 @@
   },
   {
    "fr": [
-    "Matin",
+    "matin (avant midi)",
     "AM"
    ],
    "jp_romaji": [
@@ -17184,7 +17106,7 @@
    ],
    "context": "Chiffre de base",
    "thematiques": [
-    "chiffre"
+    "nombre"
    ],
    "chapitres": [
     "kanji_niveau_1"
@@ -17205,7 +17127,7 @@
    ],
    "context": "Chiffre de base",
    "thematiques": [
-    "chiffre"
+    "nombre"
    ],
    "chapitres": [
     "kanji_niveau_1"
@@ -17226,7 +17148,7 @@
    ],
    "context": "Chiffre de base",
    "thematiques": [
-    "chiffre"
+    "nombre"
    ],
    "chapitres": [
     "kanji_niveau_1"
@@ -17249,7 +17171,7 @@
    ],
    "context": "Chiffre de base",
    "thematiques": [
-    "chiffre"
+    "nombre"
    ],
    "chapitres": [
     "kanji_niveau_1"
@@ -17270,7 +17192,7 @@
    ],
    "context": "Chiffre de base",
    "thematiques": [
-    "chiffre"
+    "nombre"
    ],
    "chapitres": [
     "kanji_niveau_1"
@@ -17291,7 +17213,7 @@
    ],
    "context": "Chiffre de base",
    "thematiques": [
-    "chiffre"
+    "nombre"
    ],
    "chapitres": [
     "kanji_niveau_1"
@@ -17314,7 +17236,7 @@
    ],
    "context": "Chiffre de base",
    "thematiques": [
-    "chiffre"
+    "nombre"
    ],
    "chapitres": [
     "kanji_niveau_1"
@@ -17335,7 +17257,7 @@
    ],
    "context": "Chiffre de base",
    "thematiques": [
-    "chiffre"
+    "nombre"
    ],
    "chapitres": [
     "kanji_niveau_1"
@@ -17358,7 +17280,7 @@
    ],
    "context": "Chiffre de base",
    "thematiques": [
-    "chiffre"
+    "nombre"
    ],
    "chapitres": [
     "kanji_niveau_1"
@@ -17379,7 +17301,7 @@
    ],
    "context": "Chiffre de base",
    "thematiques": [
-    "chiffre"
+    "nombre"
    ],
    "chapitres": [
     "kanji_niveau_1"
@@ -17400,7 +17322,7 @@
    ],
    "context": "Chiffre de base",
    "thematiques": [
-    "chiffre"
+    "nombre"
    ],
    "chapitres": [
     "kanji_niveau_1"
@@ -17421,7 +17343,7 @@
    ],
    "context": "Chiffre de base",
    "thematiques": [
-    "chiffre"
+    "nombre"
    ],
    "chapitres": [
     "kanji_niveau_1"
@@ -17442,7 +17364,7 @@
    ],
    "context": "Chiffre de base",
    "thematiques": [
-    "chiffre"
+    "nombre"
    ],
    "chapitres": [
     "kanji_niveau_1"
@@ -17498,7 +17420,7 @@
   },
   {
    "fr": [
-    "mois",
+    "mois (kanji)",
     "lune"
    ],
    "jp_romaji": [
@@ -17538,8 +17460,7 @@
    ],
    "context": "Élément naturel",
    "thematiques": [
-    "nature",
-    "élément"
+    "nature"
    ],
    "chapitres": [
     "kanji_niveau_1"
@@ -17571,8 +17492,8 @@
   },
   {
    "fr": [
-    "bois",
-    "arbre"
+    "arbre",
+    "bois"
    ],
    "jp_romaji": [
     "ki",
@@ -17611,8 +17532,7 @@
    ],
    "context": "Métal précieux ou monnaie",
    "thematiques": [
-    "argent",
-    "métal"
+    "argent"
    ],
    "chapitres": [
     "kanji_niveau_1"
@@ -17635,8 +17555,7 @@
    ],
    "context": "Élément naturel",
    "thematiques": [
-    "nature",
-    "élément"
+    "nature"
    ],
    "chapitres": [
     "kanji_niveau_1"
@@ -17667,48 +17586,7 @@
   },
   {
    "fr": [
-    "gauche"
-   ],
-   "jp_romaji": [
-    "hidari"
-   ],
-   "jp_kanji": [
-    "左"
-   ],
-   "jp_kana": [
-    "ひだり"
-   ],
-   "context": "Position",
-   "thematiques": [
-    "direction"
-   ],
-   "chapitres": [
-    "kanji_niveau_1"
-   ]
-  },
-  {
-   "fr": [
-    "droite"
-   ],
-   "jp_romaji": [
-    "migi"
-   ],
-   "jp_kanji": [
-    "右"
-   ],
-   "jp_kana": [
-    "みぎ"
-   ],
-   "context": "Position",
-   "thematiques": [
-    "direction"
-   ],
-   "chapitres": [
-    "kanji_niveau_1"
-   ]
-  },
-  {
-   "fr": [
+    "dessus",
     "haut"
    ],
    "jp_romaji": [
@@ -17732,6 +17610,7 @@
   },
   {
    "fr": [
+    "dessous",
     "bas"
    ],
    "jp_romaji": [
@@ -17794,7 +17673,7 @@
    ],
    "context": "Adjectif de taille",
    "thematiques": [
-    "taille"
+    "adjectif"
    ],
    "chapitres": [
     "kanji_niveau_1"
@@ -17817,7 +17696,7 @@
    ],
    "context": "Adjectif de taille",
    "thematiques": [
-    "taille"
+    "adjectif"
    ],
    "chapitres": [
     "kanji_niveau_1"
@@ -17964,7 +17843,7 @@
   },
   {
    "fr": [
-    "enfant"
+    "enfant (kanji)"
    ],
    "jp_romaji": [
     "ko",
@@ -17987,7 +17866,7 @@
   },
   {
    "fr": [
-    "femme"
+    "femme (kanji)"
    ],
    "jp_romaji": [
     "onna",
@@ -18056,8 +17935,8 @@
   },
   {
    "fr": [
-    "vie",
-    "naissance"
+    "naissance",
+    "vie"
    ],
    "jp_romaji": [
     "ikiru",
@@ -18103,7 +17982,7 @@
   },
   {
    "fr": [
-    "école"
+    "école (kanji)"
    ],
    "jp_romaji": [
     "kou"
@@ -18283,7 +18162,7 @@
   },
   {
    "fr": [
-    "sortir"
+    "sortir (kanji)"
    ],
    "jp_romaji": [
     "deru",
@@ -18306,7 +18185,7 @@
   },
   {
    "fr": [
-    "entrer"
+    "entrer (kanji)"
    ],
    "jp_romaji": [
     "hairu",
@@ -18329,7 +18208,7 @@
   },
   {
    "fr": [
-    "se reposer"
+    "se reposer (kanji)"
    ],
    "jp_romaji": [
     "yasumu",
@@ -18352,7 +18231,7 @@
   },
   {
    "fr": [
-    "voir"
+    "voir (kanji)"
    ],
    "jp_romaji": [
     "miru",
@@ -18375,7 +18254,7 @@
   },
   {
    "fr": [
-    "tôt",
+    "tôt (kanji)",
     "rapide"
    ],
    "jp_romaji": [
@@ -18399,8 +18278,8 @@
   },
   {
    "fr": [
-    "ciel",
-    "paradis"
+    "paradis",
+    "ciel"
    ],
    "jp_romaji": [
     "ama",
@@ -18492,7 +18371,7 @@
   },
   {
    "fr": [
-    "blanc"
+    "blanc (kanji)"
    ],
    "jp_romaji": [
     "shiro",
@@ -19182,7 +19061,7 @@
    "context": "Saison",
    "thematiques": [
     "temps",
-    "saisons"
+    "saison"
    ],
    "chapitres": [
     "kanji_niveau_2"
@@ -19241,7 +19120,7 @@
   },
   {
    "fr": [
-    "dessin",
+    "dessin (kanji)",
     "trait"
    ],
    "jp_romaji": [
@@ -19265,7 +19144,7 @@
   },
   {
    "fr": [
-    "fois",
+    "fois (kanji)",
     "tourner"
    ],
    "jp_romaji": [
@@ -19330,8 +19209,7 @@
    ],
    "context": "Nature / Géographie",
    "thematiques": [
-    "nature",
-    "eau"
+    "nature"
    ],
    "chapitres": [
     "kanji_niveau_2"
@@ -19427,7 +19305,7 @@
    "context": "Émotion / Art",
    "thematiques": [
     "musique",
-    "émotion"
+    "sentiment"
    ],
    "chapitres": [
     "kanji_niveau_2"
@@ -19435,8 +19313,8 @@
   },
   {
    "fr": [
-    "vie",
-    "activité"
+    "activité",
+    "vie"
    ],
    "jp_romaji": [
     "ikiru",
@@ -19451,7 +19329,7 @@
    ],
    "context": "État / Action",
    "thematiques": [
-    "vie"
+    "humain"
    ],
    "chapitres": [
     "kanji_niveau_2"
@@ -19599,7 +19477,7 @@
   },
   {
    "fr": [
-    "rentrer"
+    "rentrer (kanji)"
    ],
    "jp_romaji": [
     "kaeru",
@@ -19708,8 +19586,7 @@
    ],
    "context": "Ville / Politique",
    "thematiques": [
-    "lieu",
-    "ville"
+    "lieu"
    ],
    "chapitres": [
     "kanji_niveau_2"
@@ -19732,7 +19609,7 @@
    ],
    "context": "Adjectif de force",
    "thematiques": [
-    "caractéristique"
+    "adjectif"
    ],
    "chapitres": [
     "kanji_niveau_2"
@@ -19740,7 +19617,7 @@
   },
   {
    "fr": [
-    "enseigner"
+    "enseigner (kanji)"
    ],
    "jp_romaji": [
     "oshieru",
@@ -19881,7 +19758,7 @@
   },
   {
    "fr": [
-    "dire"
+    "dire (kanji)"
    ],
    "jp_romaji": [
     "iu",
@@ -19976,7 +19853,7 @@
   },
   {
    "fr": [
-    "midi"
+    "midi (heure)"
    ],
    "jp_romaji": [
     "go"
@@ -20022,7 +19899,7 @@
   },
   {
    "fr": [
-    "langue",
+    "langue (kanji)",
     "parler"
    ],
    "jp_romaji": [
@@ -20132,7 +20009,7 @@
    "context": "Relation / Social",
    "thematiques": [
     "social",
-    "mouvement"
+    "action"
    ],
    "chapitres": [
     "kanji_niveau_2"
@@ -20186,7 +20063,7 @@
   },
   {
    "fr": [
-    "aller"
+    "aller (kanji)"
    ],
    "jp_romaji": [
     "iku",
@@ -20323,7 +20200,7 @@
    "context": "Politique / Lieu",
    "thematiques": [
     "lieu",
-    "politique"
+    "social"
    ],
    "chapitres": [
     "kanji_niveau_2"
@@ -20331,7 +20208,7 @@
   },
   {
    "fr": [
-    "noir"
+    "noir (kanji)"
    ],
    "jp_romaji": [
     "kuro",
@@ -20492,8 +20369,8 @@
   },
   {
    "fr": [
-    "ville",
-    "marché"
+    "marché",
+    "ville"
    ],
    "jp_romaji": [
     "ichi",
@@ -20508,8 +20385,7 @@
    ],
    "context": "Lieu urbain",
    "thematiques": [
-    "lieu",
-    "ville"
+    "lieu"
    ],
    "chapitres": [
     "kanji_niveau_2"
@@ -20656,7 +20532,7 @@
   },
   {
    "fr": [
-    "temps",
+    "temps (kanji)",
     "heure"
    ],
    "jp_romaji": [
@@ -20745,7 +20621,7 @@
    ],
    "context": "Adjectif de force",
    "thematiques": [
-    "caractéristique"
+    "adjectif"
    ],
    "chapitres": [
     "kanji_niveau_2"
@@ -20794,7 +20670,7 @@
    "context": "Saison",
    "thematiques": [
     "temps",
-    "saisons"
+    "saison"
    ],
    "chapitres": [
     "kanji_niveau_2"
@@ -20839,7 +20715,7 @@
    "context": "Saison",
    "thematiques": [
     "temps",
-    "saisons"
+    "saison"
    ],
    "chapitres": [
     "kanji_niveau_2"
@@ -20847,7 +20723,7 @@
   },
   {
    "fr": [
-    "écrire"
+    "écrire (kanji)"
    ],
    "jp_romaji": [
     "kaku",
@@ -20917,7 +20793,7 @@
   },
   {
    "fr": [
-    "manger"
+    "manger (kanji)"
    ],
    "jp_romaji": [
     "taberu",
@@ -20980,7 +20856,7 @@
    "context": "Organe / Émotion",
    "thematiques": [
     "corps",
-    "émotion"
+    "sentiment"
    ],
    "chapitres": [
     "kanji_niveau_2"
@@ -21157,7 +21033,7 @@
   },
   {
    "fr": [
-    "couper"
+    "couper (kanji)"
    ],
    "jp_romaji": [
     "kiru",
@@ -21297,7 +21173,7 @@
   },
   {
    "fr": [
-    "courir"
+    "courir (kanji)"
    ],
    "jp_romaji": [
     "hashiru",
@@ -21413,8 +21289,8 @@
   },
   {
    "fr": [
-    "terre",
-    "sol"
+    "sol",
+    "terre"
    ],
    "jp_romaji": [
     "chi"
@@ -21451,8 +21327,7 @@
    ],
    "context": "Eau / Nature",
    "thematiques": [
-    "nature",
-    "eau"
+    "nature"
    ],
    "chapitres": [
     "kanji_niveau_2"
@@ -21731,7 +21606,7 @@
    "context": "Énergie / Technologie",
    "thematiques": [
     "nature",
-    "technologie"
+    "science"
    ],
    "chapitres": [
     "kanji_niveau_2"
@@ -21778,7 +21653,7 @@
    "context": "Saison",
    "thematiques": [
     "temps",
-    "saisons"
+    "saison"
    ],
    "chapitres": [
     "kanji_niveau_2"
@@ -21930,7 +21805,7 @@
   },
   {
    "fr": [
-    "lire"
+    "lire (kanji)"
    ],
    "jp_romaji": [
     "yomu",
@@ -22001,27 +21876,6 @@
   },
   {
    "fr": [
-    "viande"
-   ],
-   "jp_romaji": [
-    "niku"
-   ],
-   "jp_kanji": [
-    "肉"
-   ],
-   "jp_kana": [
-    "にく"
-   ],
-   "context": "Alimentation",
-   "thematiques": [
-    "nourriture"
-   ],
-   "chapitres": [
-    "kanji_niveau_2"
-   ]
-  },
-  {
-   "fr": [
     "cheval"
    ],
    "jp_romaji": [
@@ -22069,7 +21923,7 @@
   },
   {
    "fr": [
-    "acheter"
+    "acheter (kanji)"
    ],
    "jp_romaji": [
     "kau",
@@ -22141,7 +21995,7 @@
   },
   {
    "fr": [
-    "numéro",
+    "numéro (kanji)",
     "tour"
    ],
    "jp_romaji": [
@@ -22210,7 +22064,7 @@
   },
   {
    "fr": [
-    "minute",
+    "minute (kanji)",
     "diviser"
    ],
    "jp_romaji": [
@@ -22235,7 +22089,7 @@
   },
   {
    "fr": [
-    "entendre"
+    "entendre (kanji)"
    ],
    "jp_romaji": [
     "kiku",
@@ -22540,7 +22394,7 @@
   },
   {
    "fr": [
-    "ami"
+    "ami (kanji)"
    ],
    "jp_romaji": [
     "tomo",
@@ -22586,7 +22440,7 @@
   },
   {
    "fr": [
-    "jour de la semaine"
+    "jour de la semaine (kanji)"
    ],
    "jp_romaji": [
     "you"
@@ -22607,7 +22461,7 @@
   },
   {
    "fr": [
-    "venir"
+    "venir (kanji)"
    ],
    "jp_romaji": [
     "kuru",
@@ -22631,6 +22485,7 @@
   },
   {
    "fr": [
+    "hameau",
     "village"
    ],
    "jp_romaji": [
@@ -22678,7 +22533,7 @@
   },
   {
    "fr": [
-    "parler"
+    "parler (kanji)"
    ],
    "jp_romaji": [
     "hanasu",
@@ -22772,5 +22627,6 @@
     "kanji_niveau_2"
    ]
   }
- ]
+ ],
+ "corrige": "BL-060 (03/12/2026) : doublons fusionnés et sens précisés, comme Base::NETTOYAGE_COURS ; BL-061 (03/12/2026) : thèmes fusionnés, comme Base::FUSION_THEMES"
 }

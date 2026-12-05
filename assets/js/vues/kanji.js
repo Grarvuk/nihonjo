@@ -40,6 +40,7 @@ export function afficher(racine) {
         ${segments('groupe', GROUPES_KANJI.map((g) => [g.id, g.nom]), groupe, 'Quels kanjis')}
         <ul class="legende legende-kana" aria-label="Votre progression, d'après le jeu">
           <li><i class="pastille pastille-acquis"></i>Acquis</li>
+          <li><i class="pastille pastille-a-rafraichir"></i>À rafraîchir</li>
           <li><i class="pastille pastille-en-cours"></i>En cours</li>
           <li><i class="pastille pastille-a-revoir"></i>À revoir</li>
           <li><i class="pastille pastille-non-acquis"></i>Jamais joué</li>
@@ -64,7 +65,7 @@ export function afficher(racine) {
     racine.querySelector('[data-note]').textContent = g.note;
     const c = compterKanjis(liste);
     racine.querySelector('[data-bilan]').textContent = liste.length
-      ? `${c.acquis} acquis sur ${liste.length}${c['a revoir'] ? `, ${c['a revoir']} à revoir` : ''}.`
+      ? `${c.appris} acquis sur ${liste.length}${c['a rafraichir'] ? `, dont ${c['a rafraichir']} à rafraîchir` : ''}${c['a revoir'] ? `, ${c['a revoir']} à revoir` : ''}.`
       : '';
     racine.querySelector('[data-jouer-groupe]').disabled = !liste.length;
     grille.innerHTML = liste.length ? liste.map((k) => {

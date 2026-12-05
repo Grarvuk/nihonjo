@@ -145,6 +145,18 @@ export function noteManuel(cles) {
   return `Les chapitres 1 à ${pagesDuManuel.length} suivent le manuel d’apprentissage du japonais, dans l’ordre de ses pages (de la page ${premiere} à la page ${derniere}).`;
 }
 
+// Les chapitres « JLPT N5 » et « JLPT N4 » du cours (BL-045) : clés
+// « JLPT_N5 », « JLPT_N4 » (libelleChapitre les affiche « JLPT N5 »). Leurs
+// mots viennent des listes de Jonathan Waller (CC BY), qui demandent d'être
+// citées : noteJlpt() le fait là où l'on choisit les chapitres.
+export const CHAPITRE_JLPT_N5 = 'JLPT_N5';
+
+/** La source des chapitres JLPT, si la liste en contient, sinon ''. */
+export function noteJlpt(cles) {
+  if (!cles.some((c) => /^JLPT_N\d$/.test(String(c)))) return '';
+  return 'Listes JLPT : Jonathan Waller (tanos.co.uk, licence CC BY), par open-anki-jlpt-decks (licence MIT) ; traduction française de Nihonjo.';
+}
+
 /** « Manuel, page 81 » pour un chapitre du manuel (titre d'une puce), sinon ''. */
 export function pageManuelEnClair(cle) {
   const p = pageDuManuel(cle);
@@ -204,6 +216,11 @@ export function classeStatut(statut) {
 
 export function pluriel(n, singulier, pluriel = `${singulier}s`) {
   return `${n.toLocaleString('fr-FR')} ${n > 1 ? pluriel : singulier}`;
+}
+
+/** Une note d'interro en clair : « 14,5/20 » (BL-071 ; calculée au serveur, Depot::noteSur20). */
+export function noteEnClair(note) {
+  return `${Number(note).toLocaleString('fr-FR', { maximumFractionDigits: 1 })}/20`;
 }
 
 export function telechargerJson(nomFichier, objet) {

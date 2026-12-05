@@ -13,6 +13,8 @@ require __DIR__ . '/../api/lib/Depot.php';
 require __DIR__ . '/../api/lib/Amorcage.php';
 require __DIR__ . '/../api/lib/Authentification.php';
 require __DIR__ . '/../api/lib/Api.php';
+require __DIR__ . '/../api/lib/SauvegardeAuto.php';
+require __DIR__ . '/../api/lib/DefiDiscord.php';
 
 $AMORCE = __DIR__ . '/../api/amorce/vocabulaire_initial.json';
 $nbEssais = 0;
@@ -105,7 +107,7 @@ essai('base neuve : dernier schéma, tout le vocabulaire en cours (la migration 
     $pdo = baseNeuve();
     $amorce = json_decode(file_get_contents($GLOBALS['AMORCE']), true);
     egal(Base::versionCible(), Base::versionSchema($pdo), 'version du schéma');
-    egal(7, Base::versionCible(), 'version cible');
+    egal(17, Base::versionCible(), 'version cible');
     egal(count($amorce['mots']), (int) $pdo->query('SELECT COUNT(*) FROM mot WHERE proprietaire_id IS NULL')->fetchColumn(), 'mots du cours');
     egal(0, (int) $pdo->query("SELECT COUNT(*) FROM chapitre WHERE nom IN ('personnel', 'mes_mots')")->fetchColumn(), 'ni « personnel » ni « Mes mots » dans le cours');
     egal([null, 'admin'], $pdo->query('SELECT uid, role FROM utilisateur WHERE id = 1')->fetch(PDO::FETCH_NUM), 'compte initial');
@@ -211,6 +213,36 @@ essai('migrations v4 → v6 : les acquis le restent, acquis à leur dernière r�
         array_map(function ($x) { return array_map('strval', $x); }, $l));
     $pdo->exec("UPDATE progression SET statut = 'en cours' WHERE mot_id = 2");
 });
+essai('migration v11 → v12 (BL-058) : un kanji acquis revient 7 jours après sa dernière révision', function () {
+    $chemin = cheminJetable();
+    $pdo = new PDO('sqlite:' . $chemin, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    $migrations = (new ReflectionClassConstant('Base', 'MIGRATIONS'))->getValue();
+    foreach (range(1, 11) as $n) {
+        $pdo->exec($migrations[$n]);
+    }
+    $pdo->exec('PRAGMA user_version = 11');
+    $pdo->exec("INSERT OR IGNORE INTO utilisateur (id, email) VALUES (1, 'a@x.fr')");
+    $pdo->exec("INSERT INTO kanji_progression (utilisateur_id, kanji, statut, serie_sens, serie_lecture, nb_reussites, nb_echecs, acquis_le, derniere_revision)
+                VALUES (1, '水', 'acquis', 2, 2, 4, 0, '2026-10-26', '2026-11-02 09:00:00'), (1, '木', 'en cours', 1, 0, 1, 0, NULL, '2026-11-02 09:00:00')");
+    $pdo = null;
+    $pdo = Base::ouvrir($chemin);
+    $l = $pdo->query('SELECT kanji, rafraichissements, prochaine_revision FROM kanji_progression ORDER BY kanji')->fetchAll(PDO::FETCH_NUM);
+    egal([['木', '0', ''], ['水', '0', '2026-11-09']], array_map(function ($x) { return array_map('strval', $x); }, $l));
+});
+essai('migration v12 → v13 (BL-049) : les mots existants gardent tout, sans phrase d’exemple', function () {
+    $chemin = cheminJetable();
+    $pdo = new PDO('sqlite:' . $chemin, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    $migrations = (new ReflectionClassConstant('Base', 'MIGRATIONS'))->getValue();
+    foreach (range(1, 12) as $n) {
+        $pdo->exec($migrations[$n]);
+    }
+    $pdo->exec('PRAGMA user_version = 12');
+    $pdo->exec("INSERT INTO mot (id, fr, jp_romaji, jp_kanji, jp_kana, contexte, origine) VALUES (1, '[\"a\"]', '[]', '[]', '[\"あ\"]', 'note', 'cours')");
+    $pdo = null;
+    $pdo = Base::ouvrir($chemin);
+    egal(Base::versionCible(), Base::versionSchema($pdo)); // jusqu'à la dernière (17 : BL-071)
+    egal(['note', '', ''], array_values($pdo->query('SELECT contexte, exemple, exemple_fr FROM mot WHERE id = 1')->fetch(PDO::FETCH_ASSOC)));
+});
 essai('migration v5 → v6 : un « en cours » de deux jours sans production garde une réussite d’avance', function () {
     $chemin = cheminJetable();
     $pdo = new PDO('sqlite:' . $chemin, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
@@ -303,6 +335,26 @@ essai('administration : liste et rôles réservés ; le dernier administrateur n
     egal('membre', $a->changerRoleCompte(1, 'membre')['role'], 'un autre administrateur existe');
     egal(['id' => 1], array_intersect_key(compte($pdo, 'b@x.fr')->supprimerUnCompte(1), ['id' => 0]));
 });
+essai('chiffres des comptes (BL-041) : administrateur seul ; actifs à 7 et 30 jours (mots, kana, kanjis), nouveaux de la semaine', function () {
+    $pdo = baseNeuve();
+    $a = compte($pdo, 'a@x.fr');
+    $b = compte($pdo, 'b@x.fr');
+    compte($pdo, 'c@x.fr');
+    leve(function () use ($b) { $b->statistiquesComptes(); }, 'Réservé', 403);
+    egal(['comptes' => 3, 'actifs_7' => 0, 'actifs_30' => 0, 'nouveaux_7' => 3], $a->statistiquesComptes(), 'personne n’a répondu');
+    $b->enregistrerKana('か', true);
+    $a->enregistrerKanji('水', 'sens', true);
+    $pdo->exec("UPDATE kanji_progression SET derniere_revision = datetime('now', '-10 days') WHERE utilisateur_id = 1");
+    $pdo->exec("UPDATE utilisateur SET cree_le = datetime('now', '-40 days') WHERE id = 1");
+    egal(['comptes' => 3, 'actifs_7' => 1, 'actifs_30' => 2, 'nouveaux_7' => 2], $a->statistiquesComptes());
+    $pdo->exec("UPDATE kana_progression SET derniere_revision = datetime('now', '-40 days')");
+    $s = $a->statistiquesComptes();
+    egal([0, 1], [$s['actifs_7'], $s['actifs_30']], 'hors période');
+    $pdo->exec("UPDATE kana_progression SET derniere_revision = datetime('now')");
+    $mot = (int) $pdo->query('SELECT id FROM mot WHERE proprietaire_id IS NULL LIMIT 1')->fetchColumn();
+    compte($pdo, 'c@x.fr')->enregistrerResultat($mot, false, 'reconnaissance', false);
+    egal(2, $a->statistiquesComptes()['actifs_7'], 'une réponse sur un mot compte aussi');
+});
 
 echo "Mots\n";
 essai('création : « && » découpe, vides retirés, chapitre « Mes mots » du compte, thème par défaut', function () {
@@ -316,6 +368,32 @@ essai('création : « && » découpe, vides retirés, chapitre « Mes mots » du
     egal(['mes_mots@2'], $m['chapitres']);
     egal(['indéterminé'], $m['thematiques']);
     egal([true, 'perso'], [$m['modifiable'], $m['origine']]);
+    egal(['', ''], [$m['exemple'], $m['exemple_fr']], 'pas d’exemple par défaut');
+});
+essai('phrase d’exemple (BL-049) : facultative, enregistrée, modifiée, une ligne bornée ; un tableau donne vide', function () {
+    $pdo = baseNeuve();
+    $a = compte($pdo, 'a@x.fr');
+    $m = $a->enregistrerMot(['fr' => 'chat', 'jp_kana' => 'ねこ', 'exemple' => "  ねこが  すきです。
+", 'exemple_fr' => 'J’aime les chats.']);
+    egal(['ねこが すきです。', 'J’aime les chats.'], [$m['exemple'], $m['exemple_fr']]);
+    $m = $a->enregistrerMot(['id' => $m['id'], 'fr' => 'chat', 'jp_kana' => 'ねこ', 'exemple' => ['x'], 'exemple_fr' => str_repeat('a', 600)]);
+    egal(['', 500], [$m['exemple'], mb_strlen($m['exemple_fr'])]);
+    $a->importerMots([['fr' => 'tapir', 'kana' => 'バク', 'exemple' => 'バクが いる。', 'traduction_exemple' => 'Il y a un tapir.']], 'ajouter', [], 'perso');
+    $tapir = motParFr($a, 'tapir');
+    egal(['バクが いる。', 'Il y a un tapir.'], [$tapir['exemple'], $tapir['exemple_fr']], 'import : « exemple » et « traduction_exemple »');
+    // Réimport : un mot fusionné sans phrase prend celle du fichier ; un mot qui en a une la garde.
+    $a->enregistrerMot(['fr' => 'okapi', 'jp_kana' => 'オカピ']);
+    $a->importerMots([
+        ['fr' => 'okapi', 'kana' => 'オカピ', 'exemple' => 'オカピが いる。', 'exemple_fr' => 'Il y a un okapi.'],
+        ['fr' => 'tapir', 'kana' => 'バク', 'exemple' => 'ほかの ぶん。', 'exemple_fr' => 'Autre phrase.'],
+    ], 'ajouter', [], 'perso');
+    egal(['オカピが いる。', 'Il y a un okapi.'], [motParFr($a, 'okapi')['exemple'], motParFr($a, 'okapi')['exemple_fr']], 'fusion : phrase vide complétée');
+    egal('バクが いる。', motParFr($a, 'tapir')['exemple'], 'fusion : phrase existante gardée');
+    // Un autre compte qui importe le même mot ne touche pas celui de A.
+    $b = compte($pdo, 'b@x.fr');
+    $b->importerMots([['fr' => 'okapi', 'kana' => 'オカピ', 'exemple' => 'ちがう。']], 'ajouter', [], 'perso');
+    egal('オカピが いる。', motParFr($a, 'okapi')['exemple'], 'isolement : le mot de A ne change pas');
+    egal('ちがう。', motParFr($b, 'okapi')['exemple']);
 });
 essai('isolement : les mots et chapitres d’un compte sont invisibles aux autres', function () {
     $pdo = baseNeuve();
@@ -329,6 +407,23 @@ essai('isolement : les mots et chapitres d’un compte sont invisibles aux autre
     // deux comptes peuvent avoir chacun leur « animaux »
     $a->enregistrerMot(['fr' => 'axolotl', 'jp_kana' => 'ウーパールーパー', 'chapitres' => ['animaux']]);
     egal(['animaux@1', 'animaux@2'], [chapitre($a, 'animaux')['id'], chapitre($b, 'animaux')['id']]);
+});
+essai('essai sans compte (BL-046) : seulement des mots du cours, du premier chapitre, sans id ; rien n’est écrit', function () {
+    $pdo = baseNeuve();
+    $b = compte($pdo, 'b@x.fr');
+    $m = $b->enregistrerMot(['fr' => 'secret-de-b', 'jp_kana' => 'ひみつ']);
+    // Même rangé de force dans le premier chapitre du cours, le mot d'un compte ne sort pas.
+    $pdo->prepare('INSERT INTO mot_chapitre (mot_id, chapitre_id) VALUES (?, ?)')->execute([$m['id'], 'vocabulaire_p_45']);
+    $avant = (int) $pdo->query('SELECT COUNT(*) FROM progression')->fetchColumn();
+    $essai = Depot::motsEssai($pdo);
+    egal('vocabulaire_p_45', $essai['chapitre'], 'chapitre');
+    egal(true, count($essai['mots']) >= 10 && count($essai['mots']) <= 40, 'nombre de mots');
+    foreach ($essai['mots'] as $mot) {
+        egal(['fr', 'jp_kana', 'jp_kanji', 'jp_romaji'], array_keys($mot), 'champs');
+        egal(false, in_array('secret-de-b', $mot['fr'], true), 'mot d’un compte');
+    }
+    egal($avant, (int) $pdo->query('SELECT COUNT(*) FROM progression')->fetchColumn(), 'progression');
+    egal(['chapitre' => null, 'mots' => []], Depot::motsEssai(Base::ouvrir(cheminJetable())), 'base vide');
 });
 essai('un membre ne modifie pas le cours ; l’administrateur oui', function () {
     $pdo = baseNeuve();
@@ -435,6 +530,172 @@ essai('« à rafraîchir » : un acquis dont la date est passée ; réussi, il s
     egal(['a revoir', null, 0, null], [$p['statut'], $p['acquis_le'], $p['rafraichissements'], $p['prochaine_revision']], 'raté : à revoir, tout recommence');
     leve(function () use ($d, $id) { $d->definirStatut($id, 'a rafraichir'); }, 'État inconnu');
 });
+essai('mots difficiles (BL-047) : trois échecs = difficile, revient plus vite (2, 4… jours) ; un rafraîchissement réussi retire un échec ; par compte', function () {
+    $pdo = baseNeuve();
+    $d = compte($pdo, 'a@x.fr');
+    $b = compte($pdo, 'b@x.fr');
+    $id = motParFr($d, 'ici')['id'];
+    $d->fixerJour('2026-10-01');
+    $d->enregistrerResultat($id, false, 'rappel');
+    $p = $d->enregistrerResultat($id, false, 'rappel');
+    egal([2, false], [$p['difficulte'], $p['difficile']], 'deux échecs : pas encore difficile');
+    $p = $d->enregistrerResultat($id, false, 'reconnaissance');
+    egal([3, true], [$p['difficulte'], $p['difficile']], 'trois échecs (tout exercice) : difficile');
+    egal([0, false], [motParFr($b, 'ici')['progression']['difficulte'], motParFr($b, 'ici')['progression']['difficile']], 'l’autre compte n’est pas touché');
+    $d->enregistrerResultat($id, true, 'rappel');
+    $p = $d->enregistrerResultat($id, true, 'production');
+    egal(['acquis', '2026-10-03', 3], [$p['statut'], $p['prochaine_revision'], $p['difficulte']], 'acquis : revient dans 2 jours (au lieu de 7), toujours difficile');
+    $d->fixerJour('2026-10-03');
+    $p = $d->enregistrerResultat($id, true, 'rappel');
+    egal(['acquis', 2, false, '2026-10-18'], [$p['statut'], $p['difficulte'], $p['difficile'], $p['prochaine_revision']],
+        'rafraîchi : un échec de moins, plus difficile, délai normal (15 jours)');
+    $d->fixerJour('2026-10-05');
+    $p = $d->enregistrerResultat($id, true, 'rappel');
+    egal(2, $p['difficulte'], 'réussi avant l’heure : pas de rafraîchissement, rien ne change');
+    $p = $d->enregistrerResultat($id, false, 'production');
+    egal(['a revoir', 3, true], [$p['statut'], $p['difficulte'], $p['difficile']], 'raté de nouveau : difficile de nouveau');
+    $p = $d->definirStatut($id, 'acquis');
+    egal(['2026-10-07', 3], [$p['prochaine_revision'], $p['difficulte']], 'remis « acquis » à la main : délai court, difficulté gardée');
+});
+essai('migration v9 → v10 : la difficulté part des échecs déjà comptés, bornée au seuil', function () {
+    global $AMORCE;
+    $chemin = cheminJetable();
+    $pdo = Base::ouvrir($chemin);
+    Amorcage::siBaseVide($pdo, $AMORCE);
+    $d = compte($pdo, 'a@x.fr');
+    [$m1, $m2] = $d->toutesLesDonnees()['mots'];
+    for ($i = 0; $i < 5; $i++) {
+        $d->enregistrerResultat($m1['id'], false);
+    }
+    $d->enregistrerResultat($m2['id'], false);
+    $pdo->exec('ALTER TABLE progression DROP COLUMN difficulte');
+    // la base d'avant v10 n'avait pas non plus les groupes (v11)
+    $pdo->exec('DROP TABLE groupe_copie; DROP TABLE groupe_membre; DROP TABLE groupe_chapitre; DROP TABLE groupe');
+    // ni la date de retour des kanjis (v12, BL-058)
+    $pdo->exec('ALTER TABLE kanji_progression DROP COLUMN prochaine_revision; ALTER TABLE kanji_progression DROP COLUMN rafraichissements');
+    // ni la phrase d'exemple (v13, BL-049)
+    $pdo->exec('ALTER TABLE mot DROP COLUMN exemple; ALTER TABLE mot DROP COLUMN exemple_fr');
+    // ni le compte des mots nouveaux (v16, BL-070)
+    $pdo->exec('ALTER TABLE activite_jour DROP COLUMN nb_nouveaux');
+    // ni les notes d'interro (v17, BL-071)
+    $pdo->exec('DROP TABLE interro');
+    $pdo->exec('PRAGMA user_version = 9');
+    $pdo = null;
+    $d = compte(Base::ouvrir($chemin), 'a@x.fr');
+    egal([3, true], [$d->lireMot($m1['id'])['progression']['difficulte'], $d->lireMot($m1['id'])['progression']['difficile']], 'cinq échecs : 3, difficile');
+    egal([1, false], [$d->lireMot($m2['id'])['progression']['difficulte'], $d->lireMot($m2['id'])['progression']['difficile']], 'un échec : 1');
+});
+essai('série de jours (BL-011) : objectif atteint = jour tenu ; aujourd’hui ne casse rien ; un jour de repos par semaine ; par compte', function () {
+    $pdo = baseNeuve();
+    $a = compte($pdo, 'a@x.fr');
+    $b = compte($pdo, 'b@x.fr');
+    $id = motParFr($a, 'ici')['id'];
+    $repondre = function (Depot $d, string $jour, int $n) use ($id) {
+        $d->fixerJour($jour);
+        for ($i = 0; $i < $n; $i++) {
+            $d->enregistrerResultat($id, $i % 2 === 0, 'rappel'); // justes ou fausses : toutes comptent
+        }
+    };
+    $a->fixerJour('2026-11-23'); // un lundi
+    egal(['jours' => 0, 'aujourdhui' => 0, 'objectif' => 10, 'repos_pris' => false, 'nouveaux' => 0, 'nouveaux_max' => 10], $a->serieDesJours(), 'compte neuf');
+    $repondre($a, '2026-11-23', 7);
+    egal([0, 7], [$a->serieDesJours()['jours'], $a->serieDesJours()['aujourdhui']], '7 / 10 : pas encore tenu');
+    $repondre($a, '2026-11-23', 3);
+    egal(1, $a->serieDesJours()['jours'], '10 / 10 : un jour');
+    $repondre($a, '2026-11-24', 10);
+    $repondre($a, '2026-11-25', 4); // mercredi manqué : le jour de repos de la semaine
+    $a->fixerJour('2026-11-26');
+    egal(['jours' => 2, 'aujourdhui' => 0, 'objectif' => 10, 'repos_pris' => true, 'nouveaux' => 0, 'nouveaux_max' => 10], $a->serieDesJours(), 'jeudi matin : la journée en cours ne casse rien, mercredi pardonné');
+    $repondre($a, '2026-11-26', 10);
+    $a->fixerJour('2026-11-28'); // vendredi manqué aussi : second repos de la semaine
+    egal(1, $a->serieDesJours()['jours'], 'samedi : vendredi est le repos, mercredi un 2e manque de la semaine : la série repart de jeudi');
+    $repondre($a, '2026-11-29', 10); // dimanche
+    $repondre($a, '2026-11-30', 10); // lundi : nouvelle semaine
+    egal(['jours' => 2, 'aujourdhui' => 10, 'objectif' => 10, 'repos_pris' => false, 'nouveaux' => 0, 'nouveaux_max' => 10], $a->serieDesJours(), 'lundi : samedi manqué = repos (semaine passée), vendredi en est le 2e manque, arrête');
+    $a->ecrirePreference('objectif_jour', 5);
+    $a->fixerJour('2026-11-30');
+    egal([5, 2], [$a->serieDesJours()['objectif'], $a->serieDesJours()['jours']], 'objectif réglable par préférence');
+    $a->ecrirePreference('objectif_jour', 4);
+    $a->fixerJour('2026-11-26');
+    egal([4, false], [$a->serieDesJours()['jours'], $a->serieDesJours()['repos_pris']], 'l’objectif vaut aussi pour les jours passés : mercredi (4 réponses) devient tenu');
+    $a->ecrirePreference('objectif_jour', 'n’importe quoi');
+    egal(10, $a->serieDesJours()['objectif'], 'objectif illisible : 10');
+    $b->fixerJour('2026-11-30');
+    egal(['jours' => 0, 'aujourdhui' => 0, 'objectif' => 10, 'repos_pris' => false, 'nouveaux' => 0, 'nouveaux_max' => 10], $b->serieDesJours(), 'l’autre compte n’est pas touché');
+    egal(true, isset($a->toutesLesDonnees()['serie']['jours']), 'la série arrive avec les données');
+});
+essai('mon année (BL-072) : jours, plus longue suite, mots acquis, chapitre et kanji ; janvier = l’année finie ; par compte', function () {
+    $pdo = baseNeuve();
+    $a = compte($pdo, 'a@x.fr');
+    $b = compte($pdo, 'b@x.fr');
+    // derniere_revision est la vraie date (UTC) : le bilan porte sur l'année réelle.
+    $y = (int) gmdate('Y');
+    $ici = motParFr($a, 'ici');
+    $chat = motParFr($a, 'chat')['id'];
+    $repondre = function (string $jour, int $id, bool $juste) use ($a) {
+        $a->fixerJour($jour);
+        $a->enregistrerResultat($id, $juste, 'rappel');
+    };
+    $repondre(($y - 1) . '-12-31', $chat, false); // l'année d'avant : au calendrier, pas au bilan
+    foreach (["$y-03-01", "$y-03-02", "$y-03-03", "$y-03-05"] as $jour) {
+        $repondre($jour, $ici['id'], true);
+    }
+    $repondre("$y-03-05", $ici['id'], false);
+    $a->enregistrerKanji('水', 'sens', false);
+    $a->enregistrerKanji('水', 'sens', false);
+    $a->enregistrerKanji('火', 'sens', false);
+    $a->fixerJour("$y-06-15");
+    $r = $a->monAnnee();
+    egal([$y, "$y-06-15"], [$r['annee'], $r['au']], 'l’année en cours');
+    egal(1, $r['jours'][($y - 1) . '-12-31'] ?? null, 'le calendrier couvre les douze derniers mois');
+    egal(2, $r['jours']["$y-03-05"], 'réponses du jour');
+    $bilan = $r['bilan'];
+    egal([4, 5, 3], [$bilan['jours_actifs'], $bilan['reponses'], $bilan['plus_longue_serie']], 'jours actifs, réponses, plus longue suite (1er → 3 mars)');
+    egal(true, in_array($bilan['chapitre']['id'] ?? '', $ici['chapitres'], true) && strpos($bilan['chapitre']['id'], 'mes_mots') !== 0, 'un chapitre du mot, jamais « Mes mots »');
+    egal(['kanji' => '水', 'echecs' => 2], $bilan['kanji'], 'le kanji le plus raté');
+    // Un chapitre de B qui contient le même mot du cours ne remonte jamais chez A (règle 9).
+    $b->creerChapitre('aaa_de_b', 'Personnel', ['chap:' . $bilan['chapitre']['id']]);
+    $chapA = $a->monAnnee()['bilan']['chapitre']['id'] ?? '';
+    egal(true, in_array($chapA, $ici['chapitres'], true), 'le chapitre de B n’entre pas dans le bilan de A : ' . $chapA);
+    $a->definirStatut($chat, 'acquis');
+    egal(1, $a->monAnnee()['bilan']['mots_acquis'], 'un mot acquis dans l’année');
+    $a->fixerJour(($y + 1) . '-01-10');
+    egal([$y, "$y-01-01"], [$a->monAnnee()['annee'], $a->monAnnee()['du']], 'en janvier : l’année qui vient de finir, calendrier depuis son 1er janvier');
+    $b->fixerJour("$y-06-15");
+    egal(['jours' => [], 'jours_actifs' => 0, 'chapitre' => null, 'kanji' => null, 'mots_acquis' => 0],
+        ['jours' => $b->monAnnee()['jours'], 'jours_actifs' => $b->monAnnee()['bilan']['jours_actifs'], 'chapitre' => $b->monAnnee()['bilan']['chapitre'],
+         'kanji' => $b->monAnnee()['bilan']['kanji'], 'mots_acquis' => $b->monAnnee()['bilan']['mots_acquis']], 'l’autre compte ne voit rien du premier');
+});
+essai('mots nouveaux par jour (BL-070) : comptés au serveur, une fois par mot découvert ; plafond réglable ; par compte ; gardés par la sauvegarde', function () {
+    $pdo = baseNeuve();
+    $a = compte($pdo, 'a@x.fr');
+    $b = compte($pdo, 'b@x.fr');
+    $ici = motParFr($a, 'ici')['id'];
+    $chat = motParFr($a, 'chat')['id'];
+    $a->fixerJour('2026-12-03');
+    $a->enregistrerResultat($ici, true, 'reconnaissance'); // découvert : « non acquis » → « en cours »
+    $a->enregistrerResultat($ici, true, 'rappel');         // déjà vu : ne compte plus
+    $a->enregistrerResultat($chat, false, 'rappel');       // un échec découvre aussi le mot
+    $a->enregistrerResultat($chat, true, 'rappel');
+    egal([4, 2, 10], [$a->serieDesJours()['aujourdhui'], $a->serieDesJours()['nouveaux'], $a->serieDesJours()['nouveaux_max']], 'quatre réponses, deux mots découverts, plafond par défaut');
+    $a->definirStatut($ici, 'non acquis'); // remis à zéro à la main…
+    $a->enregistrerResultat($ici, true, 'rappel');
+    egal(3, $a->serieDesJours()['nouveaux'], '… il se redécouvre');
+    $a->fixerJour('2026-12-04');
+    egal(0, $a->serieDesJours()['nouveaux'], 'le lendemain : le compte repart de zéro');
+    $a->ecrirePreference('nouveaux_jour', 0);
+    egal(0, $a->serieDesJours()['nouveaux_max'], 'zéro permis : aucun mot nouveau');
+    $a->ecrirePreference('nouveaux_jour', 9999);
+    egal(Depot::NOUVEAUX_JOUR_MAX, $a->serieDesJours()['nouveaux_max'], 'borné');
+    $a->ecrirePreference('nouveaux_jour', 'n’importe quoi');
+    egal(10, $a->serieDesJours()['nouveaux_max'], 'illisible : 10');
+    $a->ecrirePreference('nouveaux_jour', 5);
+    $b->fixerJour('2026-12-03');
+    egal([0, 10], [$b->serieDesJours()['nouveaux'], $b->serieDesJours()['nouveaux_max']], 'l’autre compte n’est pas touché');
+    $sauvegarde = $a->sauvegarde();
+    $ligne = array_values(array_filter($sauvegarde['activite'], function ($l) { return $l['jour'] === '2026-12-03'; }))[0];
+    egal(3, (int) $ligne['nb_nouveaux'], 'la sauvegarde complète garde le compte');
+});
 essai('fusion : « acquis » l’emporte, « à revoir » ne remplace que « non acquis »', function () {
     $d = compte(baseNeuve(), 'a@x.fr');
     $a = motParFr($d, 'ici')['id'];
@@ -494,6 +755,40 @@ essai('kanjis : acquis = sens ET lecture réussis deux fois de suite ; le choix 
     leve(function () use ($a) { $a->enregistrerKanji('水木', 'sens', true); }, "n'est pas un kanji");
     leve(function () use ($a) { $a->enregistrerKanji('水', 'dessin', true); }, 'inconnu');
 });
+essai('kanjis « à rafraîchir » (BL-058) : un acquis revient à sa date ; retrouvé, il s’éloigne (7, 15…) ; raté, il retombe', function () {
+    $pdo = baseNeuve();
+    $a = compte($pdo, 'a@x.fr');
+    $a->fixerJour('2026-11-01');
+    foreach (['sens', 'sens', 'lecture', 'lecture'] as $ex) {
+        $r = $a->enregistrerKanji('水', $ex, true);
+    }
+    egal(['acquis', 0, '2026-11-08'], [$r['statut'], $r['rafraichissements'], $r['prochaine_revision']], 'acquis : retour dans 7 jours');
+    $a->fixerJour('2026-11-07');
+    egal('acquis', $a->toutesLesDonnees()['kanji']->{'水'}['statut'], 'avant la date : acquis');
+    $a->fixerJour('2026-11-08');
+    egal('a rafraichir', $a->toutesLesDonnees()['kanji']->{'水'}['statut'], 'le jour venu : à rafraîchir (calculé)');
+    egal('acquis', $pdo->query("SELECT statut FROM kanji_progression WHERE kanji = '水'")->fetchColumn(), 'jamais écrit en base');
+    egal('a rafraichir', $a->enregistrerKanji('水', 'choix', true)['statut'], 'reconnu parmi quatre : toujours à rafraîchir');
+    $r = $a->enregistrerKanji('水', 'lecture', true);
+    egal(['acquis', 1, '2026-11-23'], [$r['statut'], $r['rafraichissements'], $r['prochaine_revision']], 'rafraîchi : 15 jours');
+    $a->fixerJour('2026-11-10');
+    egal([1, '2026-11-25'], array_values(array_intersect_key($a->enregistrerKanji('水', 'sens', true), ['rafraichissements' => 1, 'prochaine_revision' => 1])), 'retrouvé avant la date : s’éloigne, sans rafraîchissement de plus');
+    $a->fixerJour('2026-11-25');
+    $r = $a->enregistrerKanji('水', 'sens', false);
+    egal(['a revoir', 0, null, null], [$r['statut'], $r['rafraichissements'], $r['prochaine_revision'], $r['acquis_le']], 'raté : à revoir, tout recommence');
+    // Sauvegarde complète : la date suit ; une sauvegarde d'avant v12 en reçoit une.
+    $a->fixerJour('2026-11-26');
+    $a->enregistrerKanji('木', 'sens', true); $a->enregistrerKanji('木', 'sens', true);
+    $a->enregistrerKanji('木', 'lecture', true); $a->enregistrerKanji('木', 'lecture', true);
+    $pdo->exec("UPDATE kanji_progression SET derniere_revision = '2026-11-26 10:00:00' WHERE kanji = '木'");
+    $sauvegarde = json_decode(json_encode($a->sauvegarde(), JSON_UNESCAPED_UNICODE), true);
+    egal('2026-12-03', array_values(array_filter($sauvegarde['kanji'], function ($k) { return $k['kanji'] === '木'; }))[0]['prochaine_revision'], 'exportée');
+    foreach ($sauvegarde['kanji'] as $i => $k) {
+        unset($sauvegarde['kanji'][$i]['rafraichissements'], $sauvegarde['kanji'][$i]['prochaine_revision']);
+    }
+    $a->restaurer($sauvegarde);
+    egal('2026-12-03', $pdo->query("SELECT prochaine_revision FROM kanji_progression WHERE kanji = '木'")->fetchColumn(), 'sauvegarde ancienne : 7 jours après la dernière révision');
+});
 
 echo "Chapitres\n";
 essai('création peuplée : les mots sont RATTACHÉS (pas copiés), chapitre du compte', function () {
@@ -527,6 +822,28 @@ essai('renommage : les mots suivent (ON UPDATE CASCADE), la clé garde le compte
     leve(function () use ($d) { $d->modifierChapitre('mes_mots@1', 'autre', null); }, 'ne se renomme pas');
     leve(function () use ($d) { $d->supprimerChapitre('mes_mots@1'); }, 'ne se supprime pas');
     leve(function () use ($d) { $d->creerChapitre('Mes mots', 'Personnel', []); }, 'existe déjà', 409);
+});
+essai('deux chapitres d’un compte ne diffèrent pas que par la casse, accents compris (BL-059)', function () {
+    $pdo = baseNeuve();
+    $d = compte($pdo, 'a@x.fr');
+    egal('Animaux@1', $d->creerChapitre('Animaux', 'Personnel', [])['id']);
+    leve(function () use ($d) { $d->creerChapitre('animaux', 'Personnel', []); }, 'existe déjà', 409);
+    egal('animaux@2', compte($pdo, 'b@x.fr')->creerChapitre('animaux', 'Personnel', [])['id'], 'le chapitre d’un autre compte ne gêne pas');
+    $d->creerChapitre('Été', 'Personnel', []);
+    leve(function () use ($d) { $d->creerChapitre('été', 'Personnel', []); }, 'existe déjà', 409);
+    leve(function () use ($d) { $d->creerChapitre('MOIS', 'Personnel', []); }, 'existe déjà', 409);
+    leve(function () use ($d) { $d->modifierChapitre('Été@1', 'ANIMAUX', null); }, 'existe déjà', 409);
+    egal(['id' => 'animaux@1'], $d->modifierChapitre('Animaux@1', 'animaux', null), 'changer la casse de son propre nom');
+    $r = $d->importerMots([['fr' => 'tapir', 'kana' => 'バク']], 'ajouter', [], 'perso', [], 'ANIMAUX');
+    egal('animaux@1', $r['chapitre'], 'l’import vise le chapitre existant');
+    $r = $d->importerMots([['fr' => 'okapi', 'kana' => 'オカピ', 'chapitres' => ['été']]], 'ajouter');
+    egal(true, in_array('Été@1', motParFr($d, 'okapi')['chapitres'], true), 'chapitre désigné par son nom, autre casse');
+    egal(1, (int) $pdo->query("SELECT COUNT(*) FROM chapitre WHERE proprietaire_id = 1 AND nom IN ('animaux', 'Animaux', 'ANIMAUX')")->fetchColumn());
+    // Un doublon d’avant BL-059 : le nom exact l’emporte.
+    $pdo->prepare("INSERT INTO chapitre (id, nom, categorie_id, ordre, origine, proprietaire_id) SELECT ?, ?, categorie_id, 99, 'perso', 1 FROM chapitre WHERE id = ?")
+        ->execute(['Animaux@1', 'Animaux', 'animaux@1']);
+    $r = $d->importerMots([['fr' => 'gnou', 'kana' => 'ヌー']], 'ajouter', [], 'perso', [], 'Animaux');
+    egal('Animaux@1', $r['chapitre']);
 });
 essai('suppression d’un chapitre du compte : aucun mot ne disparaît (ses mots restent dans « Mes mots »)', function () {
     $pdo = baseNeuve();
@@ -600,7 +917,7 @@ essai('« Mes mots » imposé : un mot du compte y reste même si le navigateur 
     egal(false, in_array('mes_mots@1', motParFr($d, 'ici')['chapitres'], true), 'un mot du cours n’est pas forcé dans « Mes mots »');
     egal('mes_mots@1', $d->cleMesMots());
     egal(['id' => 'mes_mots@1', 'nom' => 'mes_mots', 'ordre' => 0, 'origine' => 'perso', 'categorie' => 'Personnel', 'modifiable' => true],
-        array_diff_key(chapitre($d, 'mes_mots'), ['nb_mots' => 0]), 'chaque compte a son « Mes mots »');
+        array_diff_key(chapitre($d, 'mes_mots'), ['nb_mots' => 0, 'publication' => 0, 'interro' => 0]), 'chaque compte a son « Mes mots »');
 });
 essai('import vers des chapitres choisis + un nouveau chapitre ; « Mes mots » toujours ; cibles d’autrui refusées', function () {
     $pdo = baseNeuve();
@@ -661,16 +978,202 @@ essai('préférences : par compte, liste blanche, taille bornée, null efface', 
     egal(['chapitres_coches'], array_keys((array) $a->toutesLesDonnees()['preferences']));
 });
 
+echo "Bibliothèque de chapitres partagés (BL-013)\n";
+essai('publier : seulement ses chapitres, ni « Mes mots », ni le cours, ni vide ; republier met à jour ; champs bornés', function () {
+    $pdo = baseNeuve();
+    $a = compte($pdo, 'a@x.fr');
+    $b = compte($pdo, 'b@x.fr');
+    $b->enregistrerMot(['fr' => 'platypus', 'jp_kana' => 'カモノハシ', 'chapitres' => ['animaux']]);
+    $b->creerChapitre('vide', 'Personnel', []);
+    leve(function () use ($b) { $b->publierChapitre('mois', '', ''); }, 'déjà communs');
+    leve(function () use ($b) { $b->publierChapitre('mes_mots@2', '', ''); }, 'ne se publie pas');
+    leve(function () use ($b) { $b->publierChapitre('vide@2', '', ''); }, 'est vide');
+    leve(function () use ($a) { $a->publierChapitre('animaux@2', '', ''); }, "n'existe pas", 404);
+    leve(function () use ($b) { $b->publierChapitre('animaux@2', '<b>', ''); }, 'non admis');
+    leve(function () use ($b) { $b->publierChapitre('animaux@2', str_repeat('x', Depot::LONGUEUR_PUBLICATION + 1), ''); }, 'caractères au plus');
+    $p = $b->publierChapitre('animaux@2', '  Minna   no Nihongo ', '12');
+    egal(['Minna no Nihongo', '12'], [$p['manuel'], $p['lecon']]);
+    egal($p['id'], $b->publierChapitre('animaux@2', 'Genki', '3')['id'], 'republier = même publication');
+    egal(['id' => $p['id'], 'manuel' => 'Genki', 'lecon' => '3', 'nb_copies' => 0], chapitre($b, 'animaux')['publication'], 'visible dans ses données');
+    egal(null, chapitre($a, 'mois')['publication']);
+});
+essai('bibliothèque : tout compte la voit (pseudo, jamais l’adresse) ; copie = nouveau chapitre et nouveaux mots du compte ; l’auteur n’est pas touché', function () {
+    $pdo = baseNeuve();
+    $a = compte($pdo, 'a@x.fr');
+    $b = compte($pdo, 'b@x.fr');
+    $c = compte($pdo, 'c@x.fr');
+    $mois = motParFr($b, 'ici');
+    $b->enregistrerMot(['fr' => 'platypus', 'jp_kana' => 'カモノハシ', 'thematiques' => ['animaux'], 'chapitres' => ['animaux']]);
+    $b->enregistrerMot(['fr' => 'axolotl', 'jp_kana' => 'ウーパールーパー', 'chapitres' => ['animaux']]);
+    $b->ajouterMotsAuChapitre('animaux@2', [$mois['id']]);
+    $b->enregistrerResultat(motParFr($b, 'platypus')['id'], true, 'rappel');
+    $pub = $b->publierChapitre('animaux@2', 'Genki', '3')['id'];
+    $liste = $a->listerPublications()['publications'];
+    egal(1, count($liste));
+    egal(['animaux', null, 3, false, true], [$liste[0]['nom'], $liste[0]['auteur'], $liste[0]['nb_mots'], $liste[0]['mienne'], $liste[0]['retirable']], 'vu par l’administrateur');
+    egal(['fr' => 'platypus', 'jp' => 'カモノハシ'], $liste[0]['apercu'][0]);
+    egal(false, strpos(json_encode($liste), 'b@x.fr'), 'pas d’adresse');
+    Comptes::modifierPseudo($pdo, 2, 'Bébert');
+    egal(['Bébert', false], [$c->listerPublications()['publications'][0]['auteur'], $c->listerPublications()['publications'][0]['retirable']]);
+    // c a déjà un « animaux » et un axolotl identique : nom suivant, mot repris.
+    $c->enregistrerMot(['fr' => 'axolotl', 'jp_kana' => 'ウーパールーパー', 'chapitres' => ['animaux']]);
+    $r = $c->copierPublication($pub);
+    egal(['id' => 'animaux_2@3', 'nb_mots' => 3, 'crees' => 1, 'repris' => 1], $r);
+    $copie = motParFr($c, 'platypus');
+    egal(true, $copie['id'] !== motParFr($b, 'platypus')['id'], 'un NOUVEAU mot');
+    egal([['mes_mots@3', 'animaux_2@3'], ['animaux'], 'non acquis', 'perso'], [$copie['chapitres'], $copie['thematiques'], $copie['progression']['statut'], $copie['origine']]);
+    egal(true, in_array('animaux_2@3', motParFr($c, 'ici')['chapitres'], true), 'mot du cours rangé tel quel');
+    egal(false, in_array('mes_mots@3', motParFr($c, 'ici')['chapitres'], true), 'un mot du cours n’entre pas dans « Mes mots »');
+    egal(['animaux@2', 'mes_mots@2'], motParFr($b, 'platypus')['chapitres'], 'l’auteur n’est pas touché');
+    // la copie appartient à c : b ne la voit ni ne la modifie
+    leve(function () use ($b, $copie) { $b->supprimerMot($copie['id']); }, "n'existe pas", 404);
+    egal(1, $a->listerPublications()['publications'][0]['nb_copies']);
+    leve(function () use ($b, $pub) { $b->copierPublication($pub); }, 'votre chapitre', 409);
+    leve(function () use ($c) { $c->copierPublication(999); }, 'n’existe pas', 404);
+});
+essai('retrait : l’auteur ou un administrateur ; la publication suit le chapitre (renommé, supprimé) et le compte', function () {
+    $pdo = baseNeuve();
+    $a = compte($pdo, 'a@x.fr');
+    $b = compte($pdo, 'b@x.fr');
+    $c = compte($pdo, 'c@x.fr');
+    $b->enregistrerMot(['fr' => 'platypus', 'jp_kana' => 'カモノハシ', 'chapitres' => ['animaux']]);
+    $pub = $b->publierChapitre('animaux@2', '', '')['id'];
+    leve(function () use ($c, $pub) { $c->retirerPublication($pub); }, 'Seuls son auteur', 403);
+    egal(['id' => $pub, 'retiree' => true], $a->retirerPublication($pub), 'administrateur');
+    egal([], $c->listerPublications()['publications']);
+    $pub = $b->publierChapitre('animaux@2', '', '')['id'];
+    $b->retirerPublication($pub);
+    $b->publierChapitre('animaux@2', '', '');
+    $b->modifierChapitre('animaux@2', 'bêtes', null);
+    egal('bêtes', $c->listerPublications()['publications'][0]['nom'], 'renommé : ON UPDATE CASCADE');
+    $b->supprimerChapitre('bêtes@2');
+    egal([], $c->listerPublications()['publications'], 'chapitre supprimé : ON DELETE CASCADE');
+    $b->enregistrerMot(['fr' => 'loutre', 'jp_kana' => 'カワウソ', 'chapitres' => ['rivière']]);
+    $b->publierChapitre('rivière@2', '', '');
+    $b->supprimerMonCompte();
+    egal([], $c->listerPublications()['publications'], 'compte supprimé');
+});
+
+echo "Groupes d'un professeur ou d'une association (BL-017)\n";
+essai('groupe : créer (code de 8 caractères), choisir ses chapitres ou ceux du cours, jamais « Mes mots » ni ceux d’un autre ; réservé au responsable', function () {
+    $pdo = baseNeuve();
+    $a = compte($pdo, 'a@x.fr');
+    $b = compte($pdo, 'b@x.fr');
+    $c = compte($pdo, 'c@x.fr');
+    $b->enregistrerMot(['fr' => 'platypus', 'jp_kana' => 'カモノハシ', 'chapitres' => ['animaux']]);
+    $c->enregistrerMot(['fr' => 'loutre', 'jp_kana' => 'カワウソ', 'chapitres' => ['rivière']]);
+    leve(function () use ($b) { $b->creerGroupe('  '); }, 'Donnez un nom');
+    leve(function () use ($b) { $b->creerGroupe('<b>classe</b>'); }, 'non admis');
+    $g = $b->creerGroupe('  Classe   de 2nde ');
+    egal('Classe de 2nde', $g['nom']);
+    egal(1, preg_match('/^[A-HJ-NP-Z2-9]{8}$/', $g['code']), 'code lisible : ' . $g['code']);
+    leve(function () use ($b, $g) { $b->definirChapitresGroupe($g['id'], ['mes_mots@2']); }, 'ne se donne pas');
+    leve(function () use ($b, $g) { $b->definirChapitresGroupe($g['id'], ['rivière@3']); }, "n'existe pas", 404);
+    leve(function () use ($c, $g) { $c->definirChapitresGroupe($g['id'], ['rivière@3']); }, 'n’existe pas', 404);
+    leve(function () use ($c, $g) { $c->changerCodeGroupe($g['id']); }, 'n’existe pas', 404);
+    egal(['animaux@2', 'mois'], $b->definirChapitresGroupe($g['id'], ['animaux@2', 'mois', 'animaux@2'])['chapitres']);
+    egal(['mois'], $b->definirChapitresGroupe($g['id'], ['mois'])['chapitres'], 'la liste remplace la précédente');
+    $l = $b->listerGroupes();
+    egal([1, 'Classe de 2nde', 0, ['mois']], [count($l['diriges']), $l['diriges'][0]['nom'], $l['diriges'][0]['nb_membres'], array_column($l['diriges'][0]['chapitres'], 'id')]);
+    egal(['diriges' => [], 'suivis' => []], $c->listerGroupes(), 'un autre compte ne voit rien');
+    $nouveau = $b->changerCodeGroupe($g['id'])['code'];
+    egal(true, $nouveau !== $g['code']);
+    leve(function () use ($c, $g) { $c->supprimerGroupe($g['id']); }, 'Seuls son responsable', 403);
+    egal(['id' => $g['id'], 'supprime' => true], $a->supprimerGroupe($g['id']), 'administrateur');
+    egal([], $b->listerGroupes()['diriges']);
+});
+essai('groupe : entrer le code = recevoir une COPIE des chapitres ; les nouveaux arrivent au chargement ; une copie supprimée ne revient pas', function () {
+    $pdo = baseNeuve();
+    compte($pdo, 'a@x.fr');
+    $b = compte($pdo, 'b@x.fr');
+    $c = compte($pdo, 'c@x.fr');
+    $b->enregistrerMot(['fr' => 'platypus', 'jp_kana' => 'カモノハシ', 'chapitres' => ['animaux']]);
+    $b->enregistrerMot(['fr' => 'loutre', 'jp_kana' => 'カワウソ', 'chapitres' => ['rivière']]);
+    $b->ajouterMotsAuChapitre('animaux@2', [motParFr($b, 'ici')['id']]);
+    $g = $b->creerGroupe('Club manga');
+    $b->definirChapitresGroupe($g['id'], ['animaux@2']);
+    leve(function () use ($c) { $c->rejoindreGroupe('ZZZZZZZZ'); }, 'Aucun groupe', 404);
+    leve(function () use ($c) { $c->rejoindreGroupe(''); }, 'Aucun groupe', 404);
+    leve(function () use ($b, $g) { $b->rejoindreGroupe($g['code']); }, 'votre groupe', 409);
+    // tapé en minuscules, avec un tiret : accepté
+    $code = strtolower(substr($g['code'], 0, 4) . '-' . substr($g['code'], 4));
+    egal(['id' => $g['id'], 'nom' => 'Club manga', 'chapitres_recus' => ['animaux@3']], $c->rejoindreGroupe($code));
+    $copie = motParFr($c, 'platypus');
+    egal(true, $copie['id'] !== motParFr($b, 'platypus')['id'], 'un NOUVEAU mot, du compte');
+    egal(['mes_mots@3', 'animaux@3'], $copie['chapitres']);
+    egal(true, in_array('animaux@3', motParFr($c, 'ici')['chapitres'], true), 'mot du cours rangé tel quel');
+    egal([], $c->rejoindreGroupe($g['code'])['chapitres_recus'], 'rejoindre deux fois ne redonne rien');
+    // le responsable ajoute un chapitre : il arrive au prochain chargement
+    $b->definirChapitresGroupe($g['id'], ['animaux@2', 'rivière@2']);
+    egal(1, chapitre($c, 'rivière')['nb_mots'], 'reçu au chargement');
+    // le membre supprime sa copie : elle ne revient pas
+    $c->supprimerChapitre('animaux@3');
+    $c->toutesLesDonnees();
+    egal(null, chapitre($c, 'animaux'));
+    $suivi = $c->listerGroupes()['suivis'][0];
+    egal(['Club manga', null], [$suivi['nom'], $suivi['responsable']]);
+    egal([['nom' => 'animaux', 'copie' => null], ['nom' => 'rivière', 'copie' => 'rivière@3']], $suivi['chapitres']);
+    egal(false, strpos(json_encode($suivi), 'b@x.fr'), 'pas d’adresse du responsable');
+    Comptes::modifierPseudo($pdo, 2, 'Mme Tanaka');
+    egal('Mme Tanaka', $c->listerGroupes()['suivis'][0]['responsable']);
+    // quitter : les copies restent
+    egal(['id' => $g['id'], 'quitte' => true], $c->quitterGroupe($g['id']));
+    egal([], $c->listerGroupes()['suivis']);
+    egal(1, chapitre($c, 'rivière')['nb_mots'], 'les chapitres reçus restent');
+    egal(0, $b->listerGroupes()['diriges'][0]['nb_membres']);
+});
+essai('groupe : le bilan du responsable compte les mots acquis par chapitre, en somme, sans nom ; suit le renommage et la suppression', function () {
+    $pdo = baseNeuve();
+    compte($pdo, 'a@x.fr');
+    $b = compte($pdo, 'b@x.fr');
+    $c = compte($pdo, 'c@x.fr');
+    $d = compte($pdo, 'd@x.fr');
+    $b->enregistrerMot(['fr' => 'platypus', 'jp_kana' => 'カモノハシ', 'chapitres' => ['animaux']]);
+    $b->enregistrerMot(['fr' => 'axolotl', 'jp_kana' => 'ウーパールーパー', 'chapitres' => ['animaux']]);
+    $g = $b->creerGroupe('Classe');
+    $b->definirChapitresGroupe($g['id'], ['animaux@2']);
+    $c->rejoindreGroupe($g['code']);
+    $d->rejoindreGroupe($g['code']);
+    $id = motParFr($c, 'platypus')['id'];
+    $c->enregistrerResultat($id, true, 'rappel');
+    $c->enregistrerResultat($id, true, 'rappel');
+    egal('acquis', motParFr($c, 'platypus')['progression']['statut']);
+    $d->enregistrerResultat(motParFr($d, 'axolotl')['id'], true, 'rappel'); // en cours : pas acquis
+    // la progression du responsable ne compte pas
+    $b->definirStatut(motParFr($b, 'platypus')['id'], 'acquis');
+    $groupe = $b->listerGroupes()['diriges'][0];
+    egal(2, $groupe['nb_membres']);
+    egal([['id' => 'animaux@2', 'nom' => 'animaux', 'nb_mots' => 2, 'membres' => 2, 'mots' => 4, 'acquis' => 1, 'interros' => [], 'moyenne' => null]], $groupe['chapitres']);
+    egal(false, strpos(json_encode($groupe), 'c@x.fr'), 'aucun membre nommé');
+    $b->modifierChapitre('animaux@2', 'bêtes', null);
+    egal('bêtes@2', $b->listerGroupes()['diriges'][0]['chapitres'][0]['id'], 'renommé : ON UPDATE CASCADE');
+    egal(1, $b->listerGroupes()['diriges'][0]['chapitres'][0]['acquis'], 'le bilan suit le renommage');
+    $d->supprimerMonCompte();
+    $ch = $b->listerGroupes()['diriges'][0];
+    egal([1, 1, 2], [$ch['nb_membres'], $ch['chapitres'][0]['membres'], $ch['chapitres'][0]['mots']], 'membre supprimé');
+    $b->supprimerChapitre('bêtes@2');
+    egal([], $b->listerGroupes()['diriges'][0]['chapitres'], 'chapitre supprimé : ON DELETE CASCADE');
+    egal(2, chapitre($c, 'animaux')['nb_mots'], 'la copie du membre reste');
+    $b->supprimerMonCompte();
+    egal([], $c->listerGroupes()['suivis'], 'responsable supprimé : le groupe part');
+});
+
 echo "Sauvegarde\n";
 essai('sauvegarde → restauration (v2) : identique, comptes compris ; administrateur seulement', function () {
     $pdo = baseNeuve();
     $a = compte($pdo, 'a@x.fr');
     $b = compte($pdo, 'b@x.fr');
-    $b->enregistrerMot(['fr' => 'platypus', 'jp_kana' => 'カモノハシ', 'chapitres' => ['animaux']]);
+    $b->enregistrerMot(['fr' => 'platypus', 'jp_kana' => 'カモノハシ', 'chapitres' => ['animaux'], 'exemple' => 'カモノハシが いる。', 'exemple_fr' => 'Il y a un ornithorynque.']);
     $a->enregistrerResultat(motParFr($a, 'ici')['id'], false);
     $a->enregistrerKana('か', true);
     $a->enregistrerKanji('日', 'lecture', true);
     $a->creerChapitre('révision', 'Mes révisions', ['chap:mois']);
+    $b->publierChapitre('animaux@2', 'Genki', '3');
+    $g = $b->creerGroupe('Classe');
+    $b->definirChapitresGroupe($g['id'], ['animaux@2', 'mois']);
+    $recus = $a->rejoindreGroupe($g['code'])['chapitres_recus'];
+    $a->enregistrerInterro('mois', 9, 12);
+    $a->enregistrerInterro($recus[0], 1, 1);
     leve(function () use ($b) { $b->sauvegarde(); }, 'Réservé', 403);
     $s = json_decode(json_encode($a->sauvegarde(), JSON_UNESCAPED_UNICODE), true);
     $pdo2 = baseNeuve();
@@ -682,6 +1185,9 @@ essai('sauvegarde → restauration (v2) : identique, comptes compris ; administr
     $a2->restaurer($s);
     egal(json_encode($a->toutesLesDonnees()), json_encode(compte($pdo2, 'a@x.fr')->toutesLesDonnees()), 'compte a (préférences comprises)');
     egal(json_encode($b->toutesLesDonnees()), json_encode(compte($pdo2, 'b@x.fr')->toutesLesDonnees()), 'compte b');
+    egal(json_encode($a->listerPublications()), json_encode(compte($pdo2, 'a@x.fr')->listerPublications()), 'publications (BL-013)');
+    egal(json_encode($b->listerGroupes()), json_encode(compte($pdo2, 'b@x.fr')->listerGroupes()), 'groupes du responsable (BL-017)');
+    egal(json_encode($a->listerGroupes()), json_encode(compte($pdo2, 'a@x.fr')->listerGroupes()), 'groupes du membre');
     leve(function () use ($a2) { $a2->restaurer(['format' => 'autre']); }, 'sauvegarde complète');
 });
 essai('restauration d’une sauvegarde v1 (un seul utilisateur) : le perso va au compte qui restaure', function () {
@@ -897,11 +1403,83 @@ essai('routeur : les actions du gestionnaire, de l’import et des préférences
     $pdo = baseNeuve();
     $api = new Api(compte($pdo, 'a@x.fr'));
     egal(['cle' => 'theme'], $api->traiter('POST', 'preference.ecrire', ['cle' => 'theme', 'valeur' => 'sombre']));
+    // Le rappel quotidien de l'application (BL-012) : une préférence du compte, relue telle quelle.
+    egal(['cle' => 'rappel'], $api->traiter('POST', 'preference.ecrire', ['cle' => 'rappel', 'valeur' => ['actif' => false, 'heure' => '07:30']]));
+    egal(['actif' => false, 'heure' => '07:30'], ((array) $api->traiter('GET', 'donnees', [])['preferences'])['rappel']);
     $r = $api->traiter('POST', 'import.mots', ['mots' => [['fr' => 'Pikachu', 'kana' => 'x', 'jp_kana' => ['ピカチュウ']]], 'chapitres' => [], 'nouveau_chapitre' => 'pokémon']);
     egal('pokémon@1', $r['chapitre']);
     $id = motParFr(compte($pdo, 'a@x.fr'), 'Pikachu')['id'];
     egal(['retires' => 1, 'gardes' => 0], $api->traiter('POST', 'chapitre.retirerMots', ['id' => 'pokémon@1', 'mots' => [$id]]));
     egal(['ajoutes' => 1, 'deja' => 0, 'refuses' => 0], $api->traiter('POST', 'chapitre.ajouterMots', ['id' => 'pokémon@1', 'mots' => [$id]]));
+    // La bibliothèque (BL-013).
+    $pub = $api->traiter('POST', 'publication.publier', ['chapitre' => 'pokémon@1', 'manuel' => 'Pokédex', 'lecon' => '1'])['id'];
+    $autre = new Api(compte($pdo, 'b@x.fr'));
+    egal(['Pokédex'], array_column($autre->traiter('GET', 'publications', [])['publications'], 'manuel'));
+    egal('pokémon@2', $autre->traiter('POST', 'publication.copier', ['id' => $pub])['id']);
+    egal(['id' => $pub, 'retiree' => true], $api->traiter('POST', 'publication.retirer', ['id' => $pub]));
+    // Les groupes (BL-017).
+    $g = $api->traiter('POST', 'groupe.creer', ['nom' => 'Classe']);
+    egal(['id' => $g['id'], 'chapitres' => ['pokémon@1']], $api->traiter('POST', 'groupe.chapitres', ['id' => $g['id'], 'chapitres' => ['pokémon@1']]));
+    $code = $api->traiter('POST', 'groupe.code', ['id' => $g['id']])['code'];
+    egal(['pokémon_2@2'], $autre->traiter('POST', 'groupe.rejoindre', ['code' => $code])['chapitres_recus']);
+    egal(1, $api->traiter('GET', 'groupes', [])['diriges'][0]['nb_membres']);
+    egal(['id' => $g['id'], 'quitte' => true], $autre->traiter('POST', 'groupe.quitter', ['id' => $g['id']]));
+    egal(['id' => $g['id'], 'supprime' => true], $api->traiter('POST', 'groupe.supprimer', ['id' => $g['id']]));
+    // L'interro du chapitre (BL-071).
+    $r = $api->traiter('POST', 'interro.resultat', ['chapitre' => 'pokémon@1', 'justes' => 1, 'mots' => 1]);
+    egal(['pokémon@1', 20.0], [$r['chapitre'], $r['note']]);
+});
+essai('interro du chapitre (BL-071) : dernière note gardée, bornée, par compte ; suit le chapitre ; le responsable voit les notes sans nom', function () {
+    $pdo = baseNeuve();
+    $a = compte($pdo, 'a@x.fr');
+    $b = compte($pdo, 'b@x.fr');
+    $chap = function (Depot $d, string $cle): array {
+        foreach ($d->toutesLesDonnees()['chapitres'] as $c) {
+            if ($c['id'] === $cle) {
+                return $c;
+            }
+        }
+        throw new RuntimeException("chapitre $cle introuvable");
+    };
+    $nbMois = (int) $pdo->query("SELECT COUNT(*) FROM mot_chapitre WHERE chapitre_id = 'mois'")->fetchColumn();
+    egal(null, $chap($a, 'mois')['interro'], 'pas encore d’interro');
+    $r = $a->enregistrerInterro('mois', 7, $nbMois);
+    egal([7, $nbMois, Depot::noteSur20(7, $nbMois)], [$r['justes'], $r['mots'], $r['note']]);
+    egal(14.5, Depot::noteSur20(29, 40), 'note à une décimale');
+    egal(7, $chap($a, 'mois')['interro']['justes'], 'relue avec le chapitre');
+    $a->enregistrerInterro('mois', $nbMois, $nbMois);
+    egal(20.0, $chap($a, 'mois')['interro']['note'], 'la dernière remplace la précédente');
+    egal(1, (int) $pdo->query('SELECT COUNT(*) FROM interro WHERE utilisateur_id = 1')->fetchColumn(), 'une seule ligne');
+    egal(null, $chap($b, 'mois')['interro'], 'l’autre compte ne la voit pas');
+    leve(function () use ($a, $nbMois) { $a->enregistrerInterro('mois', 1, $nbMois + 1); }, 'invalide');
+    leve(function () use ($a) { $a->enregistrerInterro('mois', 0, 0); }, 'invalide');
+    leve(function () use ($a) { $a->enregistrerInterro('mois', 3, 2); }, 'invalide');
+    leve(function () use ($a) { $a->enregistrerInterro('mois', -1, 2); }, 'invalide');
+    leve(function () use ($a) { $a->enregistrerInterro('inconnu', 1, 1); }, 'existe pas', 404);
+    $b->enregistrerMot(['fr' => 'platypus', 'jp_kana' => 'カモノハシ', 'chapitres' => ['animaux']]);
+    leve(function () use ($a) { $a->enregistrerInterro('animaux@2', 1, 1); }, 'existe pas', 404);
+    // Le chapitre renommé garde la note ; supprimé, elle part.
+    $b->enregistrerInterro('animaux@2', 0, 1);
+    $nouvelle = $b->modifierChapitre('animaux@2', 'bêtes', null)['id'];
+    egal(0, $chap($b, $nouvelle)['interro']['justes'], 'suit le renommage');
+    $b->supprimerChapitre($nouvelle);
+    egal(0, (int) $pdo->query('SELECT COUNT(*) FROM interro WHERE utilisateur_id = 2')->fetchColumn(), 'part avec le chapitre');
+    // Le groupe : les notes des membres sur leur copie, sans nom.
+    $c = compte($pdo, 'c@x.fr');
+    $g = $a->creerGroupe('Classe');
+    $a->definirChapitresGroupe($g['id'], ['mois']);
+    $copieB = $b->rejoindreGroupe($g['code'])['chapitres_recus'][0];
+    $copieC = $c->rejoindreGroupe($g['code'])['chapitres_recus'][0];
+    $nbCopie = count(array_filter($b->toutesLesDonnees()['mots'], function ($m) use ($copieB) { return in_array($copieB, $m['chapitres'], true); }));
+    $b->enregistrerInterro($copieB, $nbCopie, $nbCopie);
+    $c->enregistrerInterro($copieC, 0, $nbCopie);
+    $ligne = $a->listerGroupes()['diriges'][0]['chapitres'][0];
+    egal([[20.0, 0.0], 10.0], [$ligne['interros'], $ligne['moyenne']], 'notes et moyenne');
+    egal(false, strpos(json_encode($a->listerGroupes()), 'b@x.fr') !== false, 'aucune adresse');
+    $c->quitterGroupe($g['id']);
+    egal([20.0], $a->listerGroupes()['diriges'][0]['chapitres'][0]['interros'], 'un membre parti ne compte plus');
+    // La note du responsable sur le chapitre source n'entre pas.
+    egal(1, count($a->listerGroupes()['diriges'][0]['chapitres'][0]['interros']), 'pas celle du responsable');
 });
 essai('routeur : « Mon compte » (profil, pseudo, suppression confirmée) ; refus sur un poste sans connexion', function () {
     $pdo = baseNeuve();
@@ -926,6 +1504,176 @@ essai('mode « dev » : seulement par la variable d’environnement', function (
     putenv('NIHONJO_AUTH=nimporte');
     egal('firebase', Authentification::mode([]));
     putenv('NIHONJO_AUTH');
+});
+essai('sauvegarde automatique (BL-032) : clé exigée, copie complète et lisible', function () {
+    $court = ['cle_sauvegarde' => 'trop-courte'];
+    egal(null, SauvegardeAuto::cleDuServeur($court), 'clé trop courte = fermé');
+    egal(false, SauvegardeAuto::cleValide($court, 'trop-courte'));
+    egal(false, SauvegardeAuto::cleValide([], ''), 'sans clé : fermé');
+    $cle = str_repeat('ab', 20);
+    egal(true, SauvegardeAuto::cleValide(['cle_sauvegarde' => $cle], $cle . "\n"));
+    egal(false, SauvegardeAuto::cleValide(['cle_sauvegarde' => $cle], strrev($cle) . 'x'));
+    $chemin = cheminJetable();
+    $pdo = Base::ouvrir($chemin);
+    Amorcage::siBaseVide($pdo, $GLOBALS['AMORCE']);
+    compte($pdo, 'a@x.fr');
+    $copie = SauvegardeAuto::instantane($pdo, $chemin);
+    try {
+        egal(dirname($chemin), dirname($copie), 'copie à côté de la base');
+        $lue = Base::ouvrir($copie);
+        egal('ok', $lue->query('PRAGMA integrity_check')->fetchColumn());
+        foreach (['mot', 'utilisateur', 'chapitre'] as $t) {
+            egal((int) $pdo->query("SELECT COUNT(*) FROM $t")->fetchColumn(), (int) $lue->query("SELECT COUNT(*) FROM $t")->fetchColumn(), $t);
+        }
+        $lue = null;
+    } finally {
+        @unlink($copie);
+    }
+});
+
+essai('chapitres JLPT (BL-045) : les fichiers d’outils/jlpt s’importent dans le cours sans perte ; un mot du manuel y est rangé, pas recopié', function () {
+    $pdo = baseNeuve();
+    $admin = compte($pdo, 'a@x.fr');
+    $avant = (int) $pdo->query('SELECT COUNT(*) FROM mot WHERE proprietaire_id IS NULL')->fetchColumn();
+    $crees = 0;
+    foreach (['n5' => 'JLPT_N5', 'n4' => 'JLPT_N4'] as $niveau => $cle) {
+        $f = json_decode((string) file_get_contents(__DIR__ . "/../outils/jlpt/import_jlpt_$niveau.json"), true);
+        egal($cle, $admin->creerChapitre(str_replace('_', ' ', $cle), 'JLPT', [], true)['id'] ?? $cle, 'clé du chapitre');
+        $r = $admin->importerMots($f['mots'], 'ajouter', $f['categories_chapitres'], 'cours', [$cle]);
+        egal(0, $r['ignores'], "$niveau : aucun mot refusé");
+        egal(count($f['mots']), $r['crees'] + $r['fusionnes'], "$niveau : tous importés");
+        egal(true, $r['fusionnes'] > 50, "$niveau : des mots du manuel reconnus ({$r['fusionnes']})");
+        $crees += $r['crees'];
+        $dans = $pdo->prepare('SELECT COUNT(*) FROM mot_chapitre WHERE chapitre_id = ?');
+        $dans->execute([$cle]);
+        egal(true, (int) $dans->fetchColumn() >= $r['crees'], "$niveau : rangés dans $cle");
+    }
+    egal($avant + $crees, (int) $pdo->query('SELECT COUNT(*) FROM mot WHERE proprietaire_id IS NULL')->fetchColumn(), 'pas de doublon des mots du manuel');
+    // 駅 (gare) est au manuel et au N5 : un seul mot, dans les deux chapitres.
+    $gare = $pdo->query("SELECT m.id FROM mot m WHERE m.jp_kanji = '[\"駅\"]' AND m.proprietaire_id IS NULL")->fetchAll(PDO::FETCH_COLUMN);
+    egal(1, count($gare), 'un seul « gare »');
+    $chaps = $pdo->query('SELECT chapitre_id FROM mot_chapitre WHERE mot_id = ' . (int) $gare[0])->fetchAll(PDO::FETCH_COLUMN);
+    egal(true, in_array('JLPT_N5', $chaps, true) && count($chaps) >= 2, '« gare » dans le manuel et le JLPT N5');
+});
+
+essai('défi du jour Discord (BL-050) : mots du cours seulement, même tirage le même jour, réponses sous spoiler, webhooks filtrés', function () {
+    $pdo = baseNeuve();
+    $membre = compte($pdo, 'b@x.fr');
+    $membre->enregistrerMot(['fr' => 'secretperso', 'jp_kana' => 'ひみつ']);
+    $r = DefiDiscord::reglages([]);
+    egal(5, $r['nombre']);
+    egal([], $r['webhooks'], 'aucun webhook par défaut');
+    // Pas de chapitre JLPT_N5 dans la base neuve : tout le cours.
+    $candidats = Depot::motsPourDefi($pdo, 'JLPT_N5');
+    egal(true, count($candidats) > 100, 'repli sur tout le cours');
+    foreach ($candidats as $m) {
+        egal(true, !in_array('secretperso', $m['fr'], true), 'jamais un mot de compte');
+    }
+    $a = DefiDiscord::preparer($pdo, $r, '2026-12-03');
+    $b = DefiDiscord::preparer($pdo, $r, '2026-12-03');
+    $c = DefiDiscord::preparer($pdo, $r, '2026-12-04');
+    egal(5, count($a['mots']));
+    egal(array_column($a['mots'], 'id'), array_column($b['mots'], 'id'), 'même jour, mêmes mots');
+    egal(true, array_column($a['mots'], 'id') !== array_column($c['mots'], 'id'), 'autre jour, autres mots');
+    $texte = $a['message']['content'];
+    egal(true, strpos($texte, '03/12/2026') !== false, 'la date');
+    egal(true, strpos($texte, '<https://nihonjo.odyvresse.com/>') !== false, 'le lien');
+    egal(5, substr_count($texte, ' → ||'), 'cinq réponses sous spoiler');
+    egal(['parse' => []], $a['message']['allowed_mentions'], 'aucune mention');
+    // Un chapitre du cours donné : ses mots seulement.
+    $chap = (string) $pdo->query("SELECT c.id FROM chapitre c WHERE c.proprietaire_id IS NULL AND EXISTS (SELECT 1 FROM mot_chapitre mc WHERE mc.chapitre_id = c.id) ORDER BY c.id LIMIT 1")->fetchColumn();
+    $dans = $pdo->prepare('SELECT mot_id FROM mot_chapitre WHERE chapitre_id = ?');
+    $dans->execute([$chap]);
+    $ids = array_map('intval', $dans->fetchAll(PDO::FETCH_COLUMN));
+    foreach (Depot::motsPourDefi($pdo, $chap) as $m) {
+        egal(true, in_array($m['id'], $ids, true), "un mot de $chap");
+    }
+    // Un texte qui imiterait la mise en forme ne sort pas du spoiler.
+    $m = DefiDiscord::message([['fr' => ['a||b'], 'jp_kana' => ['あ'], 'jp_kanji' => []]], '2026-12-03', '');
+    egal(true, strpos($m['content'], 'a\|\|b') !== false, 'spoiler échappé');
+    // Webhooks : seules les adresses Discord en https passent.
+    $ok = 'https://discord.com/api/webhooks/123456/abc_DEF-9';
+    egal([$ok], DefiDiscord::webhooks([$ok, 'http://discord.com/api/webhooks/1/x', 'https://exemple.com/api/webhooks/1/x', '', $ok]));
+    egal([$ok], DefiDiscord::reglages(['defi_discord' => ['webhooks' => $ok, 'nombre' => 99]])['webhooks'], 'une chaîne seule');
+    egal(10, DefiDiscord::reglages(['defi_discord' => ['nombre' => 99]])['nombre'], 'au plus 10 mots');
+});
+
+essai('doublons du cours (BL-060) : base neuve sans mot identique ni sens principal ambigu ; fusion = chapitres réunis, meilleure progression gardée', function () {
+    $pdo = baseNeuve();
+    $cours = $pdo->query('SELECT id, fr, jp_kana, jp_kanji FROM mot WHERE proprietaire_id IS NULL')->fetchAll();
+    $vus = [];
+    foreach ($cours as $m) {
+        $cle = $m['fr'] . $m['jp_kana'] . $m['jp_kanji'];
+        egal(false, isset($vus[$cle]), 'mot en double : ' . $m['fr']);
+        $vus[$cle] = true;
+    }
+    // Le sens posé en question (le premier) n'attend qu'une réponse.
+    $parSens = [];
+    foreach ($cours as $m) {
+        $fr = Depot::decoderListe($m['fr']);
+        $jp = array_merge(Depot::decoderListe($m['jp_kana']), Depot::decoderListe($m['jp_kanji']));
+        $cle = mb_strtolower(trim($fr[0]));
+        foreach ($parSens[$cle] ?? [] as $autre) {
+            egal(true, (bool) array_intersect($autre, $jp), "« {$fr[0]} » attend deux réponses");
+        }
+        $parSens[$cle][] = $jp;
+    }
+    egal(3, (int) $pdo->query("SELECT COUNT(*) FROM mot WHERE proprietaire_id IS NULL AND fr LIKE '[\"ce (%'")->fetchColumn(), 'この, その, あの précisés');
+    $viande = $pdo->query("SELECT mc.chapitre_id FROM mot m JOIN mot_chapitre mc ON mc.mot_id = m.id WHERE m.proprietaire_id IS NULL AND m.fr = '[\"viande\"]' ORDER BY 1")->fetchAll(PDO::FETCH_COLUMN);
+    egal(['kanji_niveau_2', 'vocabulaire_p_45'], $viande, 'viande : un mot, deux chapitres');
+
+    // La fusion rejouée sur un doublon fabriqué, deux comptes, progressions croisées.
+    $a = compte($pdo, 'a@exemple.com');
+    compte($pdo, 'b@exemple.com');
+    $ua = (int) $pdo->query("SELECT id FROM utilisateur WHERE email = 'a@exemple.com'")->fetchColumn();
+    $ub = (int) $pdo->query("SELECT id FROM utilisateur WHERE email = 'b@exemple.com'")->fetchColumn();
+    $garde = (int) $pdo->query("SELECT id FROM mot WHERE proprietaire_id IS NULL AND fr = '[\"eau\"]' ORDER BY id LIMIT 1")->fetchColumn();
+    $pdo->exec("INSERT INTO mot (fr, jp_romaji, jp_kanji, jp_kana, contexte, origine) SELECT fr, jp_romaji, jp_kanji, jp_kana, 'copie', 'cours' FROM mot WHERE id = $garde");
+    $copie = (int) $pdo->lastInsertId();
+    $pdo->exec("INSERT INTO mot_chapitre (mot_id, chapitre_id) VALUES ($copie, 'vocabulaire_p_65')");
+    $ins = $pdo->prepare('INSERT INTO progression (utilisateur_id, mot_id, statut, nb_reussites) VALUES (?, ?, ?, ?)');
+    $ins->execute([$ua, $garde, 'en cours', 2]);
+    $ins->execute([$ua, $copie, 'acquis', 1]);   // A : la copie est plus avancée
+    $ins->execute([$ub, $garde, 'acquis', 5]);
+    $ins->execute([$ub, $copie, 'en cours', 9]); // B : le mot gardé l'est
+    $pdo->exec(Base::NETTOYAGE_COURS);
+    egal(0, (int) $pdo->query("SELECT COUNT(*) FROM mot WHERE id = $copie")->fetchColumn(), 'copie supprimée');
+    egal(1, (int) $pdo->query("SELECT COUNT(*) FROM mot_chapitre WHERE mot_id = $garde AND chapitre_id = 'vocabulaire_p_65'")->fetchColumn(), 'chapitre repris');
+    $prog = $pdo->prepare('SELECT statut, nb_reussites FROM progression WHERE utilisateur_id = ? AND mot_id = ?');
+    $prog->execute([$ua, $garde]);
+    egal(['statut' => 'acquis', 'nb_reussites' => 1], $prog->fetch(), 'A garde son « acquis »');
+    $prog->execute([$ub, $garde]);
+    egal(['statut' => 'acquis', 'nb_reussites' => 5], $prog->fetch(), 'B garde son « acquis »');
+    egal(0, (int) $pdo->query("SELECT COUNT(*) FROM progression WHERE mot_id = $copie")->fetchColumn(), 'pas de progression orpheline');
+    $ids = array_column($a->toutesLesDonnees()['mots'], 'id');
+    egal(true, in_array($garde, $ids, true) && !in_array($copie, $ids, true), 'A voit le mot gardé, plus la copie');
+});
+
+essai('thèmes du cours (BL-061) : ni « nombres », ni « saisons », ni thème de moins de quatre mots ; les mots d’un compte gardent les leurs', function () {
+    $pdo = baseNeuve();
+    $themes = $pdo->query('SELECT mt.thematique, COUNT(*) FROM mot_thematique mt JOIN mot m ON m.id = mt.mot_id
+                            WHERE m.proprietaire_id IS NULL GROUP BY mt.thematique')->fetchAll(PDO::FETCH_KEY_PAIR);
+    foreach (['nombres', 'saisons', 'chiffre'] as $double) {
+        egal(false, isset($themes[$double]), "thème « $double » encore là");
+    }
+    foreach ($themes as $theme => $nb) {
+        egal(true, $nb >= 4, "thème « $theme » : $nb mot(s)");
+    }
+
+    // La fusion rejouée sur une base existante : un mot du cours qui a les
+    // deux thèmes n'en garde qu'un ; le mot d'un compte n'est pas touché.
+    $a = compte($pdo, 'a@exemple.com');
+    $cours = (int) $pdo->query("SELECT id FROM mot WHERE proprietaire_id IS NULL ORDER BY id LIMIT 1")->fetchColumn();
+    $pdo->exec("DELETE FROM mot_thematique WHERE mot_id = $cours");
+    $pdo->exec("INSERT INTO mot_thematique (mot_id, thematique) VALUES ($cours, 'nombres'), ($cours, 'nombre'), ($cours, 'fruit')");
+    $perso = $a->enregistrerMot(['fr' => 'pomme', 'jp_kana' => 'りんご', 'thematiques' => ['fruit', 'nombres']]);
+    $idPerso = (int) $perso['id'];
+    $pdo->exec(Base::FUSION_THEMES);
+    $lire = $pdo->prepare('SELECT thematique FROM mot_thematique WHERE mot_id = ? ORDER BY thematique');
+    $lire->execute([$cours]);
+    egal(['nombre', 'nourriture'], $lire->fetchAll(PDO::FETCH_COLUMN), 'mot du cours');
+    $lire->execute([$idPerso]);
+    egal(['fruit', 'nombres'], $lire->fetchAll(PDO::FETCH_COLUMN), 'mot du compte inchangé');
 });
 
 echo "\n$nbEssais essais réussis.\n";

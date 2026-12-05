@@ -47,6 +47,10 @@ export async function formulaireMot(mot = null) {
         <input type="text" name="jp_romaji" value="${echapper(joindre(mot?.jp_romaji))}" placeholder="mizu" autocapitalize="off" spellcheck="false"></label>
       <label class="champ"><span class="champ-libelle">Contexte</span>
         <input type="text" name="context" value="${echapper(mot?.context || '')}" placeholder="boisson, registre familier…"></label>
+      <label class="champ champ-plein"><span class="champ-libelle">Phrase d’exemple (japonais)</span>
+        <input type="text" name="exemple" lang="ja" value="${echapper(mot?.exemple || '')}" placeholder="水をください。"></label>
+      <label class="champ champ-plein"><span class="champ-libelle">Traduction de la phrase</span>
+        <input type="text" name="exemple_fr" value="${echapper(mot?.exemple_fr || '')}" placeholder="De l’eau, s’il vous plaît."></label>
       <div class="champ champ-plein"><span class="champ-libelle" id="lib-themes">Thèmes</span>
         <div class="etiquettes" data-themes role="group" aria-labelledby="lib-themes">
           <input type="text" list="nihonjo-themes" placeholder="Ajouter un thème" data-nouveau-theme aria-label="Ajouter un thème">
@@ -169,6 +173,8 @@ export async function formulaireMot(mot = null) {
               jp_kanji: lire('jp_kanji'),
               jp_romaji: lire('jp_romaji'),
               context: lire('context'),
+              exemple: lire('exemple'),
+              exemple_fr: lire('exemple_fr'),
               thematiques: [...themes],
               chapitres: motDuCours ? [...chaps] : [...new Set([cleMesMots, ...chaps])],
             });
