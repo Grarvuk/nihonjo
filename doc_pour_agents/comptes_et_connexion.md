@@ -22,6 +22,9 @@ version: "2.0 — 24/10/2026"
 
 # Comptes et connexion
 
+Ce que le site expose en ligne (fichiers publics, 403, `.htaccess`, HTTPS,
+CSP) n'est pas ici : `securite.md`.
+
 ## Le principe
 
 Sur le modèle d'Odyvresse (`odyvresse_all/compte-auth.service.ts`, écrans
@@ -75,12 +78,14 @@ navigateur                                    serveur (PHP)
 | `compte.creer` (POST) | non | l'inscription : l'identité de la requête (jeton Google, identité Discord en attente, adresse du mode dev) devient un compte → `{utilisateur, nouveau}`. Déjà inscrit : simple connexion, `nouveau: false` |
 | `deconnexion` (POST) | non | efface les cookies de session ; toujours un succès. (Google se déconnecte dans le navigateur.) |
 | `discord.attente` | non | l'identité Discord en attente d'inscription (nom, adresse, photo) ou `null` |
+| `essai.mots` (POST) | non | « Essayer sans compte » (BL-046), bouton de l'écran de connexion : des mots du premier chapitre du **cours commun** (`Depot::motsEssai`, statique, `proprietaire_id IS NULL`), lecture seule. Le mode de connexion n'y change rien ; la partie (`vues/essai.js`) n'enregistre rien, ni sur le serveur ni dans le navigateur. Depuis une page publique de vocabulaire (`#/essai?liste=jlpt-n5-N`, BL-067), l'essai prend ses mots dans `donnees/listes_publiques.js` et n'appelle pas cette action |
 | `api/discord.php` | non | les deux étapes de Discord, des **redirections** (pas du JSON) |
 | `moi`, `donnees` | oui | le compte : `id, nom` (affiché : pseudo sinon nom du fournisseur), `nom_fournisseur, pseudo, email, photo, fournisseur, role, cree_le` — jamais l'uid |
 | `compte.profil` | oui | « Mon compte » : le compte + `contenu` (mots, chapitres, acquis, à revoir, kana acquis) |
 | `compte.modifier` (POST `{pseudo}`) | oui | pseudo choisi ; vide = revenir au nom du fournisseur |
 | `compte.supprimer` (POST `{confirmation: 'supprimer'}`) | oui | supprime le compte et tout ce qui est à lui, puis la session. Refusé sur un poste `aucune`, et au dernier administrateur (409) |
 | `comptes.lister`, `comptes.role` (`{id, role}`), `comptes.supprimer` (`{id}`) | administrateur (403 sinon) | « Gérer les comptes ». Pas soi-même par `comptes.supprimer` (« passez par Mon compte ») |
+| `comptes.chiffres` | administrateur (403 sinon) | les chiffres en tête de « Gérer les comptes » (BL-041) : comptes, actifs à 7 et 30 jours, nouveaux de la semaine. Des agrégats seulement, calculés d'après les dates de réponse déjà en base : aucun traceur, aucun cookie |
 
 ## Les règles des comptes (`Comptes::pourIdentite`)
 
@@ -221,10 +226,10 @@ l'activer, seulement l'environnement du processus PHP (essai
 
 | écran | où | quoi |
 |---|---|---|
-| connexion | `afficherConnexion` (`app.js`) | deux groupes, « Se connecter » et « Créer un compte », Google + Discord (s'il est configuré) ; un message en tête (déconnexion, retour de Discord) |
+| connexion | `afficherConnexion` (`app.js`) | d'abord la promesse (BL-014, `PROMESSE` et `CAPTURES`) : « Le compagnon francophone de votre manuel de japonais », pour qui, ce que ça fait, gratuit, et trois captures (`assets/images/presentation/`, refaites par `outils/captures_presentation.py`) ; puis deux groupes, « Se connecter » et « Créer un compte », Google + Discord (s'il est configuré) ; un message en tête (déconnexion, retour de Discord). C'est la page qu'on partage : `index.html` porte la même promesse en `description` et `og:*` |
 | pas encore de compte | `afficherCompteInexistant` | photo, nom, adresse de l'identité ; « Créer mon compte » (`compte.creer`), « Utiliser un autre compte » |
 | Mon compte | `#/compte`, `vues/compte.js` | photo, nom, adresse, rôle, fournisseur, cinq chiffres, pseudo, export / import, se déconnecter, supprimer (avec confirmation) |
-| Gérer les comptes | `#/comptes`, `vues/comptes.js` | administrateur : chaque compte, son contenu, ses dates ; nommer / retirer administrateur, supprimer |
+| Gérer les comptes | `#/comptes`, `vues/comptes.js` | administrateur : quatre chiffres (comptes, actifs à 7 et 30 jours, nouveaux de la semaine), puis chaque compte, son contenu, ses dates ; nommer / retirer administrateur, supprimer |
 | menu du compte | `majMenuCompte` | Mon compte, Importer ou exporter, Gérer les comptes et Sauvegarde complète (administrateur), Se déconnecter |
 
 - `demarrer` : `sante` → `initialiserConnexion` (SDK Firebase ; une panne du

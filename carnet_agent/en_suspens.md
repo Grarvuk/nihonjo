@@ -4,10 +4,145 @@ Ce que j'ai livré sans pouvoir le vérifier, et les défauts soupçonnés qui
 restent **à vérifier**. Le plus récent en haut de chaque section. Quand un
 point est réglé : le barrer (`~~…~~`), dater, dire où.
 
+## Livré sans vérification complète (03/12/2026, page « Pour les professeurs », BL-074)
+
+- `construire_version_prod.bat` copie maintenant `professeurs\` : **non
+  lancé** (comme pour `vocabulaire\`). Page, lien de l'accueil, PDF servi en
+  `application/pdf` : éprouvés par le parcours navigateur (Docker, mode dev),
+  pas en ligne.
+- La fiche A4 (`professeurs/nihonjo-fiche-professeurs.pdf`, 1,4 Mo, une
+  page) n'a été regardée qu'en capture Chromium « print », pas dans un
+  lecteur PDF ni imprimée. Pas de QR code (aucune bibliothèque au projet) :
+  l'adresse est écrite en gros.
+- Le texte de la page et de la fiche est de l'agent, pas relu par José ; il
+  décrit l'écran « Mes groupes » du 03/12 (interro comprise, BL-071).
+
 ⚠️ **Un défaut sûr, trouvé en route et pas corrigé (PÉRIMÈTRE), n'est pas
 noté ici** : il devient un ticket `backlog/todo/BL-NNN.md` (skill `backlog`,
 `CLAUDE.md` § BACKLOG). Un point d'ici qui se confirme passe de même en
 ticket, et se barre ici avec son numéro.
+
+## Livré sans vérification complète (03/12/2026, « Mon année », BL-072)
+
+- Claude Code, 03/12 : essais de l'API (80, dont « mon année ») passés ;
+  captures de `#/annee` et `#/compte` regardées (bureau et téléphone, clair
+  et sombre, 192 jours d’activité semés par un script jetable (Depot::fixerJour + enregistrerResultat)) ;
+  « Télécharger l'image » éprouvé dans Chromium (PNG reçu, console propre).
+  **Pas éprouvé** : « Partager la carte » (`navigator.share` avec fichier :
+  bouton caché sur Chromium de bureau ; à essayer sur un téléphone et dans
+  l'application Android, où le WebView peut ne pas savoir partager un
+  fichier — le bouton reste alors caché, le téléchargement aussi peut y
+  échouer). Le parcours navigateur n'a pas de section « Mon année » ; il
+  s'arrête toujours au `KeyError: 'note'` (plus bas).
+- La carte prend les couleurs du thème affiché (sombre : carte sombre) et
+  les polices de repli si Google Fonts n'a pas chargé (titre rapetissé).
+
+## Livré sans vérification complète (03/12/2026, interro du chapitre, BL-071)
+
+- Claude Code, 03/12 : essais de l'API (79, dont le nouveau « interro du
+  chapitre ») et section « Interro du chapitre » du parcours navigateur
+  passés ; parcours rejoué jusqu'au bout sur une copie qui contourne le
+  `KeyError: 'note'` (plus bas) : console propre, aucun nouvel échec.
+  Captures regardées (bureau clair, téléphone sombre : panneau, question,
+  bilan, puce, groupe). Migration 17 jamais jouée sur la base en ligne.
+- « carte Paires : 9 paires » (section Accueil, AVANT l'interro) a échoué
+  une fois sur trois passages : au hasard, à surveiller.
+- Choix faits sans José : chaque réponse de l'interro compte aussi pour la
+  progression (comme Français → japonais) ; une interro abandonnée n'a pas
+  de note ; le responsable voit les notes SANS nom (comme le bilan BL-017) —
+  avec un seul membre, la note est donc la sienne (dit dans
+  `legal/confidentialite.html`).
+
+## Livré sans vérification complète (03/12/2026, mots nouveaux par jour, BL-070)
+
+- Claude Code, 03/12 : essais de l'API (78, dont le nouveau) et section
+  « mots nouveaux » du parcours navigateur passés. Le parcours s'arrête
+  toujours au `KeyError: 'note'` (homonymes du cours, voir BL-067 plus bas) :
+  rien après « Corrections » n'a été rejoué. Pas de capture de l'accueil
+  (ligne « N / 10 mots nouveaux » sous l'objectif) au téléphone ni en sombre.
+- Le compte compte une réponse sur un mot « non acquis » : un mot remis à
+  « Nouveau » à la main dans la liste se redécouvre (compte de nouveau).
+  Voulu (le plus simple), à revoir si José le trouve gênant.
+
+## Livré sans vérification complète (03/12/2026, pages publiques JLPT N5, BL-067)
+
+- `construire_version_prod.bat` copie maintenant `vocabulaire\`,
+  `robots.txt` et `sitemap.xml` : **non lancé** (il vide `version_prod\` et
+  ouvre l'explorateur). Les pages, le lien de l'accueil et l'essai sur une
+  liste sont éprouvés par le parcours navigateur (Docker, mode dev) ; pas en
+  ligne, ni le sitemap soumis à Google (Search Console : José).
+- Les traductions publiées sont celles de l'agent, **pas encore relues**
+  (BL-064) : relancer `python outils/jlpt/generer_pages_publiques.py` après.
+- Le parcours navigateur échoue AILLEURS, sans lien avec BL-067 (vu le 03/12
+  sur la copie de travail) : « “Aucun” sur Vocabulaire retire 692 mots »
+  (1028 → 342 : le cours a changé avec BL-060/061 ?) et un `KeyError: 'note'`
+  dans « Corrections, choix de lecture, dictée » (`juge['homo']['note']`),
+  qui arrête le parcours. À vérifier : le test ou le code ?
+
+## Livré sans vérification complète (03/12/2026, thèmes du cours, BL-061)
+
+- La migration 15 (`Base::FUSION_THEMES`) a été jouée sur une COPIE de la
+  base du poste (v12 → v15 : 91 → 60 thèmes du cours, « nombre » 44 mots,
+  « saison » 8, les 151 « pokemon » d'un compte intacts) et sur une base
+  neuve, **jamais sur la base en ligne**. Un thème du cours ajouté en ligne
+  depuis (un import JLPT avec « nombres ») y sera fusionné aussi ; un mot
+  d'un compte garde ses thèmes, même « nombres ».
+- Le choix des thèmes d'arrivée (« banque » → « argent », « vie » →
+  « humain », « écriture » → « études »…) est celui d'un agent, **non relu
+  par José** ; la table est dans `Base::FUSION_THEMES`.
+
+## Livré sans vérification complète (03/12/2026, doublons du cours, BL-060)
+
+- La migration 14 (`Base::NETTOYAGE_COURS`) a été jouée sur une COPIE de la
+  base du poste (v12 → v14 : 6 doublons fusionnés, 77 sens précisés, rien
+  d'orphelin) et sur une base neuve, **jamais sur la base en ligne**. Elle s'y
+  jouera à la première requête après la mise en ligne. Un mot du cours que
+  José aurait corrigé à la main en ligne n'est pas touché (chaque ligne vise
+  le sens ET les kana d'origine) : il peut donc rester un sens ambigu en
+  ligne. Vérifier après la mise en ligne : « ce » doit valoir trois mots
+  précisés (« ce (près de moi) »…), « viande » un seul mot, deux chapitres.
+- Les 77 précisions (« (kanji) », « (près de toi) », sens remis en tête)
+  sont le choix d'un agent, **non relues par José**.
+- Les fichiers `outils/jlpt/import_jlpt_*.json` ont été régénérés pour
+  reprendre les sens corrigés : ils reconnaissent les mots corrigés (essai
+  « chapitres JLPT »). Une copie d'AVANT le 03/12 importée maintenant
+  recopierait les mots dont le sens a changé (BL-064 : importer ceux du
+  dépôt).
+
+## Livré sans vérification complète (03/12/2026, jeu des kana « Choisir », katakana étendus, BL-056)
+
+- Éprouvé par le parcours navigateur (Chromium du conteneur Playwright,
+  bureau) mais **jamais regardé** : ni capture du sens « Choisir » (tuiles
+  `.tuiles-kanji` dans `jeu_kana.js`), ni du tableau des katakana étendus
+  (lignes à une seule case : sh, j, ch), ni du clavier de kana à sept
+  rangées de petits kana, au téléphone comme au bureau, thème sombre compris.
+
+## Livré sans vérification complète (03/12/2026, défi du jour Discord, BL-050)
+
+- `api/defi_discord.php` n'a jamais écrit dans un vrai salon : aucun webhook
+  disponible. `DefiDiscord::envoyer` (POST JSON, réponse 204 attendue) et le
+  rendu du message (spoilers, échappement `\|`) ne sont vérifiés que par les
+  essais et `--essai`. La tâche planifiée d'OVH (chemin
+  `www/nihonjo/api/defi_discord.php`, version de PHP, fuseau horaire de
+  `date()`) n'a jamais été créée. `doc_pour_agents/defi_discord.md`.
+
+## Livré sans vérification complète (02/12/2026, photo d'une page de manuel, BL-048)
+
+- Le texte « Une page de mon manuel » de `vues/importer.js`
+  (`morceauxPrompt`, `source: 'photo'`) n'a jamais été donné à une vraie
+  IA avec une vraie photo : rien ne prouve qu'elle relève toute la page ni
+  qu'elle traduit en français un manuel en anglais. L'exemple illustré
+  (`.page-manuel`) n'a été regardé qu'en grand écran et en thème clair.
+
+## Livré sans vérification complète (02/12/2026, import d'un tableau, BL-031)
+
+- Le bloc « quelle colonne contient quoi » de `vues/importer.js`
+  (`.tableau-colonnes`) n'a pas été regardé en capture : largeur au
+  téléphone (il défile en largeur), thème sombre. Parcours et essais Node
+  passent.
+- Jamais essayé sur un vrai export Anki ni un CSV d'Excel français (qui
+  sort en Windows-1252, pas en UTF-8 : les accents seraient abîmés ;
+  `choisirFichierTexte` lit en UTF-8).
 
 ## Livré sans vérification complète (25/10/2026, version de production, application Android)
 
@@ -83,9 +218,11 @@ ticket, et se barre ici avec son numéro.
 |---|---|---|
 | ~~12/11~~ | ~~`tests/parcours_navigateur.py`, « choix de lecture réussi : en cours »~~ | **→ BL-057, 30/11.** ~~**échec au hasard** (1 fois sur 2 le 12/11, sans lien avec le changement du jour) : le test retrouve le mot par son kanji (`next(… jp_kanji[0] == kanji)`) ; si deux mots du cours ont le même kanji (les 7 doublons), il lit la progression de l'autre. Relancer ; remède : retrouver le mot par son id (exposé par la feuille)~~ |
 | ~~26/10~~ | ~~jeu des kanjis~~ | **→ BL-058, 30/11.** ~~**pas d'état « à rafraîchir »** pour les kanjis (les mots l'ont) : un kanji acquis le reste. Et les sens de la liste v1 (« Sujet / Titre / Problème »…) n'ont pas été relus ; ceux de KANJIDIC2 (186 kanjis « plus loin ») non plus. À reprendre si José signale un sens étrange : la liste v1 ou `SENS_MANQUANTS`, puis `outils/generer_kanjis.py`~~ |
+| ~~30/11~~ | ~~parcours, section Kana (`tests/parcours_navigateur.py`)~~ | **Réglé le 03/12 (BL-057).** ~~« autre alphabet : en cours, série à zéro (jamais acquis ainsi) » a échoué une fois sur deux passages (BL-018, lot sans rapport : « Mon compte ») puis a passé. Instable comme « choix de lecture » ; à surveiller avant d'en faire un ticket~~ Cause : le test relisait la progression avant que `progression.resultat` ait répondu (la correction s'affiche d'abord) ; `progression_apres` attend l'écriture |
+| 30/11 | accueil, anneaux au téléphone (`.progres-texte`, `nihonjo.css`) | vu sur une capture de BL-016 (390 px, progressions simulées) : « 31 acquis sur 1 034 » ne tient pas dans sa colonne (`white-space: nowrap`) et chevauche le texte de l'anneau voisin. Avec un compte neuf (« 0 acquis sur 1 034 ») c'est déjà juste. À vérifier sur le téléphone de José avant d'en faire un ticket |
 | 26/10 | jeu des kanjis, sur appareil | joué au navigateur de test seulement (bureau, téléphone simulé) ; pas encore sur le téléphone de José ni dans l'application Android |
 | ~~23/10~~ | ~~`tests/parcours_navigateur.py`, « Exercice Français → japonais »~~ | **→ BL-057, 30/11.** ~~**échec au hasard** (vu 1 fois sur 3 le 23/10 au soir) : `mot_affiche` prend le premier mot dont le sens affiché correspond ; si le mot tiré partage son sens avec un autre (les 73 sens en double, ci-dessous), la réponse envoyée est celle de l'autre et l'exercice la refuse. Défaut du test, révélateur du défaut des données. Relancer ; remède durable : celui des homonymes ci-dessous. **Réglé le 25/10** : l'homonyme est accepté (`homonymes`, `exercice.js`)~~ |
-| ~~23/10~~ | ~~chapitres~~ | **→ BL-059, 30/11.** ~~deux chapitres d'un compte peuvent ne différer que par la casse (« Animaux » / « animaux ») : `cleParNom` compare à l'exact. Seul « Mes mots » est protégé quelle que soit la casse (`Depot::estNomReserve`)~~ |
+| ~~23/10~~ | ~~chapitres~~ | **→ BL-059, 30/11 ; corrigé le 03/12.** ~~deux chapitres d'un compte peuvent ne différer que par la casse (« Animaux » / « animaux ») : `cleParNom` compare à l'exact. Seul « Mes mots » est protégé quelle que soit la casse (`Depot::estNomReserve`)~~ |
 | 23/10 | données | « Remplacer mes mots » (mode `ecraser`) n'a plus de bouton : la nouvelle page d'import ne fait qu'ajouter. Le mode reste dans l'API (`import.mots`) si José le redemande |
 | ~~22/10~~ | ~~données du cours (amorce)~~ | **→ BL-060, 30/11.** ~~**73 sens français en double** (« eau » ×2, « ce, cette » ×3, « poisson », « maintenant »…). En « Français → japonais », seule l'écriture du mot tiré est acceptée : « ce, cette » attend この, その ou あの selon le tirage, et seul le contexte les distingue. Hérité de la v1. **Réglé le 25/10 pour l'exercice** : les écritures des mots de même sens principal sont acceptées (`MODES['fr-jp'].autresReponses`), avec une note. Les données, elles, ont toujours leurs doublons~~ |
 | ~~22/10~~ | ~~données du cours~~ | **→ BL-060, 30/11.** ~~**7 mots strictement identiques** (mêmes sens, kana, kanji) dans deux chapitres : gardés séparés à l'amorce, par fidélité à la v1. Leur progression est donc séparée. Fusionner = les rattacher aux deux chapitres et supprimer le doublon~~ |

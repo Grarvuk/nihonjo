@@ -95,6 +95,14 @@ plus, puis l'accueil réveille la carte Dictée. Sans voix : Dictée grisée
 (« pas de voix japonaise »), bouton « Écouter » de la correction grisé avec
 son explication. On fait lire le **kana** (un kanji peut être mal lu).
 
+**La phrase d'exemple** (BL-049, 02/12/2026) : un mot qui en a une
+(`exemple`, et `exemple_fr` pour la traduction) la montre sous la
+correction, quel que soit l'exercice (`afficherCorrection`, bloc
+`.correction-exemple`), avec un bouton « Écouter la phrase d'exemple »
+(`data-ecouter-exemple`) qui la fait lire telle qu'écrite. Rien n'est lu
+tout seul : la voix ne parle que sur un clic. Jamais avant la réponse —
+la phrase contient le mot.
+
 ### Différences voulues avec la v1
 
 | v1 | v2 | pourquoi |
@@ -167,10 +175,26 @@ renvoie dans `progression.statut` ; `definirStatut` le refuse. Les curseurs
 réussi avant l'heure est revalidé, sans changer de palier. Raté, il retombe
 « à revoir » et tout recommence.
 
+**Mots difficiles** (BL-047, schéma v10, à la manière des « sangsues »
+d'Anki) : `progression.difficulte` gagne un à chaque échec (tout exercice,
+« Passer » compris) et perd un à chaque **rafraîchissement réussi** (un mot
+« à rafraîchir » réussi en rappel ou production). À `SEUIL_DIFFICILE` (3), le
+mot est difficile : l'API le dit (`progression.difficile`, calculé au
+serveur — le navigateur ne compare pas au seuil) et, acquis, il revient plus
+vite (`DELAIS_DIFFICILE` : 2, 4, 7, 15 puis 30 jours, au lieu de
+`DELAIS_RAFRAICHIR`). Un état posé à la main ne touche pas la difficulté.
+Sur l'accueil, le chapitre **virtuel** « Mots difficiles » (section « À
+travailler », seulement s'il y en a) les rassemble : clé `@difficiles`
+(`CHAPITRE_DIFFICILES`, `etat.js` — « @ » en tête, aucune vraie clé ne peut
+la porter), **décoché par défaut** (coché, il vaut `true` dans
+`chapitres_coches`, à l'inverse des vrais chapitres). Coché, il ajoute à la
+sélection les mots difficiles de tous les chapitres. Sa note conseille un
+moyen mnémotechnique (noté dans le contexte, pour ses propres mots).
+
 Ce que voit le navigateur : `statut`, `nb_reussites`, `nb_echecs`,
 `derniere_revision`, `serie`, `production` (information : plus aucune règle
 ne l'exige), `acquis_le`, `valide_le`, `rafraichissements`,
-`prochaine_revision`. Dans la liste, le titre du badge les dit en clair
+`prochaine_revision`, `difficulte`, `difficile`. Dans la liste, le titre du badge les dit en clair
 (« Acquis le 1 octobre 2026, à rafraîchir à partir du 8 octobre 2026 »,
 `titreProgression`). Sur l'accueil, « N acquis sur M » compte acquis et à
 rafraîchir (`compterStatuts(…).appris`).
@@ -178,6 +202,21 @@ rafraîchir (`compterStatuts(…).appris`).
 `tirerPrioritaires` (`etat.js`) : à revoir (mélangés), à rafraîchir **les
 plus anciens d'abord** (`valide_le`), en cours, nouveaux, acquis (les plus
 anciens d'abord).
+
+**Plafond de mots nouveaux par jour** (03/12/2026, BL-070) : le tirage ne
+prend pas plus de `nouveauxRestants()` mots « non acquis » — le plafond
+(préférence `nouveaux_jour`, 10 par défaut, 0 permis, second « changer » de
+l'accueil) moins les mots déjà découverts aujourd'hui. Le compte se fait
+**au serveur** : `progression.resultat` sur un mot encore « non acquis »
+ajoute un à `activite_jour.nb_nouveaux` ; la série (`serie`) renvoie
+`nouveaux` et `nouveaux_max`, et `majProgression(…, { reponse: true })`
+tient la copie à jour entre deux relectures. Les mots dus passent toujours
+devant ; plafond atteint, la session se complète de mots déjà vus, le grand
+bouton ne conseille plus de découvrir (« 10 nouveaux mots aujourd'hui :
+c'est assez, révisez ceux d'hier »), et l'accueil le dit sous l'objectif.
+Le grand bouton tire deux fois (les mots du conseil, puis le complément) :
+le second tirage reçoit ce que le premier a laissé (`permis`). L'écriture
+n'est pas plafonnée (elle ne touche pas la progression).
 
 À la migration 6, les acquis gardent leur état, acquis et validés à leur
 dernière réussite, « à rafraîchir » 7 jours après ; un « en cours » garde
@@ -209,6 +248,48 @@ barre « 7 / 10 mots aujourd'hui ». Tout se calcule **au serveur**
 L'accueil affiche la série arrivée avec `donnees`, puis la relit
 (`rafraichirSerie`) : les réponses données depuis le chargement y sont.
 
+### « Mon année » : le bilan et le calendrier d'activité (03/12/2026, BL-072)
+
+Les mêmes compteurs `activite_jour` donnent, sans rien stocker de plus, le
+bilan d'une année civile (`Depot::monAnnee`, action `annee`, vue
+`#/annee`) et le calendrier des douze derniers mois de « Mon compte ».
+L'année est celle en cours, sauf en janvier : l'année qui vient de finir.
+
+- **Plus longue suite** : jours de suite avec au moins une réponse. Ce
+  n'est PAS la série de l'accueil (ni objectif ni jour de repos) : un bilan
+  se lit sans règle à expliquer, et le changement d'objectif ne le réécrit pas.
+- **Mots acquis** : `progression.acquis_le` dans l'année (un mot oublié puis
+  réacquis compte à sa dernière acquisition).
+- **Chapitre le plus travaillé**, **kanji le plus raté** : `progression` et
+  `kanji_progression` n'ont pas d'historique ; on prend les mots (kanjis)
+  revus dans l'année (`derniere_revision`, UTC) et leurs compteurs
+  **cumulés**. « Mes mots », qui contient tous les mots du compte, est écarté.
+- Teinte d'un jour (`niveauActivite`, `composants.js`) : 1–4, 5–9, 10–19,
+  20 réponses et plus ; une seule couleur (`--acquis`) plus ou moins opaque.
+- La carte à partager (1080 × 1350) est dessinée dans un `<canvas>` aux
+  couleurs du thème affiché, sans nom ni adresse ; partagée
+  (`navigator.share`, si le navigateur sait partager un fichier) ou
+  téléchargée. Rien n'en est gardé dans le navigateur (règle 11).
+
+### La prévision des révisions (30/11/2026, BL-016)
+
+Sous les anneaux, « À revoir bientôt · Demain 8 mots, cette semaine 35 » et
+une frise de sept barres, d'aujourd'hui à J+6 (idée des « review forecasts »
+de Bunpro et d'Anki : rendre visible la répétition espacée). Calcul dans le
+navigateur, sur la copie des mots du compte (`previsionRevisions`,
+`etat.js` ; rendu `prevision`, `vues/reviser.js`) :
+
+- aujourd'hui : les « à revoir » et « à rafraîchir », plus un acquis dont
+  `prochaine_revision` est arrivée depuis la lecture de la base ;
+- J+1 à J+6 : les acquis dont `prochaine_revision` tombe ce jour-là ; « en
+  cours » et nouveaux n'ont pas de date, ils n'y sont pas ;
+- tous les mots du compte, pas seulement les chapitres cochés ;
+- jour **local** (comme `rappels.js`), quand le serveur compte en jour de
+  Paris : l'écart ne joue qu'hors de France.
+
+Pas de clic sur un jour (prévu par le ticket « au début »). Tout à zéro :
+« Rien à revoir cette semaine ».
+
 Couleurs : `--rafraichir` (lavande) et `--encours` (bleu ciel) à côté de
 `--acquis`, `--revoir`, `--nouveau` ; barres, badges, pastilles, anneau de
 l'accueil (`--part-rafraichir`, `--part-encours`).
@@ -218,7 +299,9 @@ l'accueil (`--part-rafraichir`, `--part-encours`).
 - `lancerSession(mode, mots, limite)` : `limite` > 0 → tirage au hasard de
   `limite` mots ; ≤ 0 → les mots dans l'ordre donné (`tirerPrioritaires`).
   Garde la session en mémoire du module et ouvre `#/exercice`.
-- `afficherMot` crée une **feuille neuve** par mot (`article[data-feuille]`)
+- `afficherMot` crée une **feuille neuve** par mot (`article[data-feuille]`,
+  qui porte l'id du mot posé dans `data-mot-id` : les essais le lisent,
+  BL-057)
   et la substitue à l'ancienne : réutiliser la feuille empilait les
   écouteurs (un « Suivant » sautait plusieurs mots). Conséquence : tout ce
   qui vit plus longtemps qu'un mot (l'écouteur clavier `surTouche`) relit la
@@ -228,6 +311,30 @@ l'accueil (`--part-rafraichir`, `--part-encours`).
 - « Arrêter » après au moins une réponse → bilan partiel ; sinon retour.
 - Sur téléphone, le champ ne prend pas le focus tout seul : le clavier du
   système masquerait la question (`matchMedia('(pointer: fine)')`).
+
+## L'interro du chapitre (`lancerInterro`, 03/12/2026, BL-071)
+
+Un mode « examen » pour l'élève qui prépare l'interro du lendemain.
+
+- Écran Réviser, panneau de la sélection : « Interro du chapitre », un choix
+  parmi les chapitres **cochés** qui ont des mots (pas « Mots difficiles »),
+  la dernière note, et « Faire l'interro (N mots) ». La liste n'est refaite
+  que si les chapitres cochés changent (règle n° 6 : `rendreInterro`).
+- `lancerInterro(cle, mots)` : une session Français → japonais (`fr-jp`)
+  sur **tous** les mots du chapitre, une fois, mélangés ; `session.interro`
+  la distingue. Sans aide (ni contexte, ni badge d'état), sans score ni
+  pastilles ○/× (`pas-fait`), sans correction : la réponse part et le mot
+  suivant vient (« Je ne sais pas » au lieu de « Passer »). Le rōmaji reste
+  refusé avant correction ; homonymes et autre alphabet comptent juste,
+  comme `juger` le dit. Chaque réponse compte pour la progression, comme en
+  Français → japonais.
+- « Abandonner l'interro » : pas de note, rien d'enregistré.
+- Fin (`afficherBilanInterro`) : `interro.resultat` garde la note (la
+  dernière par chapitre, table `interro`), la carte du chapitre l'affiche
+  (« Interro : 14,5/20 »), puis la liste des ratés et « Réviser les ratés »
+  (une session `fr-jp` ordinaire, avec correction).
+- Groupes : le responsable voit, par chapitre, les dernières notes des
+  membres sur leur copie et leur moyenne, sans nom (`vues/groupes.js`).
 
 ## L'écriture (`vues/ecriture.js`)
 
@@ -242,17 +349,36 @@ progression** (comme en v1).
 
 ## Le jeu des kana (`assets/js/vues/jeu_kana.js`)
 
-Deux sens (réglage `sens`, 25/10) : **lire** — un caractère s'affiche en
-grande case, on écrit sa lecture en rōmaji ; **écrire** — la lecture
+Trois sens (réglage `sens`) : **lire** (25/10) — un caractère s'affiche en
+grande case, on écrit sa lecture en rōmaji ; **écrire** (25/10) — la lecture
 s'affiche en grand, on écrit le caractère, clavier de kana ouvert sur le bon
-alphabet (un hiragana pour un katakana demandé est faux). Les deux sens
-écrivent dans les mêmes compteurs du caractère (`kana.resultat`).
+alphabet (un hiragana pour un katakana demandé est faux) ; **choisir**
+(03/12, BL-056) — la lecture s'affiche, on touche le caractère parmi quatre
+tuiles (`tuilesPour` : trois leurres du même alphabet, pris d'abord dans la
+sélection jouée, puis dans tout l'alphabet ; style des tuiles de « Mots à
+trous (kanji) », `.tuiles-kanji`). Une mauvaise tuile se grise. Les trois
+sens écrivent dans les mêmes compteurs du caractère (`kana.resultat`).
 **Erreurs illimitées** : le caractère reste tant qu'il n'est pas trouvé ;
-« Je ne sais pas » montre la lecture, qu'il faut alors recopier.
+« Je ne sais pas » montre la lecture (ou la bonne tuile), qu'il faut alors
+recopier (ou toucher).
+
+Quand la lecture est affichée (écrire, choisir), deux caractères peuvent se
+lire pareil : じ et ぢ (« ji »), ヲ et ウォ (« wo »). `memeLecture` les
+donne : « écrire » les accepte tous, « choisir » n'en prend aucun comme
+leurre.
+
+**Les katakana étendus** (BL-056) : ファ, ティ, ヴ… pour les mots
+empruntés. Ils n'ont pas de hiragana : un groupe à part, `etendus`
+(`katakanaSeulement: true`, cases `hira: null`, lignes `xv`, `xf`…), que
+`caracteres` ne donne jamais en hiragana. La page ne montre leur tableau
+qu'en « Katakana » et « Les deux » ; le jeu les propose dans ses lignes, et
+dit « Aucun caractère » s'ils sont seuls choisis en hiragana. Le clavier de
+kana a une rangée de plus (petites voyelles ぃぅぇぉ, ゔ / ヴ) pour les
+écrire.
 
 | point | règle | où |
 |---|---|---|
-| données | hiragana + lectures dans `GROUPES` ; katakana déduit par décalage Unicode (`versKatakana`) | `assets/js/donnees/syllabaires.js` |
+| données | hiragana + lectures dans `GROUPES` ; katakana déduit par décalage Unicode (`versKatakana`) ; katakana étendus : groupe `etendus`, katakana seul | `assets/js/donnees/syllabaires.js` |
 | lectures acceptées | Hepburn d'abord (affichée), puis variantes : si, ti, tu, hu, zi, di, du, wo/o, nn, sya, tya, zya, jya… | `GROUPES` |
 | comparaison | `normaliserRomaji` : NFKC, minuscules, sans espace / apostrophe / tiret / point | `jeu_kana.js` |
 | ordre | les caractères pas encore acquis d'abord, puis les acquis, chaque paquet mélangé (`tirer`) | `jeu_kana.js` |
@@ -302,7 +428,7 @@ kun (radical · terminaison), les mots du compte qui l'emploient, et
 | Reconnaître | le sens | le kanji parmi 4 (leurres de traits voisins, jamais de même sens) | `choix` (reconnaissance) |
 | Mélangé | — | pour chaque kanji, la facette dont la série est la plus courte | `sens` ou `lecture` |
 
-Tirage : à revoir, en cours, nouveaux, acquis (mélangés dans chaque
+Tirage : à revoir, à rafraîchir, en cours, nouveaux, acquis (mélangés dans chaque
 paquet), 10, 20 ou tous. Une réponse par question, puis la correction (sens,
 on, kun, deux mots du compte) ; un raté revient une fois 3 à 6 questions
 plus loin ; bilan avec « Rejouer les ratés ».
@@ -313,9 +439,16 @@ plus loin ; bilan avec « Rejouer les ratés ».
 |---|---|
 | fausse ou « Je ne sais pas » | `a revoir` ; la série de la facette repart à 0 (raté en `choix` : celle du sens) |
 | juste en `choix` | `en cours` au plus ; séries inchangées ; un acquis le reste |
-| juste en `sens` / `lecture` | série de la facette + 1 ; **acquis quand les deux séries atteignent 2** (`SERIE_POUR_ACQUIS`) ; `acquis_le` = aujourd'hui |
+| juste en `sens` / `lecture` | série de la facette + 1 ; **acquis quand les deux séries atteignent 2** (`SERIE_POUR_ACQUIS`) ; `acquis_le` = aujourd'hui, retour dans 7 jours (`prochaine_revision`) |
+| juste en `sens` / `lecture` sur un acquis | il s'éloigne : `prochaine_revision` = aujourd'hui + délai ; s'il était « à rafraîchir », un rafraîchissement de plus (7, 15, 30, 60, 120 jours : `DELAIS_RAFRAICHIR`, comme les mots) |
 
-Pas d'état « à rafraîchir » pour les kanjis (pas encore). Un 4e anneau sur
+**« À rafraîchir »** (BL-058, schéma v12, 02/12/2026) : comme pour les mots,
+un kanji acquis dont `prochaine_revision` est arrivée. **Calculé** à la
+lecture (`Depot::formaterKanji`), jamais écrit dans `statut` ; le navigateur
+le reçoit tel quel (`etatKanji`). Il est compté comme su (`compterKanjis` :
+`appris` = acquis + à rafraîchir), passe juste après les « à revoir » au
+tirage, a sa couleur dans la grille et la légende. Pas de « difficulté »
+pour les kanjis : toujours les délais ordinaires. Un 4e anneau sur
 l'accueil, « Kanjis des chapitres choisis » (la 1re année si aucun), et
 trois cartes « Kanji » qui lancent le jeu sur ce même groupe.
 

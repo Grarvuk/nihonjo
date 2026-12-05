@@ -177,3 +177,88 @@ clé secrète (pas un compte Google : son jeton expire en une heure), le range
 dans OneDrive et garde les 30 derniers. `sauvegarder_production.bat verifier`
 fait une restauration d'essai sur une copie. À mettre en place une fois par
 José (la clé sur le serveur) : `doc_pour_agents/sauvegarde.md`.
+
+## 14. Les chapitres « JLPT N5 » et « JLPT N4 », prêts à importer (30/11)
+
+BL-045 : Nihonjo ne servait qu'à qui a le manuel. Le vocabulaire des niveaux
+N5 (717 mots) et N4 (668) est traduit en français dans `outils/jlpt/`, d'après
+des listes libres (Jonathan Waller, CC BY, par open-anki-jlpt-decks, MIT), avec
+les fichiers d'import (`import_jlpt_*.json`) et de relecture
+(`relecture_jlpt_*.csv`). Les mots que le manuel a déjà sont repris tels quels :
+l'import les range dans le chapitre JLPT sans les recopier. Une fois les
+chapitres dans le cours, l'accueil propose « Pas de manuel ? Commencez par le
+JLPT N5 », et la source est citée sous la catégorie. Reste à José : relire les
+traductions puis importer (BL-064). Le détail :
+`doc_pour_agents/donnees_et_migration.md`.
+
+## 15. Essayer sans compte (30/11)
+
+BL-046 (tour de contrôle, proposition n° 189, inspirée de Quizlet et Duolingo) :
+un visiteur devait confier son compte Google ou Discord avant de voir quoi que
+ce soit. L'écran de connexion a maintenant « Essayer sans compte » : dix
+questions sur le premier chapitre du cours (le mot japonais, son sens à choisir
+parmi quatre), puis un bilan qui dit « Créez votre compte pour garder vos
+progrès » et ramène à la connexion. Les mots viennent d'une action publique en
+lecture seule, `essai.mots`, bornée au cours commun ; rien n'est enregistré, ni
+sur le serveur ni dans le navigateur. Le détail : `doc_pour_agents/api.md`.
+
+## 16. Les mots souvent ratés reviennent plus vite (30/11)
+
+BL-047 (tour de contrôle, proposition n° 190, inspirée d'Anki et de Gogaku) :
+la répétition espacée traitait tous les mots de la même façon, et un mot dur
+revenait aussi tard qu'un mot facile. Chaque mot compte maintenant ses échecs
+(moins un à chaque rafraîchissement réussi, schéma v10) ; à trois, il est
+« difficile » : une fois acquis, il revient au bout de 2, 4, 7, 15 puis 30
+jours au lieu de 7, 15, 30, 60 et 120. Sur l'accueil, une section « À
+travailler » propose le chapitre « Mots difficiles » (décoché par défaut) pour
+les réviser à part, avec le conseil de leur inventer un moyen mnémotechnique.
+Au départ, la difficulté reprend les échecs déjà comptés, bornés à trois. Le
+détail : `doc_pour_agents/exercices.md`, « Mots difficiles ».
+
+## 17. L'écran d'arrivée dit ce qu'est Nihonjo (30/11)
+
+BL-014 (tour de contrôle, proposition n° 3) : qui arrivait sans compte ne
+voyait qu'« Révisions de vocabulaire japonais » et des boutons de connexion ;
+l'origine du vocabulaire n'était dite qu'au survol d'un chapitre. L'écran de
+connexion commence maintenant par la promesse : « Le compagnon francophone de
+votre manuel de japonais », pour les francophones qui suivent un manuel ou un
+cours, le vocabulaire de chaque chapitre déjà saisi, corrigé en français et
+révisé au bon moment, gratuit et sans abonnement ; puis trois captures
+(l'accueil, une correction, le lexique). C'est la page à partager (BL-015) :
+le lien porte la même phrase. Le manuel n'est pas nommé tant que ses droits
+ne sont pas vérifiés. Le détail : `doc_pour_agents/comptes_et_connexion.md`.
+
+## 18. L'accueil annonce les révisions de la semaine (30/11)
+
+BL-016 (tour de contrôle, proposition n° 6, inspirée de Bunpro et d'Anki) :
+la répétition espacée travaillait sans se montrer ; on ne savait pas combien
+de mots reviendraient demain. Sous les anneaux de progression, l'accueil dit
+maintenant « Demain 8 mots, cette semaine 35 », avec une barre par jour pour
+les sept prochains jours : aujourd'hui les mots à revoir et à rafraîchir,
+ensuite les mots acquis dont la date de rafraîchissement tombe ce jour-là.
+Le détail : `doc_pour_agents/exercices.md`, « La prévision des révisions ».
+
+## 19. Les groupes : un professeur donne ses chapitres à sa classe (30/11)
+
+BL-017 (tour de contrôle, proposition n° 8) : un professeur ou une
+association n'avait aucun moyen de donner les mêmes chapitres à tous ses
+élèves, ni de voir où ils en étaient. Dans le menu du compte, « Mes groupes »
+permet de créer un groupe : il reçoit un code de huit caractères (« 9C26-LA3Q »)
+et l'on y range des chapitres, les siens ou ceux du cours. L'élève qui entre
+le code reçoit aussitôt une copie de ces chapitres dans son compte, puis
+ceux ajoutés plus tard à sa visite suivante ; il les garde s'il quitte le
+groupe. Le responsable voit, chapitre par chapitre, combien de membres l'ont
+reçu et quelle part des mots est acquise dans le groupe, sans aucun nom.
+Schéma v11. Le détail : `doc_pour_agents/api.md` et `schema_bdd.md`.
+
+## 20. « Soutenir Nihonjo » : gratuit, sans abonnement, un don libre (30/11)
+
+BL-018 (tour de contrôle, proposition n° 9) : en plus des publicités de
+l'application, offrir de soutenir Nihonjo sans jamais fermer un exercice
+derrière un paiement. « Mon compte » a maintenant une section « Soutenir
+Nihonjo » : tout est gratuit et sans abonnement, et le restera ; sur le site,
+un bouton « Faire un don » ouvre une page de dons, dès que José en aura une
+(`assets/js/config_soutien.js`, BL-065). Pas de bouton dans l'application
+Android : Google Play y interdit les paiements extérieurs. L'achat unique
+« sans publicité » attend Google Play Billing et la Play Console. Le
+pourquoi : `doc_pour_agents/decisions/D-003-gratuit-sans-abonnement-et-dons.md`.

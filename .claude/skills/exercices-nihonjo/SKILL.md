@@ -61,7 +61,10 @@ le cas d'une question par mot.
 - **Les kanjis ont leur progression** (`kanji_progression`, action
   `kanji.resultat`, schéma v7) : un caractère n'est pas un mot, jamais dans
   `progression`. Acquis = sens ET lecture réussis deux fois de suite ;
-  `choix` (reconnaître) mène au plus à « en cours ». `donnees/kanjis.js`
+  `choix` (reconnaître) mène au plus à « en cours ». Depuis BL-058
+  (schéma v12), un kanji acquis passe aussi « à rafraîchir » à sa
+  `prochaine_revision`, calculé par `Depot::formaterKanji` comme pour les
+  mots. `donnees/kanjis.js`
   est fabriqué par `outils/generer_kanjis.py` : corriger le script ou la
   liste v1, puis relancer.
 - **« à rafraîchir » est calculé, pas stocké** : un acquis dont
@@ -93,8 +96,13 @@ Référence : `doc_pour_agents/exercices.md`, section « Le jeu des kana ».
 - **Une seule table de données** : `GROUPES` dans
   `assets/js/donnees/syllabaires.js` (hiragana + lectures, Hepburn en
   premier). Le katakana s'en **déduit** (`versKatakana`, +0x60) : ne pas
-  écrire de seconde table. Exception si un jour on ajoute les katakana
-  étendus (ファ, ティ…) : ils n'ont pas de hiragana, il faudra une liste à part.
+  écrire de seconde table. Exception : les katakana étendus (ファ, ティ,
+  ヴ…, BL-056) n'ont pas de hiragana — groupe `etendus`
+  (`katakanaSeulement`, cases `hira: null`) ; tout code qui lit `c.hira`
+  doit supporter `null`.
+- Quand le jeu montre la lecture (sens « écrire », « choisir »), deux
+  caractères peuvent se lire pareil (じ / ぢ, ヲ / ウォ) : passer par
+  `memeLecture`, pas par `c.glyphe` seul.
 - Ajouter une lecture acceptée = l'ajouter à la liste du caractère (après la
   première). La comparaison passe par `normaliserRomaji`, pas `normaliser`.
 - **La progression des kana est à part** (`kana_progression`, action

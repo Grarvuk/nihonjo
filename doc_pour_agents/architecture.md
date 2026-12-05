@@ -76,6 +76,7 @@ export function afficher(racine) {
 | `#/importer` | `vues/importer.js` | importer une liste : texte pour une IA, collage ou fichier, vérification, chapitres où ranger |
 | `#/chapitres` (`?chapitre=<clé>`) | `vues/chapitres.js` | le gestionnaire : ajouter des mots (d'un chapitre, d'un thème, du lexique), retirer, copier, déplacer, réviser, renommer, supprimer |
 | `#/compte` | `vues/compte.js` | « Mon compte » : photo, nom, rôle, ce que contient le compte, pseudo, export / import, se déconnecter, supprimer le compte (menu du compte ; pas d'onglet) |
+| `#/annee` | `vues/annee.js` | « Mon année » (BL-072) : bilan de l'année (action `annee`), calendrier d'activité, carte à partager dessinée dans un `<canvas>` (partage ou téléchargement, rien de gardé) ; menu du compte, pas d'onglet. Le calendrier des douze derniers mois est aussi dans « Mon compte » (`calendrierActivite`, `composants.js`) |
 | `#/comptes` | `vues/comptes.js` | « Gérer les comptes » (administrateur) : rôles, suppression |
 | ~~`#/donnees`~~ | supprimé le 23/10 | plus rien à gérer côté navigateur ; ce qu'il faisait est réparti (voir « Où sont passés les fichiers ») — un ancien lien retombe sur l'accueil |
 
@@ -120,6 +121,7 @@ déjà ; depuis le schéma v3, les **préférences** aussi : table `preference`
 | `jeu_kanji` | réglages du jeu des kanjis (exercice, groupe, nombre) | `vues/jeu_kanji.js` → `reglagesJeuKanji` |
 | `dernier_mode` | dernier exercice lancé d'une carte : celui du grand bouton | `vues/reviser.js` |
 | `objectif_jour` | réponses par jour pour tenir la série (entier, 1 à 500 ; absente : 10) | **le serveur** (`Depot::serieDesJours`) ; écrite par « changer » sur l'accueil (`vues/reviser.js`) |
+| `nouveaux_jour` | mots nouveaux découverts au plus par jour (entier, 0 à 500 ; absente ou illisible : 10) — BL-070 | **le serveur** (`Depot::serieDesJours` → `nouveaux_max`), puis le tirage (`tirerPrioritaires`, `nouveauxRestants`) ; écrite par le second « changer » sur l'accueil (`vues/reviser.js`) |
 | `rappel` | rappel quotidien de l'application Android : `{ actif, heure: "HH:MM" }` (absente : actif, 19:00) | `rappels.js` → `reglageRappel` ; écrite par « Mon compte » (`vues/compte.js`, section visible dans l'application seulement) |
 | `migration_v1` | bilan de la reprise des données v1 | `migration_navigateur.js` |
 

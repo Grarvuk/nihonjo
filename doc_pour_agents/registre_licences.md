@@ -34,7 +34,9 @@ mention de copyright.
 
 | Besoin | Bibliothèque (ou « maison ») | Licence | Pourquoi | Livrée ? |
 | --- | --- | --- | --- | --- |
+| Vocabulaire des chapitres « JLPT N5 » et « JLPT N4 » (BL-045) : listes japonaises (expression, lecture) | open-anki-jlpt-decks (`outils/jlpt/source/`, commit `1ad6673`), d'après les listes de Jonathan Waller (tanos.co.uk) | MIT (Jamie Sinclair) ; CC BY (J. Waller) | Seule source libre trouvée pour un usage commercial (JMdict, CC BY-SA, refusée : son sens anglais n'est pas repris, la traduction française est la nôtre). Devoir : citer — `noteJlpt` (`assets/js/utils.js`) l'affiche sous la catégorie « JLPT », `source/LICENSE` garde la mention MIT | oui (données importées dans la base) |
 | Rappel quotidien de l'application Android (BL-012) : notifications locales planifiées | `@capacitor/local-notifications` 8.3.1 (`application_android/`) | MIT | Greffon officiel de Capacitor, même version majeure que le reste ; rien à héberger (pas de serveur d'envoi) | oui (dans l'APK) |
+| Ordre des traits des kanjis sur la page Kanji (BL-076) | aucune : KanjiVG **refusée**, rien de livré ni de fait maison | CC BY-SA 3.0 (Ulrich Apel ; README, `COPYING` et kanjivg.tagaini.net, vérifié le 03/12/2026, aucune double licence) | Partage à l'identique = CC-BY-SA, dans la liste refusée : livrer ses SVG, même non modifiés, engagerait l'application sous ses conditions. Ne pas rechercher KanjiVG à nouveau ; une autre source n'est à prendre que si sa licence est permise | non |
 
 ## Dernier contrôle
 

@@ -23,6 +23,18 @@ Si ton outil n'a pas encore de section, crée-la.
     `pause`). ⚠️ Dans un heredoc du Bash de Claude Code, `\\` devient `\` :
     un script Python passé ainsi perd ses barres obliques inverses doublées
     (« malformed \N character escape »). Utiliser l'outil Edit.
+  - 30/11/2026 (BL-017) : pire, un long heredoc (même `<<'EOF'`) contenant
+    beaucoup d'apostrophes françaises (`’`, `'`) a échoué deux fois par
+    « unexpected EOF while looking for matching `'' », sans rien écrire.
+    Pour un script de plus de quelques lignes : l'écrire avec l'outil Write
+    (dans `%TEMP%`), puis `python chemin`. ⚠️ Ne pas enchaîner `; rm` du
+    fichier temporaire derrière un script qui peut échouer : j'ai perdu le
+    fichier à réécrire ainsi.
+  - 30/11/2026 (BL-017) : parcours navigateur, section « Exercice » :
+    « une réussite : en cours » et « deux réussites de suite » ont échoué au
+    premier passage, puis tout est passé au second (« ÉCHECS : aucun »).
+    Instable, comme le choix de lecture (12/11, `en_suspens.md`) ; relancer
+    avant de chercher.
   - 30/11/2026 (BL-011) : **ni PHP ni Playwright sur le poste** ; Docker oui.
     Depuis le Bash de Claude Code (`export MSYS_NO_PATHCONV=1`, sinon `/app`
     devient un chemin Windows) :
@@ -45,6 +57,12 @@ Si ton outil n'a pas encore de section, crée-la.
     parcours va au bout (« Console : propre, ÉCHECS : aucun »). Un passage sur
     deux a donné « choix de lecture réussi : en cours » en échec, puis plus :
     instable, pas lié au lot (déjà dans `en_suspens.md`, 12/11).
+  - 03/12/2026 (BL-057) : « choix de lecture » et « autre alphabet » ne
+    sont plus instables (5 passages sur 5). Leçon : **dans un exercice, la
+    correction s'affiche AVANT que `progression.resultat` ait répondu** ;
+    un essai qui relit la progression doit l'attendre (`progression_apres`),
+    pas `wait_for_timeout`. Le mot posé se lit par son id
+    (`[data-feuille]` → `data-mot-id`, `id_affiche`), jamais par son texte.
   - 30/11/2026 (BL-012) : `tests/application_simulee.py` lance lui-même
     `php -S` et Chromium : il tourne dans l'image Playwright si l'on y
     installe PHP **avec mbstring** (sans `php-mbstring`, l'inscription répond
@@ -52,6 +70,22 @@ Si ton outil n'a pas encore de section, crée-la.
     `docker run --rm -v "$(pwd -W):/app" -w /app mcr.microsoft.com/playwright/python:v1.48.0-jammy bash -c "apt-get update -qq && apt-get install -y -qq php-cli php-sqlite3 php-mbstring && pip install -q playwright==1.48.0 && python3 tests/application_simulee.py"`
     (avec `MSYS_NO_PATHCONV=1`). Les heures y sont affichées en AM/PM (locale
     du conteneur), pas sur un téléphone français.
+  - 30/11/2026 (BL-045) : la même commande **a pendu 10 minutes sans rien
+    dire** : l'installation de PHP tire `tzdata`, qui attend une réponse au
+    clavier. Ajouter `-e DEBIAN_FRONTEND=noninteractive` au `docker run`.
+    Et `import parcours_navigateur` **lance tout le parcours** (le code est au
+    niveau du module, puis `sys.exit`) : pour réutiliser ses fonctions
+    (`connecter`, `ecrire`…) dans un essai ponctuel, n'exécuter que ce qui
+    précède `with sync_playwright`.
+  - 30/11/2026 (BL-037) : **la sortie d'un hook `SessionStart` est limitée
+    à environ 10 000 caractères.** Au-delà, Claude Code la range dans un
+    fichier (`tool-results/hook-…-stdout.txt`) et n'en montre qu'un aperçu de
+    2 Ko : `contexte.md` + `LISEZ-MOI.md` (16,7 Ko) n'arrivaient plus qu'à
+    moitié de `contexte.md`, sans erreur. Le hook n'injecte plus que
+    `carnet_agent/LISEZ-MOI.md` (7,9 Ko ; `contexte.md` vient de l'import `@`
+    de `CLAUDE.md`). ⚠️ **Garder `LISEZ-MOI.md` sous 10 Ko** : s'il grossit,
+    déplacer du contenu dans les autres fichiers du carnet. Vérifier la taille :
+    `wc -c carnet_agent/LISEZ-MOI.md`.
 - **Cowork** (bac à sable Linux, dossiers montés) : non relevé pour ce
   projet ; voir la section Cowork de `../odyvresse_all/carnet_agent/environnement.md`,
   probablement proche (montage lent, `rm` refusé sans permission).
@@ -128,6 +162,15 @@ Relevé le 22/10/2026. Deux machines distinctes :
 - Le dossier frère `odyvresse_all` n'est pas monté d'office : il faut le
   demander (`device_request_folder_access`) ; José a accepté sans difficulté.
 
+- **`docker compose exec nihonjo-app php tests/api_test.php` peut échouer
+  sur l'essai « chapitres JLPT (BL-045) »** (30/11, Claude Code, relecture
+  BL-051) : `outils/` n'est pas monté par `docker-compose.yml`, il vient de
+  l'image ; une image construite avant `outils/jlpt/*.json` ne les a pas
+  (`TypeError … importerMots() … null given`). Le code n'y est pour rien :
+  `docker compose up -d --build`, ou lancer les essais sur le dépôt entier :
+  `MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/app:ro" -w /app php:8.3-cli php tests/api_test.php`
+  (Git Bash ; 66 essais réussis ce jour-là).
+
 ## Ce que José doit relancer après mes changements
 
 | changement | relance (sur **son poste**) |
@@ -136,3 +179,9 @@ Relevé le 22/10/2026. Deux machines distinctes :
 | `Dockerfile` / `docker-compose.yml` | idem |
 | rien d'autre à relancer : la base vit dans le volume et survit | ⚠️ jamais `down -v` |
 | mise en ligne | envoi FTP sans `data/nihonjo.sqlite` (`doc_pour_agents/deploiement.md`) |
+- **`git stash push <fichier>` emporte TOUT le diff non validé du fichier**
+  (03/12, Claude Code, relecture BL-056) : pour prouver qu'un essai
+  échouait avant ma correction, j'ai remisé `syllabaires.js` — et avec lui
+  tout le lot BL-056, jamais commité. `git stash pop` l'a rendu, mais un
+  conflit l'aurait perdu. Pour défaire une seule ligne le temps d'un essai :
+  copie du fichier, `sed`, essai, remise de la copie.

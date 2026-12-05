@@ -75,11 +75,21 @@ ne fait qu'en informer. Brique : `chapitreMesMots()`, `chapitresDuCompte()`
   `afficherCompteInexistant` (« Créer mon compte »). Les deux écrans
   partagent `.connexion` / `.feuille-connexion` : `entrer` s'en sert pour
   savoir qu'une erreur est déjà traitée.
+- L'écran de connexion est aussi la page publique (BL-014) : la promesse
+  (`PROMESSE`, seul `h1` de l'écran ; « Nihonjo » dans la feuille est un
+  `.connexion-titre`) et trois captures (`CAPTURES`, au bureau à gauche de la
+  feuille, au téléphone en bande sous elle). Une capture devenue fausse se
+  refait par `outils/captures_presentation.py`, pas à la main. Changer la
+  phrase : aussi `description` et `og:*` d'`index.html`.
+- La page publique `professeurs/` (BL-074, statique, styles `.etapes-professeurs`)
+  montre l'écran « Mes groupes » (`vues/groupes.js`) en trois captures, reprises
+  dans la fiche A4 en PDF. Changer cet écran : relancer
+  `outils/captures_professeurs.py` (base d'essai), qui refait captures et PDF.
 - Le bouton Discord porte `icone('bulle')`, une bulle générique : **jamais le
   logo** de Discord ni le « G » de Google dessinés à la main.
 - Le menu du compte (`.zone-compte`, `majMenuCompte`) est un `<details>` :
   avatar (`avatar(utilisateur)` de `composants.js` : photo du fournisseur, ou
-  initiale), nom, adresse · compte Google / Discord, rôle, « Mon compte »,
+  initiale), nom, adresse · compte Google / Discord, rôle, « Mon compte », « Mon année » (BL-072),
   « Importer ou exporter des mots », « Gérer les comptes » et « Sauvegarde
   complète… » (administrateur, `echanges.js`), « Se déconnecter ». Il existe
   aussi en mode `aucune` (poste local : « Poste local », sans déconnexion).

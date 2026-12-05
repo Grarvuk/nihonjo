@@ -20,7 +20,9 @@ Lexique → « Importer une liste » (`#/importer`). Elle explique tout : un
 texte à donner à une IA (sujet, nombre, thème, précisions), le format, un
 modèle ; on colle la réponse (même avec du texte autour) ou on choisit un
 fichier ; elle vérifie avant d'importer ; on range dans « Mes mots »
-(toujours), ses chapitres, ou un nouveau. Détail :
+(toujours), ses chapitres, ou un nouveau. Elle lit aussi un **tableau**
+(colonnes copiées d'un tableur, `.csv`, export texte d'Anki) et fait dire
+quelle colonne contient quoi (BL-031). Détail :
 `doc_pour_agents/donnees_et_migration.md`, section 2 bis. **C'est le chemin
 à indiquer à un utilisateur** qui veut ajouter une liste ; le format le plus
 simple à lui donner :

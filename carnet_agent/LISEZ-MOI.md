@@ -37,7 +37,7 @@ la version exportable). À la différence de celui-là, **il est sous git**.
 | `en_suspens.md` | ce qui a été livré sans être vérifié, les défauts soupçonnés à vérifier (un défaut sûr : un ticket `backlog/todo/`) | au début d'une tâche du même domaine ; quand José dit « ça ne marche pas » |
 | `environnement.md` | ce que chaque outil permet ou non, les commandes qui marchent | avant de lancer des tests, un navigateur, Docker |
 | `travailler_avec_jose.md` | sa façon de demander, de tester, ce qui l'aide | quand une demande est ambiguë |
-| `idees.md` | ce qui rendrait les agents (et l'application) plus efficaces, leçons à promouvoir | quand j'ai un moment, ou si José demande quoi améliorer |
+| `idees.md` | ce qui rendrait les agents plus efficaces, leçons à promouvoir (les idées pour l'application : `backlog/suggestions/`) | quand j'ai un moment, ou si José demande quoi améliorer |
 | `journal/AAAA-MM-JJ_sujet.md` | récits datés : ce qui s'est passé, ce que j'en retiens | pour retrouver le pourquoi d'une note |
 
 ## Pendant la tâche — le consulter, pas seulement en arrivant

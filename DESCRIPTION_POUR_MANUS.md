@@ -1,3 +1,7 @@
+> ⚠️ **Copie pour un outil extérieur (Manus), figée au 24/10/2026 — ne pas s'y fier.**
+> Elle n'est plus tenue à jour. La source à jour est `contexte.md` et
+> `doc_pour_agents/` ; les agents l'excluent de leurs recherches (BL-053).
+
 # Nihonjo — description pour Manus
 
 *Mise à jour le 24/10/2026. La même description, à jour, est en ligne :

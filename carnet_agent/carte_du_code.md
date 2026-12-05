@@ -11,6 +11,8 @@ corriger ici, daté.
 | `archives/v1/` | l'ancienne version (script.js, style.css, data_cours.js, config*.js, liste_kanjis.js, index.html) : **rien n'y est chargé**. Utile seulement pour comparer avec la v1 |
 | `api/amorce/vocabulaire_initial.json` | 295 Ko de mots ; ne sert qu'à une base vide. Chercher un mot dans la base, pas ici |
 | `data/` | la base (binaire) |
+| `DESCRIPTION_POUR_MANUS.md` | copie pour un outil extérieur, figée au 24/10/2026 : périmée (comptes, chiffres). La source : `contexte.md`, `doc_pour_agents/` (BL-053) |
+| `_a_supprimer/` | vieilles copies de compétences, de `.htaccess` et d'écrans retirés : sortent avant les vraies sources dans une recherche (« Mes mots », « comptes-et-connexion »). Suppression : décision de José, BL-054 |
 
 ## 1. Démarrage et connexion (revu le 24/10 : inscription, Discord)
 
@@ -20,10 +22,14 @@ fournisseurs}`) → `auth.js` `initialiserConnexion` (mode `firebase` : SDK
 chargé depuis gstatic, `onAuthStateChanged`, `getRedirectResult` ; un SDK
 absent ne bloque plus) → `retourDiscord()` (`#/connexion?discord=…`) → sans
 session Google : `appeler('session')` (cookie Discord) →
-pas de compte : `afficherConnexion` → « Se connecter » (`seConnecterGoogle`
+pas de compte : `afficherConnexion` (la promesse en tête, `PROMESSE` / `CAPTURES`, BL-014 ; sur le site, liens vers `vocabulaire/` et `professeurs/`, BL-074 : page statique écrite à la main, captures et fiche A4 par `outils/captures_professeurs.py` depuis `outils/fiche_professeurs.html`) → « Se connecter » (`seConnecterGoogle`
 puis `entrer`, ou `allerVersDiscord('connexion')`) / « Créer un compte »
 (`seConnecterGoogle` puis `creerCompte` → `compte.creer`, ou
-`allerVersDiscord('inscription')`) ; compte : `entrer` →
+`allerVersDiscord('inscription')`) / « Essayer sans compte » (BL-046 : `afficherEssai` →
+`vues/essai.js` `afficher(racine, { creerCompte })` → `appeler('essai.mots', {})`,
+public → `Depot::motsEssai` ; hors de `VUES`, sans `etat.js` ; depuis une page
+`vocabulaire/*.html`, BL-067 : `#/essai?liste=…` → `listeDEssai` (`demarrer`) →
+`afficherEssai(liste)` → `import('donnees/listes_publiques.js')`) ; compte : `entrer` →
 `etat.js` `recharger` → `api.js` `appeler('donnees')` (+ `enteteConnexion` :
 `X-Nihonjo-Jeton`) → `api/index.php` → `Base::ouvrir` (PRAGMA, `migrer`) →
 `Amorcage::siBaseVide` → `Authentification::utilisateur` →
@@ -80,7 +86,7 @@ DELETE CASCADE ; 409 au dernier administrateur) → `terminerSession`.
 ## 2. Réviser → exercice → progression
 
 `vues/reviser.js` `afficher` (l'accueil, refait le 23/10) : `salutation`,
-`progression`, `motDuJour`, cartes construites une fois ; puces de chapitres
+`progression`, `prevision` (frise des sept jours, `previsionRevisions` d'`etat.js`, BL-016), `motDuJour`, cartes construites une fois ; puces de chapitres
 (`chapitreCoche`, `cocherChapitres` → localStorage `nihonjo_chapitres`),
 filtres (`filtres`, `ecrireFiltres`) → `rendreSelection` (met à jour en
 place : état, grand bouton, comptes des cartes) →
@@ -154,6 +160,22 @@ mise à jour EN PLACE) :
   `[data-bibliotheque]` → `dialogueBibliotheque` (`publications`, filtre,
   « Copier » ferme le dialogue) → `publication.copier` →
   `Depot::copierPublication` → `recharger` → `choisir(nouvelle clé)`.
+- groupes (BL-017, 30/11) : menu du compte « Mes groupes » → `#/groupes` →
+  `vues/groupes.js`. Rejoindre : `groupe.rejoindre` → `Depot::rejoindreGroupe`
+  → `synchroniserGroupes` → `copierChapitre` (le cœur de la copie, partagé
+  avec `copierPublication`) → `recharger`. Les chapitres ajoutés plus tard :
+  `toutesLesDonnees` appelle `synchroniserGroupes` à chaque chargement.
+  Responsable : `groupe.creer` puis `choisirChapitres` (dialogue, cases) →
+  `groupe.chapitres` ; bilan = `listerGroupes` (sommes SQL sur
+  `groupe_copie` × `mot_chapitre` × `progression`).
+- interro du chapitre (BL-071, 03/12) : Réviser, panneau de la sélection
+  `[data-interro]` (`rendreInterro`, appelé par `rendreSelection`, liste
+  refaite seulement si les chapitres cochés changent) → `lancerInterro`
+  (`exercice.js`, `session.interro`) → `repondre` sans correction →
+  `afficherBilanInterro` → `interro.resultat` → `Depot::enregistrerInterro`
+  → `majInterro` (`etat.js`). La note revient avec le chapitre
+  (`toutesLesDonnees`, LEFT JOIN `interro`) → `.puce-interro` ; groupes :
+  `listerGroupes` (`interros`, `moyenne`) → colonne « Interro ».
 
 ### 5 bis. Importer des mots (23/10)
 
@@ -165,6 +187,11 @@ Lexique « Importer une liste » / menu du compte → `#/importer` → `vues/imp
 (`chapitres`, `nouveau_chapitre`, `cible`) → `Depot::importerMots`
 (`champsImport`, `lierMesMots`) → `recharger` → `rendreResultat` (« Réviser »,
 « Gérer le chapitre » → `#/chapitres?chapitre=`).
+Un texte qui n'est pas du JSON (`lireListe` → `erreur` sans `json`) passe
+par `tableau_import.js` `lireTableau` (séparateur, en-tête Anki, rôles
+devinés) → `rendreColonnes` (un `<select data-role>` par colonne, construit
+une fois par tableau) → `lireListeTableau` → `entreesDuTableau` →
+`verifierEntrees`, le même contrôle que le JSON (BL-031, 02/12).
 
 ## 6. Fichiers (l'écran « Données » a disparu le 23/10)
 

@@ -9,6 +9,7 @@ related_files:
   - "application_android/package.json"
   - "assets/js/plateforme.js"
   - "assets/js/config_application.js"
+  - "assets/js/config_soutien.js"
   - "api/.htaccess"
   - "manifest.webmanifest"
   - "Dockerfile"
@@ -38,6 +39,7 @@ docker compose up -d --build        # puis http://localhost:8080
 |---|---|
 | image | `php:8.3-apache` (pdo_sqlite, openssl, curl inclus) — la même pile que l'hébergement |
 | code | **lu directement dans le dossier** (`index.html`, `assets/`, `api/`, `tests/` montés en lecture seule, 25/10) : une modification se voit au rechargement de la page, sans relancer. Le `.bat` vérifie que le `app.js` servi est celui du dossier. (Avant : copié dans l'image, d'où un ancien code servi le 25/10.) `mod_headers` activé dans le `Dockerfile`, sinon le `no-cache` d'`assets/.htaccess` est ignoré |
+| port | `127.0.0.1:8080` (BL-021, 02/12) : la version locale ne répond qu'au poste lui-même, pas aux autres appareils du réseau (elle sert la base de tous les comptes). Un essai depuis un téléphone du même réseau demande de remettre `"8080:80"` dans `docker-compose.yml` le temps de l'essai |
 | base | **le fichier `data\nihonjo.sqlite` du poste**, dossier `./data` partagé avec le conteneur (25/10) : DB Browser for SQLite ouvre la base vivante. Jusqu'au 25/10 : volume nommé `nihonjo_donnees` ; le `.bat` en recopie la base au premier lancement (si `data\` n'en a pas), le volume reste en secours |
 | ⚠️ | ne jamais supprimer ni remplacer `data\nihonjo.sqlite` pendant que le conteneur tourne, ni y **écrire** depuis DB Browser (« Écrire les modifications ») sans avoir fait une sauvegarde complète : c'est la base de tous les comptes. Et ce fichier local ne doit jamais partir par FTP (voir plus bas) |
 | connexion | **Google (Firebase)**, comme en ligne : « localhost » est un domaine autorisé d'office ; le conteneur doit joindre `www.googleapis.com` (certificats). Pas de mot de passe : le `.htaccess` racine est exclu de l'image (`.dockerignore`). La première connexion reprend les données existantes (compte initial). Sans réseau : décommenter `NIHONJO_AUTH: aucune` dans `docker-compose.yml`. Le `.bat` affiche « [OK] Connexion : Google » (ou « AUCUNE ») |
@@ -98,6 +100,9 @@ manifest.webmanifest
 .htaccess          (le racine : ses règles écartent celles du parent)
 assets/            (tout, y compris assets/.htaccess)
 legal/             (les pages légales publiques, BL-024)
+vocabulaire/       (les pages publiques JLPT N5, BL-067 ; fabriquées par outils/jlpt/generer_pages_publiques.py)
+professeurs/       (la page publique « Pour les professeurs », ses captures et la fiche A4 en PDF, BL-074 ; outils/captures_professeurs.py)
+robots.txt, sitemap.xml   (pour les moteurs de recherche, BL-067)
 api/               (tout, y compris api/.htaccess et api/lib/.htaccess)
 data/.htaccess     (crée le dossier data/ au premier envoi)
 ```
@@ -179,7 +184,8 @@ le serveur ne voit pas le port 80 derrière les équipements d'OVH. En cas de
 « trop de redirections », essayer les conditions de rechange écrites en
 commentaire (`%{HTTPS}`, `X-Forwarded-Proto`), sinon remettre les « # ».
 
-Sa section 5 pose les en-têtes de sécurité (BL-020) : `X-Frame-Options:
+Sa section 5 pose les en-têtes de sécurité (BL-020 ; vue d'ensemble de
+l'exposition du site : `securite.md`) : `X-Frame-Options:
 DENY`, `nosniff`, `Referrer-Policy`, et deux réglages **provisoires**, à
 durcir après vérification en ligne (ticket humain BL-034) :
 `Strict-Transport-Security: max-age=300` (à porter à `31536000` ; jamais
@@ -441,6 +447,7 @@ l'application sur le Play Store. Fait le 12/11 :
 | `ads.txt` (site) et `app-ads.txt` (application) à la racine de `odyvresse.com` | serveur | la racine sert `www/odyvresse_front/` (réécriture du `.htaccess` parent) : y déposer les fichiers |
 | message de consentement (RGPD) | AdSense et AdMob, « Confidentialité et messages » | obligatoire en Europe (plateforme certifiée par Google) ; José (BL-025) : un bouton « Ne pas autoriser » au même niveau que « Autoriser ». Côté application : **fait (BL-033, 30/11)**, `publicites.js` |
 | compte AdMob, application Android, bloc bannière | AdMob | José (BL-025) ; puis `NIHONJO_ADMOB_APP` et `NIHONJO_ADMOB_BANNIERE` au `.bat` (ou les valeurs par défaut du `.bat` et de `assets/js/config_publicites.js`) |
+| page de dons « Soutenir Nihonjo » (Liberapay, Ko-fi…) | site de dons | José (BL-065) ; son adresse dans `LIEN_SOUTIEN`, `assets/js/config_soutien.js` (vide : pas de bouton). Le bouton n'existe que sur le site, jamais dans l'APK (D-003) |
 | politique de confidentialité publique | site | **faite (BL-024, 30/11)** : `https://nihonjo.odyvresse.com/legal/confidentialite.html` ; à saisir dans la Play Console (BL-027) |
 | page publique « supprimer son compte » | site | **faite (BL-024, 30/11)** : `https://nihonjo.odyvresse.com/legal/supprimer-compte.html` ; à saisir dans « Sécurité des données » (BL-027) |
 | construction **release** : `.aab` signé (clé d'envoi), `versionCode` qui augmente | `.bat` | **faite (BL-026, 30/11)** : voir « La version release » |

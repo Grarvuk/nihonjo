@@ -45,21 +45,35 @@ contre-intuitif. Trois ⚠️ à la suite sans incident raconté : deux de trop.
 
 ## Où écrire quoi
 
+**Ce qu'on a trouvé → où le noter** (défaut, point à vérifier, idée,
+mécanique, décision, piège, récit du mois) : la table « Où je note ça ? » de
+`CLAUDE.md`, § BACKLOG — elle seule fait foi, ne pas la recopier ici (BL-030).
+
+Elle ne couvre pas les fichiers qui portent les règles et la forme :
+
 | fichier | contenu |
 |---|---|
 | `CLAUDE.md` | les règles qui ne se devinent pas, l'aiguillage vers les skills — court |
 | `contexte.md` | la pile, l'arborescence, comment lancer |
-| `doc_pour_agents/*.md` | une mécanique par fichier, en profondeur |
 | `.claude/skills/*/SKILL.md` | comment travailler sur une classe de tâche, les pièges |
 | `CHARTE_GRAPHIQUE.md` | jetons, polices, règles visuelles |
-| `CHANGEMENTS_AAAA-MM.md` | le journal mensuel, orienté « pourquoi » |
-| `backlog/` | le travail à faire, un fichier par ticket (skill `backlog`), pas la doc |
-| `doc_pour_agents/decisions/` | une décision d'architecture par fichier |
-| `carnet_agent/` | les notes de travail des agents (voir son `LISEZ-MOI.md`) |
 
 ⚠️ **Mettre à jour la doc fait partie du travail, pas après.** Une section qui
 ment est pire qu'absente. Un point traité se barre et renvoie vers la section
 qui le décrit.
+
+## Après toute modification de doc : `bash scripts/check-docs.sh`
+
+Une page absente d'un index est invisible aux agents, et un index qui ment
+ne lève aucune erreur. Le script (BL-043) échoue, avec la liste des écarts,
+si une page de `doc_pour_agents/` manque à son `README.md` ou à la
+table « DOC DE CONCEPTION » de `CLAUDE.md` (BL-066), si une compétence
+de `.claude/skills/` manque à l'AIGUILLAGE de `CLAUDE.md`, si un `.md` cite
+l'ancien `tickets/` comme un emplacement vivant, si un `done:` est mal placé,
+si une tâche ouverte `production: true` manque à
+`backlog/production-readiness.md`, ou si les sommaires du backlog sont
+périmés. Le lancer avant de rendre la main ; les autres scripts :
+`scripts/README.md`.
 
 ## ⚠️ Documenter n'est pas corriger
 
