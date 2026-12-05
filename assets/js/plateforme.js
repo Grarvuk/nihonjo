@@ -45,3 +45,13 @@ export function greffon(nom, methode, options = {}) {
   if (!estApplication()) return Promise.reject(new Error(`Greffon ${nom} : hors de l'application.`));
   return window.Capacitor.nativePromise(nom, methode, options);
 }
+
+/**
+ * Écoute un événement d'un greffon natif (ex. la taille de la bannière
+ * AdMob). Même raison que `greffon` : le pont de la WebView
+ * (`Capacitor.addListener`), sans registerPlugin. Hors de l'application : rien.
+ */
+export function ecouterGreffon(nom, evenement, rappel) {
+  if (!estApplication()) return { remove() {} };
+  return window.Capacitor.addListener(nom, evenement, rappel);
+}

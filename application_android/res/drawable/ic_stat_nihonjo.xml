@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icône des notifications de Nihonjo (rappel quotidien, BL-012) : le
+     kanji 日, blanc sur transparent comme Android l'exige dans la barre
+     d'état (il n'en garde que la forme). Nommée dans assets/js/rappels.js
+     et capacitor.config.json (LocalNotifications.smallIcon). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M5.5,2.5h13v19h-13z M8,5h8v5.5h-8z M8,13h8v6h-8z" />
+</vector>

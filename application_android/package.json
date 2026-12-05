@@ -1,12 +1,13 @@
 {
   "name": "nihonjo-application-android",
   "private": true,
-  "description": "L'application Android de Nihonjo (Capacitor, comme odyvresse_app) : creer_application_android.bat. Versions alignées sur odyvresse_app.",
+  "description": "L'application Android de Nihonjo (Capacitor, comme odyvresse_app) : creer_application_android.bat. Capacitor 8.4.3 au moins (faille GHSA-rvm3-566m-v7fv en 8.4.0, BL-019).",
   "dependencies": {
     "@capacitor-community/admob": "8.2.1",
-    "@capacitor/android": "8.4.0",
-    "@capacitor/cli": "8.4.0",
-    "@capacitor/core": "8.4.0",
+    "@capacitor/android": "8.4.3",
+    "@capacitor/cli": "8.4.3",
+    "@capacitor/core": "8.4.3",
+    "@capacitor/local-notifications": "8.3.1",
     "@capgo/capacitor-social-login": "8.5.0"
   }
 }
